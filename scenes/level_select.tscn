@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://de7ska0axk6cw"]
+
+[ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_3shnc"]
+[ext_resource type="Script" uid="uid://cik5jewfsfa3i" path="res://scenes/level_1.gd" id="2_p0wlc"]
+
+[node name="LevelSelect" type="Node" unique_id=276795798]
+
+[node name="UI" type="Control" parent="." unique_id=1006690907]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=1260715912]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/CenterContainer" unique_id=115904724]
+layout_mode = 2
+theme = ExtResource("1_3shnc")
+
+[node name="GridContainer" type="GridContainer" parent="UI/CenterContainer/PanelContainer" unique_id=131541243]
+layout_mode = 2
+size_flags_stretch_ratio = 20.0
+
+[node name="Level1" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=2005100661]
+layout_mode = 2
+text = "1"
+script = ExtResource("2_p0wlc")
+
+[node name="Level2" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=900466417]
+layout_mode = 2
+text = "2"
+
+[node name="Level3" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=206559190]
+layout_mode = 2
+text = "3"
+
+[node name="Level4" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=24742593]
+layout_mode = 2
+text = "4"
+
+[node name="Level5" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=372118810]
+layout_mode = 2
+text = "5"
+
+[node name="Level6" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=862732719]
+layout_mode = 2
+text = "6"
+
+[node name="Level7" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=636200124]
+layout_mode = 2
+text = "7"
+
+[node name="Level8" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=711884919]
+layout_mode = 2
+text = "8"
+
+[node name="Level9" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=1550149162]
+layout_mode = 2
+text = "9"
+
+[node name="Level10" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=1643077703]
+layout_mode = 2
+text = "10"

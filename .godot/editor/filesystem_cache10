@@ -1,0 +1,22 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1788718366
+icon.svg::CompressedTexture2D::179070383130823074::1786431761::1786431770::1::::<><><>0<>0<>6e1c6ea070674f09a9d4dbdf5981420a<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://#define game/::1788716587
+::res://assets/::1786434588
+::res://game/::1786433160
+::res://nodes/::1786433154
+::res://scenes/::1788718366
+game.tscn::PackedScene::6361711663881731890::1788710428::0::1::::<><><>0<>0<><>::uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://fagrc8sef618::::res://UI themes/main_menu_buttons.tres<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn
+shell_panel.gd::GDScript::1431900807937681766::1788698919::0::1::::<>Control<><>0<>0<><>::
+shell_panel.tscn::PackedScene::1881377348034429987::1788704841::0::1::::<><><>0<>0<><>::uid://unvgx37m5fmk::::res://scenes/shell_panel.gd
+TurnManager.tscn::PackedScene::2098140697720063264::1788333087::0::1::::<><><>0<>0<><>::uid://dud0fxsqkwq5s::::res://scripts/turnManager.gd
+turret.tscn::PackedScene::4174705147868896446::1786717449::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://cs0i7c3bx6c1::::res://icon.svg
+::res://scenes/levels/::1787554625
+level1.tscn::PackedScene::1739366494002559735::1788718354::0::1::::<><><>0<>0<><>::uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn
+::res://scripts/::1788710428
+enemyTurret.gd::GDScript::4569367469328755292::1786980921::0::1::::<>Node2D<><>0<>0<><>::
+turnManager.gd::GDScript::8570760147475563422::1788710428::0::1::::<>Node<><>0<>0<><>::
+turret.gd::GDScript::5082549298125820046::1786980811::0::1::::<>Node2D<><>0<>0<><>::
+::res://UI themes/::1788707578
+main_menu_buttons.tres::Theme::351339035491806201::1788707578::0::1::::<><><>0<>0<><>::
+test_theme.tres::Theme::8685963003922487321::1788707578::0::1::::<><><>0<>0<><>::

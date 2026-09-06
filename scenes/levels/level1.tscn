@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://y1td2rj4d2f0"]
+
+[ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="1_rus8k"]
+[ext_resource type="PackedScene" uid="uid://45mcn1y1q3tk" path="res://scenes/TurnManager.tscn" id="2_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="3_4nkto"]
+
+[node name="Level1" type="Node" unique_id=1500204720]
+
+[node name="Turret" parent="." unique_id=2139678057 instance=ExtResource("1_rus8k")]
+position = Vector2(1081, 586)
+
+[node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("2_5xbjy")]
+
+[node name="ShellPanel" parent="." unique_id=623188159 instance=ExtResource("3_4nkto")]

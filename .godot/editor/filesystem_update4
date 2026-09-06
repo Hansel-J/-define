@@ -1,0 +1,8 @@
+res://scenes/game.tscn
+res://UI themes/test_theme.tres
+res://UI themes/main_menu_buttons.tres
+res://scripts/turnManager.gd
+res://scenes/play_button.gd
+res://scenes/level_select.tscn
+res://scenes/level_1.gd
+res://scenes/shell_panel.gd

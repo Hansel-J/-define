@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b0qi1wetpdlx3"]
+
+[ext_resource type="Script" uid="uid://ceoa3ydesr4ja" path="res://scripts/turret.gd" id="1_el7wl"]
+[ext_resource type="Texture2D" uid="uid://cs0i7c3bx6c1" path="res://icon.svg" id="2_485p4"]
+
+[node name="Turret" type="Node2D" unique_id=2139678057]
+script = ExtResource("1_el7wl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=972915542]
+texture = ExtResource("2_485p4")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cwvwpxws0dkmk"]
+
+[ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_yqjtg"]
+[ext_resource type="Theme" uid="uid://fagrc8sef618" path="res://UI themes/main_menu_buttons.tres" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://ceth5mkmw3cnm" path="res://scenes/play_button.gd" id="3_lnu2h"]
+
+[node name="Game" type="Node2D" unique_id=810266438]
+
+[node name="UI" type="Control" parent="." unique_id=1889404288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=392088787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 1150.0
+offset_bottom = 646.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/CenterContainer" unique_id=797319887]
+layout_mode = 2
+theme = ExtResource("1_yqjtg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer" unique_id=324052950]
+layout_mode = 2
+size_flags_stretch_ratio = 20.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="statButton2" type="Button" parent="UI/CenterContainer/PanelContainer/HBoxContainer" unique_id=527213246]
+layout_mode = 2
+theme = ExtResource("2_lnu2h")
+text = "Settings
+"
+
+[node name="playButton" type="Button" parent="UI/CenterContainer/PanelContainer/HBoxContainer" unique_id=1979112985]
+layout_mode = 2
+theme = ExtResource("2_lnu2h")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 32
+text = "Play"
+script = ExtResource("3_lnu2h")
+
+[node name="statButton" type="Button" parent="UI/CenterContainer/PanelContainer/HBoxContainer" unique_id=694633717]
+layout_mode = 2
+theme = ExtResource("2_lnu2h")
+text = "All time stats
+"

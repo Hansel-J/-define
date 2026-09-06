@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://12malu8pk0r4"]
+
+[ext_resource type="Script" uid="uid://unvgx37m5fmk" path="res://scenes/shell_panel.gd" id="1_fc2cl"]
+
+[sub_resource type="FontVariation" id="FontVariation_fc2cl"]
+
+[sub_resource type="FontVariation" id="FontVariation_33yu1"]
+base_font = SubResource("FontVariation_fc2cl")
+
+[node name="ShellPanel" type="Control" unique_id=623188159]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_fc2cl")
+
+[node name="runButton" type="Button" parent="." unique_id=879138085]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 582.0
+offset_right = 320.0
+offset_bottom = 613.0
+text = "Run"
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=1694821869]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 17.0
+offset_right = 335.0
+offset_bottom = 491.0
+theme_override_fonts/font = SubResource("FontVariation_33yu1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1547345826]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 500.0
+offset_right = 335.0
+offset_bottom = 544.0
+
+[node name="moveTemplateButton" type="Button" parent="HBoxContainer" unique_id=801910821]
+layout_mode = 2
+text = "move()"
+
+[node name="shootTemplateButton" type="Button" parent="HBoxContainer" unique_id=1326786043]
+layout_mode = 2
+text = "shoot()"
+
+[node name="turnTemplateButton" type="Button" parent="HBoxContainer" unique_id=1842010619]
+layout_mode = 2
+text = "turn()"

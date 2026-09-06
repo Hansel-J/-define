@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://45mcn1y1q3tk"]
+
+[ext_resource type="Script" uid="uid://dud0fxsqkwq5s" path="res://scripts/turnManager.gd" id="1_kib82"]
+
+[node name="TurnManager" type="Node" unique_id=1697470384]
+script = ExtResource("1_kib82")

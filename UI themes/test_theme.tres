@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://dv0ssoeunso5f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66tmg"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_detail = 7
+
+[resource]
+default_font_size = 16
+Button/styles/normal = null
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_66tmg")
