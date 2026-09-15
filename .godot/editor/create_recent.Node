@@ -1,10 +1,14 @@
-Button
-GridContainer
 Node
+TileMap
+ColorRect
+Button
 HBoxContainer
+Label
+VBoxContainer
+Control
+GridContainer
 TextEdit
 PanelContainer
 CenterContainer
-Control
 Sprite2D
 Node2D

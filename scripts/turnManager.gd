@@ -1,11 +1,11 @@
 extends Node
 
-enum Phase{Observe, Interact, Execute, enemyTurn};
-var currentPhase = Phase.Observe;
+enum Phase{Observe, Interact, Execute, enemyTurn}
+var currentPhase = Phase.Observe
 var pending_commands = []
 var turret_lookup := {}
 
-func _ready() -> void:	
+func _ready() -> void:
 	turret_lookup = {"A": get_node("../Turret")}
 	advancePhase()
 
@@ -20,12 +20,17 @@ func advancePhase():
 			await runExecution()
 			advancePhase()
 		Phase.Execute:
+			if get_tree().get_nodes_in_group("enemy").is_empty():
+				show_feedback(true)
+				return
 			currentPhase = Phase.enemyTurn
 			print("enemy turn")
-			# run_enemy_turn() will go here once enemyTurret.gd is wired in
+			await runEnemyTurn()
 			advancePhase()
 		Phase.enemyTurn:
-			# check_win_lose() will go here eventually
+			if get_tree().get_nodes_in_group("player").is_empty():
+				show_feedback(false)
+				return
 			currentPhase = Phase.Observe
 			print("Observe")
 			advancePhase()
@@ -33,7 +38,7 @@ func advancePhase():
 func runExecution() -> void:
 	for cmd in pending_commands:
 		var turret = turret_lookup.get(cmd["turret"])
-		if turret == null:
+		if turret == null or not is_instance_valid(turret):
 			print("Unknown turret: ", cmd["turret"])
 			continue
 		match cmd["cmd"]:
@@ -44,6 +49,18 @@ func runExecution() -> void:
 			"shoot":
 				turret.shoot()
 		await get_tree().create_timer(0.4).timeout
+
+func runEnemyTurn() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		if not is_instance_valid(enemy):
+			continue
+		var target = turret_lookup.values()[0]
+		enemy.decide_action(target)
+		await get_tree().create_timer(0.4).timeout
+
+func show_feedback(won: bool) -> void:
+	var overlay = get_node("../feedbackOverlay")
+	overlay.show_result(won)
 
 func _on_commands_ready(commands: Array) -> void:
 	pending_commands = commands

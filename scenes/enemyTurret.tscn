@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ciaop1gcbtbas"]
+
+[ext_resource type="Texture2D" uid="uid://dfl7xb4lfm27d" path="res://assets/enemyTurret_placeholder.png" id="1_je5le"]
+[ext_resource type="Script" uid="uid://b6do2xydiyht1" path="res://scripts/enemyTurret.gd" id="1_ji13q"]
+
+[node name="EnemyTurret" type="Node2D" unique_id=314712175]
+script = ExtResource("1_ji13q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=953457433]
+position = Vector2(-4.2632564e-14, -10)
+rotation = -1.5707964
+scale = Vector2(0.063131355, 0.063131355)
+texture = ExtResource("1_je5le")
