@@ -2,25 +2,28 @@ extends Node
 
 enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
-var pending_commands = []
+var pending_program = null
 var turret_lookup := {}
 
 func _ready() -> void:
 	turret_lookup = {"A": get_node("../Turret")}
+	$Timer.timeout.connect(_on_timer_timeout)
 	advancePhase()
 
 func advancePhase():
 	match currentPhase:
 		Phase.Observe:
 			currentPhase = Phase.Interact
+			$Timer.start()
 			print("Interact")
 		Phase.Interact:
 			currentPhase = Phase.Execute
 			print("Execute")
-			await runExecution()
+			if pending_program:
+				await pending_program.run()
 			advancePhase()
 		Phase.Execute:
-			if get_tree().get_nodes_in_group("enemy").is_empty():
+			if count_alive("enemy") == 0:
 				show_feedback(true)
 				return
 			currentPhase = Phase.enemyTurn
@@ -28,40 +31,41 @@ func advancePhase():
 			await runEnemyTurn()
 			advancePhase()
 		Phase.enemyTurn:
-			if get_tree().get_nodes_in_group("player").is_empty():
+			if count_alive("player") == 0:
 				show_feedback(false)
 				return
 			currentPhase = Phase.Observe
 			print("Observe")
 			advancePhase()
 
-func runExecution() -> void:
-	for cmd in pending_commands:
-		var turret = turret_lookup.get(cmd["turret"])
-		if turret == null or not is_instance_valid(turret):
-			print("Unknown turret: ", cmd["turret"])
-			continue
-		match cmd["cmd"]:
-			"move":
-				turret.move(cmd["value"])
-			"turn":
-				turret.turn(cmd["value"])
-			"shoot":
-				turret.shoot()
-		await get_tree().create_timer(0.4).timeout
+func _on_timer_timeout() -> void:
+	if currentPhase != Phase.Interact:
+		return
+	print("Time's up! Turn skipped")
+	pending_program = null
+	currentPhase = Phase.enemyTurn
+	advancePhase()
 
 func runEnemyTurn() -> void:
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		if not is_instance_valid(enemy):
 			continue
 		var target = turret_lookup.values()[0]
-		enemy.decide_action(target)
-		await get_tree().create_timer(0.4).timeout
+		await enemy.decide_action(target)
+		await get_tree().create_timer(0.2).timeout
 
 func show_feedback(won: bool) -> void:
 	var overlay = get_node("../feedbackOverlay")
 	overlay.show_result(won)
 
-func _on_commands_ready(commands: Array) -> void:
-	pending_commands = commands
+func _on_program_ready(program) -> void:
+	program.turret_lookup = turret_lookup
+	pending_program = program
 	advancePhase()
+
+func count_alive(group_name: String) -> int:
+	var alive = 0
+	for node in get_tree().get_nodes_in_group(group_name):
+		if not node.is_destroyed:
+			alive += 1
+	return alive

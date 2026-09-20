@@ -1,6 +1,5 @@
 res://scenes/levels/level1.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
-res://scripts/turnManager.gd
-res://scenes/levels/feedbackOverlay.gd
 res://scripts/turret.gd
+res://scripts/enemyTurret.gd

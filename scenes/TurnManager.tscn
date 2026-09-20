@@ -4,3 +4,7 @@
 
 [node name="TurnManager" type="Node" unique_id=1697470384]
 script = ExtResource("1_kib82")
+
+[node name="Timer" type="Timer" parent="." unique_id=2068583225]
+wait_time = 90.0
+one_shot = true

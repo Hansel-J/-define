@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_yqjtg"]
 [ext_resource type="Theme" uid="uid://fagrc8sef618" path="res://UI themes/main_menu_buttons.tres" id="2_lnu2h"]
-[ext_resource type="Script" uid="uid://ceth5mkmw3cnm" path="res://scenes/play_button.gd" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://ceth5mkmw3cnm" path="res://scripts/play_button.gd" id="3_lnu2h"]
 
 [node name="Game" type="Node2D" unique_id=810266438]
 

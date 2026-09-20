@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://de7ska0axk6cw"]
 
 [ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_3shnc"]
-[ext_resource type="Script" uid="uid://cik5jewfsfa3i" path="res://scenes/level_1.gd" id="2_p0wlc"]
+[ext_resource type="Script" uid="uid://cik5jewfsfa3i" path="res://scripts/level_1.gd" id="2_p0wlc"]
 
 [node name="LevelSelect" type="Node" unique_id=276795798]
 

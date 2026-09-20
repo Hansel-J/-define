@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://12malu8pk0r4"]
 
-[ext_resource type="Script" uid="uid://unvgx37m5fmk" path="res://scenes/shell_panel.gd" id="1_fc2cl"]
+[ext_resource type="Script" uid="uid://unvgx37m5fmk" path="res://scripts/shell_panel.gd" id="1_fc2cl"]
 
 [sub_resource type="FontVariation" id="FontVariation_fc2cl"]
 

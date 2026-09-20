@@ -1,62 +1,62 @@
 extends Node2D
+@export var tilemap: TileMapLayer
 
 var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
-const TILE_SIZE = 64 #subject to change
+const TILE_SIZE = 32
 const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)]
-var enemy_group := "enemy"   # overridden to "player" in enemyTurret.gd
+
+const GRID_MIN := Vector2i(0, 0)
+const GRID_MAX := Vector2i(5, 0)  # subject to change
+
+var enemy_group := "enemy"
 var is_destroyed := false
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void: #test movement and features
+func _ready() -> void:
 	add_to_group("player")
+	_sync_grid_position()
+	
+func _sync_grid_position() -> void:
 	gridPosition = Vector2i(round(position.x / TILE_SIZE), round(position.y / TILE_SIZE))
-	#await get_tree().create_timer(1).timeout;
-	#move(1);
-	#await get_tree().create_timer(1).timeout;
-	#turn(270);
-	#await get_tree().create_timer(1).timeout;
-	#shoot();
 
-func move(steps: int):
+func is_within_bounds(pos: Vector2i) -> bool:
+	if tilemap == null:
+		return true
+	return tilemap.get_cell_source_id(pos) != -1
+
+func move(steps: int) -> void:
 	for i in steps:
-		gridPosition += DIRECTIONS[facing];
-		position = gridPosition * TILE_SIZE;
+		if not is_within_bounds(gridPosition + DIRECTIONS[facing]):
+			break
+		gridPosition += DIRECTIONS[facing]
+		position = gridPosition * TILE_SIZE
+		await get_tree().create_timer(0.5).timeout
 
-func turn(degrees: int): 
-	var steps = floor(degrees/90);
-	facing =wrapi(facing + steps, 0, 4);
-	rotation_degrees = facing * 90;
+func turn(degrees: int) -> void:
+	var steps = degrees / 90
+	facing = wrapi(facing + steps, 0, 4)
+	rotation_degrees = facing * 90
+	await get_tree().create_timer(0.5).timeout
 
-func shoot():
-	#facing: int = 0 #(0=up,1=right,2=down,3=left)
-	var turretDirection
-	if facing == 0:
-		turretDirection = "up";
-	elif facing == 1:
-		turretDirection = "right";
-	elif facing == 2:
-		turretDirection = "down";
-	elif facing == 3:
-		turretDirection = "left";
-	print(name, ' fired facing ', turretDirection ,'/n');
+func shoot() -> void:
+	var dir = DIRECTIONS[facing]
 	for target in get_tree().get_nodes_in_group(enemy_group):
 		if target.is_destroyed:
 			continue
-		if gridPosition.x == target.gridPosition.x or gridPosition.y == target.gridPosition.y:
+		var diff = target.gridPosition - gridPosition
+		var hit = false
+		if dir.x != 0:
+			hit = diff.y == 0 and diff.x != 0 and sign(diff.x) == sign(dir.x)
+		else:
+			hit = diff.x == 0 and diff.y != 0 and sign(diff.y) == sign(dir.y)
+		if hit:
 			target.destroy()
 			print(name, " hit ", target.name)
+			await get_tree().create_timer(0.5).timeout
 			return
 	print(name, " fired, no target hit")
+	await get_tree().create_timer(0.5).timeout
 
 func destroy() -> void:
 	is_destroyed = true
 	queue_free()
-	
-func snapToGrid() -> void:
-	position = gridPosition * TILE_SIZE;
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
