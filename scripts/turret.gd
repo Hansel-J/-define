@@ -21,8 +21,14 @@ func _sync_grid_position() -> void:
 
 func is_within_bounds(pos: Vector2i) -> bool:
 	if tilemap == null:
+		print("No tilemap assigned - movement unrestricted")
 		return true
-	return tilemap.get_cell_source_id(pos) != -1
+	var offset = Vector2((pos - gridPosition) * TILE_SIZE)
+	var global_target = global_position + offset
+	var map_coords = tilemap.local_to_map(tilemap.to_local(global_target))
+	var source_id = tilemap.get_cell_source_id(map_coords)
+	print("Checking tile at ", map_coords, " - source_id: ", source_id)
+	return source_id != -1
 
 func move(steps: int) -> void:
 	for i in steps:
