@@ -14,7 +14,7 @@ func advancePhase():
 	match currentPhase:
 		Phase.Observe:
 			currentPhase = Phase.Interact
-			$Timer.start()
+			#$Timer.start()
 			print("Interact")
 		Phase.Interact:
 			currentPhase = Phase.Execute

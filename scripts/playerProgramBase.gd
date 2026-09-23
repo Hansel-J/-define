@@ -2,3 +2,10 @@ extends RefCounted
 class_name PlayerProgramBase
 
 var turret_lookup: Dictionary = {}
+
+func scan_enemies() -> Array:
+	var positions = []
+	for enemy in Engine.get_main_loop().root.get_nodes_in_group("enemy"):
+		if not enemy.is_destroyed:
+			positions.append(enemy.gridPosition)
+	return positions

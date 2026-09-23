@@ -3,11 +3,8 @@ extends Node2D
 
 var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
-const TILE_SIZE = 96
+const TILE_SIZE = 96  # fallback only, used if no tilemap is assigned
 const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)]
-
-#const GRID_MIN := Vector2i(0, 0)
-#const GRID_MAX := Vector2i(5, 0)  # subject to change
 
 var enemy_group := "enemy"
 var is_destroyed := false
@@ -15,27 +12,30 @@ var is_destroyed := false
 func _ready() -> void:
 	add_to_group("player")
 	_sync_grid_position()
-	
+
 func _sync_grid_position() -> void:
-	gridPosition = Vector2i(round(position.x / TILE_SIZE), round(position.y / TILE_SIZE))
+	if tilemap == null:
+		gridPosition = Vector2i(round(position.x / TILE_SIZE), round(position.y / TILE_SIZE))
+		return
+	gridPosition = tilemap.local_to_map(tilemap.to_local(global_position))
+
+func _snap_to_tile() -> void:
+	if tilemap == null:
+		position = gridPosition * TILE_SIZE
+		return
+	global_position = tilemap.to_global(tilemap.map_to_local(gridPosition))
 
 func is_within_bounds(pos: Vector2i) -> bool:
 	if tilemap == null:
-		print("No tilemap assigned - movement unrestricted")
 		return true
-	var offset = Vector2((pos - gridPosition) * TILE_SIZE)
-	var global_target = global_position + offset
-	var map_coords = tilemap.local_to_map(tilemap.to_local(global_target))
-	var source_id = tilemap.get_cell_source_id(map_coords)
-	print("Checking tile at ", map_coords, " - source_id: ", source_id)
-	return source_id != -1
+	return tilemap.get_cell_source_id(pos) != -1
 
 func move(steps: int) -> void:
 	for i in steps:
 		if not is_within_bounds(gridPosition + DIRECTIONS[facing]):
 			break
 		gridPosition += DIRECTIONS[facing]
-		position = gridPosition * TILE_SIZE
+		_snap_to_tile()
 		await get_tree().create_timer(0.5).timeout
 
 func turn(degrees: int) -> void:
