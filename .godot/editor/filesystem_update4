@@ -2,4 +2,3 @@ res://scenes/levels/level1.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
 res://scripts/turret.gd
-res://scripts/enemyTurret.gd

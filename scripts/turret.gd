@@ -3,11 +3,11 @@ extends Node2D
 
 var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
-const TILE_SIZE = 32
+const TILE_SIZE = 96
 const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)]
 
-const GRID_MIN := Vector2i(0, 0)
-const GRID_MAX := Vector2i(5, 0)  # subject to change
+#const GRID_MIN := Vector2i(0, 0)
+#const GRID_MAX := Vector2i(5, 0)  # subject to change
 
 var enemy_group := "enemy"
 var is_destroyed := false
