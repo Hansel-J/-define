@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cfk7bpj40kdx4"]
+
+[sub_resource type="GDScript" id="GDScript_2icas"]
+script/source = "extends Control
+
+@export var turret_node: Node2D
+
+func _get_drag_data(at_position: Vector2):
+	var preview = Label.new()
+	preview.text = \"Turret\"
+	set_drag_preview(preview)
+	return {\"type\": \"turret_ref\", \"node\": turret_node}"
+
+[node name="dragTurret" type="Control" unique_id=215046818]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+mouse_filter = 1
+script = SubResource("GDScript_2icas")
+
+[node name="Label" type="Label" parent="." unique_id=364676639]
+layout_mode = 0
+offset_left = -34.0
+offset_top = 32.0
+offset_right = 74.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 12
+text = "Drag turret"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://12malu8pk0r4"]
 
 [ext_resource type="Script" uid="uid://unvgx37m5fmk" path="res://scripts/shell_panel.gd" id="1_fc2cl"]
+[ext_resource type="Script" uid="uid://bb6gj2anun02x" path="res://scripts/textEdit.gd" id="2_33yu1"]
 
 [sub_resource type="FontVariation" id="FontVariation_fc2cl"]
 
@@ -10,6 +11,8 @@ base_font = SubResource("FontVariation_fc2cl")
 [node name="ShellPanel" type="Control" unique_id=623188159]
 layout_mode = 3
 anchors_preset = 0
+offset_right = 340.0
+offset_bottom = 500.0
 script = ExtResource("1_fc2cl")
 
 [node name="runButton" type="Button" parent="." unique_id=879138085]
@@ -27,6 +30,7 @@ offset_top = 17.0
 offset_right = 335.0
 offset_bottom = 491.0
 theme_override_fonts/font = SubResource("FontVariation_33yu1")
+script = ExtResource("2_33yu1")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1547345826]
 layout_mode = 0
@@ -46,3 +50,9 @@ text = "shoot()"
 [node name="turnTemplateButton" type="Button" parent="HBoxContainer" unique_id=1842010619]
 layout_mode = 2
 text = "turn()"
+
+[node name="NamePromptDialog" type="ConfirmationDialog" parent="." unique_id=925937618]
+
+[node name="NameLineEdit" type="LineEdit" parent="NamePromptDialog" unique_id=1559803525]
+offset_right = 68.5
+offset_bottom = 31.0

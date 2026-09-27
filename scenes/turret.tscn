@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ceoa3ydesr4ja" path="res://scripts/turret.gd" id="1_el7wl"]
 [ext_resource type="Texture2D" uid="uid://du5o8ixf3dnns" path="res://assets/turret_placeholder.png" id="2_el7wl"]
+[ext_resource type="Script" uid="uid://c5mdy1ggsw3ww" path="res://scripts/turretNameTag.gd" id="3_485p4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_485p4"]
+size = Vector2(60, 82)
 
 [node name="Turret" type="Node2D" unique_id=2139678057]
 script = ExtResource("1_el7wl")
@@ -11,3 +15,18 @@ position = Vector2(0, -10)
 rotation = -1.5707964
 scale = Vector2(0.063131355, 0.063131355)
 texture = ExtResource("2_el7wl")
+
+[node name="NameTag" type="Label" parent="." unique_id=1589483226]
+top_level = true
+offset_left = -43.0
+offset_top = 32.0
+offset_right = 44.0
+offset_bottom = 62.0
+text = "Drag turret"
+script = ExtResource("3_485p4")
+
+[node name="HoverArea" type="Area2D" parent="." unique_id=533162112]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=1761131489]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_485p4")

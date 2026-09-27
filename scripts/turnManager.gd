@@ -6,8 +6,8 @@ var pending_program = null
 var turret_lookup := {}
 
 func _ready() -> void:
-	turret_lookup = {"A": get_node("../Turret")}
-	$Timer.timeout.connect(_on_timer_timeout)
+	turret_lookup = {}
+	$Timer.timeout.connect(_on_timer_timeout)	
 	advancePhase()
 
 func advancePhase():

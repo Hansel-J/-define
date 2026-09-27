@@ -8,16 +8,40 @@ const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)
 
 var enemy_group := "enemy"
 var is_destroyed := false
+@onready var name_tag = get_node_or_null("NameTag")
+@onready var hover_area = get_node_or_null("HoverArea")
 
 func _ready() -> void:
 	add_to_group("player")
 	_sync_grid_position()
+	if name_tag:
+		name_tag.turret_node = self
+		name_tag.text = "?"
+		name_tag.modulate.a = 0.0
+	if hover_area:
+		hover_area.mouse_entered.connect(_on_hover_area_mouse_entered)
+		hover_area.mouse_exited.connect(_on_hover_area_mouse_exited)
+
+func _on_hover_area_mouse_entered() -> void:
+	if name_tag:
+		name_tag.modulate.a = 1.0
+
+func _on_hover_area_mouse_exited() -> void:
+	if name_tag:
+		name_tag.modulate.a = 0.0
 
 func _sync_grid_position() -> void:
 	if tilemap == null:
 		gridPosition = Vector2i(round(position.x / TILE_SIZE), round(position.y / TILE_SIZE))
 		return
 	gridPosition = tilemap.local_to_map(tilemap.to_local(global_position))
+
+func _process(delta: float) -> void:
+	if name_tag:
+		name_tag.global_position = global_position + Vector2(-name_tag.size.x / 2.0, 30)
+
+func set_display_name(new_name: String) -> void:
+	name_tag.text = new_name
 
 func _snap_to_tile() -> void:
 	if tilemap == null:
