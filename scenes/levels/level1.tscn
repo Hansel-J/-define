@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://45mcn1y1q3tk" path="res://scenes/TurnManager.tscn" id="2_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="3_4nkto"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="4_bfxgj"]
-[ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scenes/levels/feedbackOverlay.gd" id="5_dywbp"]
+[ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="5_dywbp"]
+[ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_2r1tl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_1seuy")
@@ -216,6 +217,8 @@ text = "Level select"
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Next level"
+
+[node name="HUD" parent="." unique_id=1840153991 instance=ExtResource("7_2r1tl")]
 
 [connection signal="pressed" from="feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="feedbackOverlay" method="_on_menu_button_pressed"]

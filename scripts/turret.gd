@@ -38,7 +38,8 @@ func _sync_grid_position() -> void:
 
 func _process(delta: float) -> void:
 	if name_tag:
-		name_tag.global_position = global_position + Vector2(-name_tag.size.x / 2.0, 30)
+		#name_tag.global_position = global_position + Vector2(-name_tag.size.x / 2.0, 30)
+		name_tag.global_position = global_position - name_tag.size / 2.0
 
 func set_display_name(new_name: String) -> void:
 	name_tag.text = new_name

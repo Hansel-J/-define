@@ -11,6 +11,7 @@ var pending_default_name: String = ""
 
 func _ready() -> void:
 	program_ready.connect(turn_manager._on_program_ready)
+	textEdit.text_changed.connect(_on_text_changed)
 	$runButton.pressed.connect(_on_run_pressed)
 	$HBoxContainer/moveTemplateButton.pressed.connect(_on_move_pressed)
 	$HBoxContainer/shootTemplateButton.pressed.connect(_on_shoot_pressed)
@@ -28,6 +29,10 @@ func _on_shoot_pressed() -> void:
 
 func _on_run_pressed() -> void:
 	turn_manager.get_node("Timer").stop()
+	var used_lines = _count_active_lines()
+	if max_instruction_lines > 0 and used_lines > max_instruction_lines:
+		print("Too many instructions - max is ", max_instruction_lines)
+		return
 
 	var preamble = ""
 	for turret_name in turn_manager.turret_lookup.keys():
@@ -66,3 +71,17 @@ func _on_name_prompt_confirmed() -> void:
 	turn_manager.turret_lookup[chosen_name] = pending_turret_node
 	pending_turret_node.set_display_name(chosen_name)
 	textEdit.insert_text_at_caret("#define turret as %s\n" % chosen_name)
+
+func _count_active_lines() -> int:
+	var count = 0
+	for line in textEdit.text.split("\n"):
+		var trimmed = line.strip_edges()
+		if trimmed != "" and not trimmed.begins_with("#"):
+			count += 1
+	return count
+	
+func _on_text_changed() -> void:
+	instruction_count_changed.emit(_count_active_lines(), max_instruction_lines)
+
+signal instruction_count_changed(used: int, max_lines: int)
+@export var max_instruction_lines := 5  # 0 = unlimited, set per level

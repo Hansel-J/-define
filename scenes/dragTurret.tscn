@@ -1,15 +1,6 @@
 [gd_scene format=3 uid="uid://cfk7bpj40kdx4"]
 
-[sub_resource type="GDScript" id="GDScript_2icas"]
-script/source = "extends Control
-
-@export var turret_node: Node2D
-
-func _get_drag_data(at_position: Vector2):
-	var preview = Label.new()
-	preview.text = \"Turret\"
-	set_drag_preview(preview)
-	return {\"type\": \"turret_ref\", \"node\": turret_node}"
+[ext_resource type="Script" uid="uid://cuoo0lehf81ke" path="res://scripts/dragTurret.gd" id="1_8vouk"]
 
 [node name="dragTurret" type="Control" unique_id=215046818]
 layout_mode = 3
@@ -18,7 +9,7 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 mouse_filter = 1
-script = SubResource("GDScript_2icas")
+script = ExtResource("1_8vouk")
 
 [node name="Label" type="Label" parent="." unique_id=364676639]
 layout_mode = 0

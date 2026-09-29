@@ -4,7 +4,7 @@ enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
 var pending_program = null
 var turret_lookup := {}
-
+var turn_count := 0
 func _ready() -> void:
 	turret_lookup = {}
 	$Timer.timeout.connect(_on_timer_timeout)	
@@ -13,8 +13,13 @@ func _ready() -> void:
 func advancePhase():
 	match currentPhase:
 		Phase.Observe:
+			turn_count += 1
+			turn_changed.emit(turn_count, max_turns)
+			if max_turns > 0 and turn_count > max_turns:
+				show_feedback(false)
+				return
 			currentPhase = Phase.Interact
-			#$Timer.start()
+			$Timer.start()
 			print("Interact")
 		Phase.Interact:
 			currentPhase = Phase.Execute
@@ -69,3 +74,6 @@ func count_alive(group_name: String) -> int:
 		if not node.is_destroyed:
 			alive += 1
 	return alive
+
+signal turn_changed(current: int, max_turns: int)
+@export var max_turns := 3  # 0 = unlimited

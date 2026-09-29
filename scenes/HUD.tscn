@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ba0y6h67jbgvj"]
+
+[ext_resource type="Script" uid="uid://b25u58o21eefu" path="res://scripts/HUD.gd" id="1_qpvh6"]
+
+[node name="HUD" type="Control" unique_id=1840153991]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qpvh6")
+
+[node name="TurnLabel" type="Label" parent="." unique_id=1693795036]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="PipsContainer" type="HBoxContainer" parent="." unique_id=1163097739]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

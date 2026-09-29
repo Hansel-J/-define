@@ -1,5 +1,5 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1790533581
+::res://::1790657432
 icon.svg::CompressedTexture2D::179070383130823074::1786431761::1786431770::1::::<><><>0<>0<>6e1c6ea070674f09a9d4dbdf5981420a<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://assets/::1789475015
 enemyTurret_placeholder.png::CompressedTexture2D::7534898539422115583::1789054719::1789054722::1::::<><><>0<>0<>2f109ef09b5ad980a9a56e350b2e5dd5<>res://.godot/imported/enemyTurret_placeholder.png-16d8493760e9335efc5066805ba580b5.ctex::
@@ -7,28 +7,30 @@ turret_placeholder.png::CompressedTexture2D::8625879681541366840::1789054705::17
 world_tileset.png::CompressedTexture2D::5291584816800348824::1789475014::1789475015::1::::<><><>0<>0<>b5433613b59aa63de7e35acdd56f1d68<>res://.godot/imported/world_tileset.png-43b294f106264424c84ae223dbce0789.ctex::
 ::res://game/::1786433160
 ::res://nodes/::1786433154
-::res://scenes/::1790507920
-dragTurret.tscn::PackedScene::5146374895784318455::1790486036::0::1::::<><><>0<>0<><>::uid://b5ljje3em2icg::::res://scripts/drag_turret.gd
+::res://scenes/::1790657398
+dragTurret.tscn::PackedScene::5146374895784318455::1790657398::0::1::::<><><>0<>0<><>::
 enemyTurret.tscn::PackedScene::5335230316266650494::1789061374::0::1::::<><><>0<>0<><>::uid://dfl7xb4lfm27d::::res://assets/enemyTurret_placeholder.png<>uid://b6do2xydiyht1::::res://scripts/enemyTurret.gd
-game.tscn::PackedScene::6361711663881731890::1790259744::0::1::::<><><>0<>0<><>::uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://fagrc8sef618::::res://UI themes/main_menu_buttons.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd
+game.tscn::PackedScene::6361711663881731890::1790656771::0::1::::<><><>0<>0<><>::uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://fagrc8sef618::::res://UI themes/main_menu_buttons.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd
+HUD.tscn::PackedScene::2439543112000437827::1790657326::0::1::::<><><>0<>0<><>::uid://b25u58o21eefu::::res://scripts/HUD.gd
 level_select.tscn::PackedScene::7507188316221465942::1790404636::0::1::::<><><>0<>0<><>::uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://cik5jewfsfa3i::::res://scripts/level_1.gd
 shell_panel.tscn::PackedScene::1881377348034429987::1790506901::0::1::::<><><>0<>0<><>::uid://unvgx37m5fmk::::res://scripts/shell_panel.gd<>uid://bb6gj2anun02x::::res://scripts/textEdit.gd
 TurnManager.tscn::PackedScene::2098140697720063264::1789814319::0::1::::<><><>0<>0<><>::uid://dud0fxsqkwq5s::::res://scripts/turnManager.gd
-turret.tscn::PackedScene::4174705147868896446::1790507920::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://du5o8ixf3dnns::::res://assets/turret_placeholder.png<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd
-::res://scenes/levels/::1790494538
-feedbackOverlay.gd::GDScript::8898088520928335558::1789457329::0::1::::<>Control<><>0<>0<><>::
-level1.tscn::PackedScene::1739366494002559735::1790494538::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scenes/levels/feedbackOverlay.gd
-::res://scripts/::1790506901
-drag_turret.gd::GDScript::4515356926755544834::1790247023::0::1::::<>Control<><>0<>0<><>::
+turret.tscn::PackedScene::4174705147868896446::1790534990::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://du5o8ixf3dnns::::res://assets/turret_placeholder.png<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd
+::res://scenes/levels/::1790657000
+level1.tscn::PackedScene::1739366494002559735::1790657450::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scenes/levels/feedbackOverlay.gd
+::res://scripts/::1790657432
+dragTurret.gd::GDScript::6206414795712165880::1790657424::0::1::::<>Control<><>0<>0<><>::
 enemyTurret.gd::GDScript::4569367469328755292::1789922586::0::1::::<>Node2D<><>0<>0<><>::
+HUD.gd::GDScript::4344720464373724654::1790656771::0::1::::<>Control<><>0<>0<><>::
 level_1.gd::GDScript::5356833720289723304::1788720233::0::1::::<>Button<><>0<>0<><>::
 playerProgramBase.gd::GDScript::9077580427086486687::1790162731::0::1::::PlayerProgramBase<>RefCounted<><>0<>0<><>::
 play_button.gd::GDScript::5093299158335953166::1788719553::0::1::::<>Button<><>0<>0<><>::
-shell_panel.gd::GDScript::1431900807937681766::1790494538::0::1::::<>Control<><>0<>0<><>::
-textEdit.gd::GDScript::2520987030557111257::1790494334::0::1::::<>TextEdit<><>0<>0<><>::
-turnManager.gd::GDScript::8570760147475563422::1790259743::0::1::::<>Node<><>0<>0<><>::
-turret.gd::GDScript::5082549298125820046::1790494301::0::1::::<>Node2D<><>0<>0<><>::
-turretNameTag.gd::GDScript::6903505594781402498::1790506901::0::1::::<>Label<><>0<>0<><>::
-::res://UI themes/::1790506868
-main_menu_buttons.tres::Theme::351339035491806201::1790506868::0::1::::<><><>0<>0<><>::
-test_theme.tres::Theme::8685963003922487321::1790506868::0::1::::<><><>0<>0<><>::
+feedbackOverlay.gd::GDScript::8898088520928335558::1789457329::0::1::::<>Control<><>0<>0<><>::
+shell_panel.gd::GDScript::1431900807937681766::1790657326::0::1::::<>Control<><>0<>0<><>::
+textEdit.gd::GDScript::2520987030557111257::1790534165::0::1::::<>TextEdit<><>0<>0<><>::
+turnManager.gd::GDScript::8570760147475563422::1790657243::0::1::::<>Node<><>0<>0<><>::
+turret.gd::GDScript::5082549298125820046::1790535071::0::1::::<>Node2D<><>0<>0<><>::
+turretNameTag.gd::GDScript::6903505594781402498::1790534708::0::1::::<>Label<><>0<>0<><>::
+::res://UI themes/::1790656250
+main_menu_buttons.tres::Theme::351339035491806201::1790656250::0::1::::<><><>0<>0<><>::
+test_theme.tres::Theme::8685963003922487321::1790656250::0::1::::<><><>0<>0<><>::
