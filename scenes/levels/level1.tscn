@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="4_bfxgj"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="5_dywbp"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_2r1tl"]
+[ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_8a7m2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_1seuy")
@@ -143,7 +144,7 @@ sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAYAAAAAAA8AAAAQAAQAAAAAAA8AAAAQAAIAAAAAAA8AAAAQAAcAAAADAAkAAAAQAAUAAAADAAkAAAAQAAMAAAADAAkAAAAQAAEAAAADAAkAAAAOAAEAAAADAAkAAAAMAAEAAAADAAkAAAAKAAEAAAADAAkAAAAIAAEAAAADAAkAAAAGAAEAAAADAAkAAAAPAAEAAAAAAA8AAAANAAEAAAAAAA8AAAALAAEAAAAAAA8AAAAJAAEAAAAAAA8AAAAHAAEAAAAAAA8AAAA=")
+tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAYAAAAAAA8AAAAQAAQAAAAAAA8AAAAQAAIAAAAAAA8AAAAQAAcAAAADAAkAAAAQAAUAAAADAAkAAAAQAAMAAAADAAkAAAAQAAEAAAADAAkAAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -217,6 +218,8 @@ text = "Level select"
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Next level"
+script = ExtResource("7_8a7m2")
+target_scene_path = "res://scenes/levels/level2.tscn"
 
 [node name="HUD" parent="." unique_id=1840153991 instance=ExtResource("7_2r1tl")]
 

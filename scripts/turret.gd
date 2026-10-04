@@ -16,7 +16,7 @@ func _ready() -> void:
 	_sync_grid_position()
 	if name_tag:
 		name_tag.turret_node = self
-		name_tag.text = "?"
+		name_tag.text = "Drag turret"
 		name_tag.modulate.a = 0.0
 	if hover_area:
 		hover_area.mouse_entered.connect(_on_hover_area_mouse_entered)
@@ -87,6 +87,9 @@ func shoot() -> void:
 			return
 	print(name, " fired, no target hit")
 	await get_tree().create_timer(0.5).timeout
+
+func wall_ahead() -> bool:
+	return not is_within_bounds(gridPosition + DIRECTIONS[facing])
 
 func destroy() -> void:
 	is_destroyed = true

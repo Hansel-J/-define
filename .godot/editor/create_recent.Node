@@ -1,3 +1,5 @@
+VBoxContainer
+MarginContainer
 HBoxContainer
 Label
 Control
@@ -11,4 +13,3 @@ Node
 TileMap
 ColorRect
 Button
-VBoxContainer

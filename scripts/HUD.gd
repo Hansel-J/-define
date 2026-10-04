@@ -1,7 +1,7 @@
 extends Control
 
-@onready var turn_label = $TurnLabel
-@onready var pips_container = $PipsContainer
+@onready var turn_label = $MarginContainer/VBoxContainer/TurnLabel
+@onready var pips_container = $MarginContainer/VBoxContainer/PipsContainer
 
 func _ready() -> void:
 	var turn_manager = get_node("../TurnManager")
@@ -22,8 +22,17 @@ func _on_instruction_count_changed(used: int, max_lines: int) -> void:
 		child.queue_free()
 	if max_lines <= 0:
 		return
+
+	var fill_color := Color.GREEN
+	if used >= max_lines:
+		fill_color = Color.RED
+	elif used >= ceil(max_lines * 2.0 / 3.0):
+		fill_color = Color.ORANGE
+	elif used >= ceil(max_lines / 3.0):
+		fill_color = Color.GREEN
+
 	for i in max_lines:
 		var pip = ColorRect.new()
 		pip.custom_minimum_size = Vector2(16, 16)
-		pip.color = Color.ORANGE if i < used else Color.DARK_GRAY
+		pip.color = fill_color if i < used else Color.DARK_GRAY
 		pips_container.add_child(pip)

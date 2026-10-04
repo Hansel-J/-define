@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://de7ska0axk6cw"]
 
 [ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_3shnc"]
-[ext_resource type="Script" uid="uid://cik5jewfsfa3i" path="res://scripts/level_1.gd" id="2_p0wlc"]
+[ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="2_p0wlc"]
 
 [node name="LevelSelect" type="Node" unique_id=276795798]
 
@@ -37,39 +37,51 @@ size_flags_stretch_ratio = 20.0
 layout_mode = 2
 text = "1"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level1.tscn"
 
 [node name="Level2" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=900466417]
 layout_mode = 2
 text = "2"
+script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level2.tscn"
 
 [node name="Level3" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=206559190]
 layout_mode = 2
 text = "3"
+script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level3.tscn"
 
 [node name="Level4" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=24742593]
 layout_mode = 2
 text = "4"
+script = ExtResource("2_p0wlc")
 
 [node name="Level5" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=372118810]
 layout_mode = 2
 text = "5"
+script = ExtResource("2_p0wlc")
 
 [node name="Level6" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=862732719]
 layout_mode = 2
 text = "6"
+script = ExtResource("2_p0wlc")
 
 [node name="Level7" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=636200124]
 layout_mode = 2
 text = "7"
+script = ExtResource("2_p0wlc")
 
 [node name="Level8" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=711884919]
 layout_mode = 2
 text = "8"
+script = ExtResource("2_p0wlc")
 
 [node name="Level9" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=1550149162]
 layout_mode = 2
 text = "9"
+script = ExtResource("2_p0wlc")
 
 [node name="Level10" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=1643077703]
 layout_mode = 2
 text = "10"
+script = ExtResource("2_p0wlc")
