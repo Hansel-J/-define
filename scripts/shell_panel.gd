@@ -47,11 +47,15 @@ func _on_run_pressed() -> void:
 	var script = GDScript.new()
 	script.source_code = source
 	var err = script.reload()
-
+	
 	if err != OK:
 		print("Syntax error - check indentation, colons, and parentheses")
 		return
-
+	
+	if _contains_if_statement(textEdit.text):
+		turn_manager.player_used_if = true
+		turn_manager.objectives_updated.emit()
+	
 	var program = script.new()
 	program_ready.emit(program)
 
@@ -82,6 +86,25 @@ func _count_active_lines() -> int:
 	
 func _on_text_changed() -> void:
 	instruction_count_changed.emit(_count_active_lines(), max_instruction_lines)
+
+func _contains_if_statement(source: String) -> bool:
+	var lines = source.split("\n")
+	var if_regex = RegEx.new()
+	if_regex.compile("^(\\t*)if\\s.*:\\s*$")
+
+	for i in lines.size():
+		var m = if_regex.search(lines[i])
+		if m:
+			var if_indent = m.get_string(1).length()
+			if i + 1 < lines.size():
+				var next_line = lines[i + 1]
+				var next_indent = 0
+				while next_indent < next_line.length() and next_line[next_indent] == "\t":
+					next_indent += 1
+				var next_trimmed = next_line.strip_edges()
+				if next_trimmed != "" and next_indent > if_indent:
+					return true
+	return false
 
 signal instruction_count_changed(used: int, max_lines: int)
 @export var max_instruction_lines := 5  # 0 = unlimited, set per level

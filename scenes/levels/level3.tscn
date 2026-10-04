@@ -141,8 +141,10 @@ sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 script = ExtResource("1_8w0pe")
 tilemap = NodePath("levelMap/Layer0")
 enemy_turret = NodePath("EnemyTurret")
+top_exit_tile = Vector2i(11, 3)
 left_exit_tile = Vector2i(10, 4)
 right_exit_tile = Vector2i(12, 4)
+top_enemy_position = Vector2i(11, 0)
 left_enemy_position = Vector2i(7, 4)
 right_enemy_position = Vector2i(15, 4)
 
@@ -160,6 +162,7 @@ position = Vector2(736, 546)
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("3_7eb4w")]
+require_if_statement = true
 
 [node name="ShellPanel" parent="." unique_id=623188159 instance=ExtResource("4_hadiw")]
 mouse_filter = 1

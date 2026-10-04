@@ -2,14 +2,18 @@ extends Control
 
 @onready var turn_label = $MarginContainer/VBoxContainer/TurnLabel
 @onready var pips_container = $MarginContainer/VBoxContainer/PipsContainer
+@onready var objectives_container = $MarginContainer/VBoxContainer/ObjectivesContainer
+var turn_manager_ref
 
 func _ready() -> void:
-	var turn_manager = get_node("../TurnManager")
+	turn_manager_ref = get_node("../TurnManager")
 	var shell_panel = get_node("../ShellPanel")
-	turn_manager.turn_changed.connect(_on_turn_changed)
+	turn_manager_ref.turn_changed.connect(_on_turn_changed)
+	turn_manager_ref.objectives_updated.connect(_refresh_objectives)
 	shell_panel.instruction_count_changed.connect(_on_instruction_count_changed)
-	_on_turn_changed(turn_manager.turn_count, turn_manager.max_turns)
+	_on_turn_changed(turn_manager_ref.turn_count, turn_manager_ref.max_turns)
 	_on_instruction_count_changed(0, shell_panel.max_instruction_lines)
+	_build_objectives_list()
 
 func _on_turn_changed(current: int, max_turns: int) -> void:
 	if max_turns > 0:
@@ -36,3 +40,22 @@ func _on_instruction_count_changed(used: int, max_lines: int) -> void:
 		pip.custom_minimum_size = Vector2(16, 16)
 		pip.color = fill_color if i < used else Color.DARK_GRAY
 		pips_container.add_child(pip)
+
+func _build_objectives_list() -> void:
+	for child in objectives_container.get_children():
+		child.queue_free()
+	for desc in turn_manager_ref.objective_descriptions:
+		var label = Label.new()
+		label.text = "- " + desc
+		objectives_container.add_child(label)
+	if turn_manager_ref.require_if_statement:
+		var if_label = Label.new()
+		if_label.name = "IfObjectiveLabel"
+		if_label.text = "- Use at least one if-statement"
+		objectives_container.add_child(if_label)
+		
+func _refresh_objectives() -> void:
+	var if_label = objectives_container.get_node_or_null("IfObjectiveLabel")
+	if if_label and turn_manager_ref.player_used_if:
+		if_label.add_theme_color_override("font_color", Color.GREEN)
+		if_label.text = "- Use at least one if-statement"

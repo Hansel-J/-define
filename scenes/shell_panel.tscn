@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://unvgx37m5fmk" path="res://scripts/shell_panel.gd" id="1_fc2cl"]
 [ext_resource type="Script" uid="uid://bb6gj2anun02x" path="res://scripts/textEdit.gd" id="2_33yu1"]
-
-[sub_resource type="FontVariation" id="FontVariation_fc2cl"]
+[ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="2_usrav"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
-base_font = SubResource("FontVariation_fc2cl")
+base_font = ExtResource("2_usrav")
 
 [node name="ShellPanel" type="Control" unique_id=623188159]
 layout_mode = 3

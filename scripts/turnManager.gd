@@ -1,4 +1,9 @@
 extends Node
+signal objectives_updated
+
+@export var objective_descriptions: Array[String] = ["Defeat all enemy turrets"]
+@export var require_if_statement: bool = false
+var player_used_if := false
 
 enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
@@ -27,10 +32,21 @@ func advancePhase():
 			if pending_program:
 				await pending_program.run()
 			advancePhase()
+		#Phase.Execute:
+			#if count_alive("enemy") == 0:
+				#show_feedback(true)
+				#return
+			#currentPhase = Phase.enemyTurn
+			#print("enemy turn")
+			#await runEnemyTurn()
+			#advancePhase()
 		Phase.Execute:
 			if count_alive("enemy") == 0:
-				show_feedback(true)
-				return
+				if not require_if_statement or player_used_if:
+					show_feedback(true)
+					return
+				else:
+					print("All enemies defeated, but you must use at least one if-statement to clear this level!")
 			currentPhase = Phase.enemyTurn
 			print("enemy turn")
 			await runEnemyTurn()

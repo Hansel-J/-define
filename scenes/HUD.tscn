@@ -30,3 +30,6 @@ horizontal_alignment = 2
 [node name="PipsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1163097739]
 layout_mode = 2
 alignment = 2
+
+[node name="ObjectivesContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=409220803]
+layout_mode = 2
