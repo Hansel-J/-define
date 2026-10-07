@@ -40,7 +40,8 @@ func _on_run_pressed() -> void:
 
 	var body = ""
 	for line in textEdit.text.split("\n"):
-		body += "\t" + line + "\n"
+		var transformed = _auto_await(line)
+		body += "\t" + transformed + "\n"
 
 	var source = "extends \"res://scripts/playerProgramBase.gd\"\n\nfunc run():\n" + preamble + body
 
@@ -55,9 +56,21 @@ func _on_run_pressed() -> void:
 	if _contains_if_statement(textEdit.text):
 		turn_manager.player_used_if = true
 		turn_manager.objectives_updated.emit()
+		
+	if _contains_loop(textEdit.text):
+		turn_manager.player_used_loop = true
+		turn_manager.objectives_updated.emit()
 	
 	var program = script.new()
 	program_ready.emit(program)
+
+func _auto_await(line: String) -> String:
+	var regex = RegEx.new()
+	regex.compile("^(\\t*)([A-Za-z_][A-Za-z0-9_]*\\.(move|turn|shoot)\\(.*\\))\\s*$")
+	var m = regex.search(line)
+	if m:
+		return m.get_string(1) + "await " + m.get_string(2)
+	return line
 
 func register_turret_name(turret_node: Node2D) -> void:
 	var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -75,6 +88,7 @@ func _on_name_prompt_confirmed() -> void:
 	turn_manager.turret_lookup[chosen_name] = pending_turret_node
 	pending_turret_node.set_display_name(chosen_name)
 	textEdit.insert_text_at_caret("#define turret as %s\n" % chosen_name)
+	textEdit.register_variable_name(chosen_name)
 
 func _count_active_lines() -> int:
 	var count = 0
@@ -105,6 +119,11 @@ func _contains_if_statement(source: String) -> bool:
 				if next_trimmed != "" and next_indent > if_indent:
 					return true
 	return false
+
+func _contains_loop(source: String) -> bool:
+	var regex = RegEx.new()
+	regex.compile("(?m)^\\s*(for\\s+\\w+\\s+in\\s+.+:|while\\s+.+:)\\s*$")
+	return regex.search(source) != null
 
 signal instruction_count_changed(used: int, max_lines: int)
 @export var max_instruction_lines := 5  # 0 = unlimited, set per level

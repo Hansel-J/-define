@@ -22,7 +22,7 @@ offset_right = 320.0
 offset_bottom = 613.0
 text = "Run"
 
-[node name="TextEdit" type="TextEdit" parent="." unique_id=1694821869]
+[node name="TextEdit" type="CodeEdit" parent="." unique_id=1556455339]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 17.0

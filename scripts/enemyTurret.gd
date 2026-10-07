@@ -6,7 +6,11 @@ func _ready() -> void:
 	_sync_grid_position()
 
 func has_line_of_fire(target: Node) -> bool:
-	return gridPosition.x == target.gridPosition.x or gridPosition.y == target.gridPosition.y
+	var diff = target.gridPosition - gridPosition
+	if diff.x != 0 and diff.y != 0:
+		return false
+	var distance = abs(diff.x) + abs(diff.y)
+	return distance > 0 and distance <= shoot_range
 
 func face_target(target: Node) -> void:
 	var diff = target.gridPosition - gridPosition

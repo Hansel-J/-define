@@ -53,9 +53,18 @@ func _build_objectives_list() -> void:
 		if_label.name = "IfObjectiveLabel"
 		if_label.text = "- Use at least one if-statement"
 		objectives_container.add_child(if_label)
+	if turn_manager_ref.require_loop:
+		var loop_label = Label.new()
+		loop_label.name = "LoopObjectiveLabel"
+		loop_label.text = "- Use at least one loop"
+		objectives_container.add_child(loop_label)
 		
 func _refresh_objectives() -> void:
 	var if_label = objectives_container.get_node_or_null("IfObjectiveLabel")
 	if if_label and turn_manager_ref.player_used_if:
 		if_label.add_theme_color_override("font_color", Color.GREEN)
 		if_label.text = "- Use at least one if-statement"
+	var loop_label = objectives_container.get_node_or_null("LoopObjectiveLabel")
+	if loop_label and turn_manager_ref.player_used_loop:
+		loop_label.add_theme_color_override("font_color", Color.GREEN)
+		loop_label.text = "- Use at least one loop"

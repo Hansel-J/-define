@@ -1,9 +1,5 @@
-res://scenes/levels/level3.tscn
+res://scenes/levels/level4.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
-res://scripts/level3Randomizer.gd
-res://scripts/turnManager.gd
-res://scripts/shell_panel.gd
-res://scripts/HUD.gd
-res://scenes/HUD.tscn
-res://scenes/shell_panel.tscn
+res://scripts/turret.gd
+res://scripts/enemyTurret.gd

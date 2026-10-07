@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_72x3h"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="6_wb0vq"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_ah4rv"]
+[ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="8_7eb4w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_f7rt6")
@@ -166,7 +167,7 @@ require_if_statement = true
 
 [node name="ShellPanel" parent="." unique_id=623188159 instance=ExtResource("4_hadiw")]
 mouse_filter = 1
-max_instruction_lines = 7
+max_instruction_lines = 6
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_72x3h")]
 position = Vector2(480, 289)
@@ -229,6 +230,8 @@ text = "Level select"
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Next level"
+script = ExtResource("8_7eb4w")
+target_scene_path = "res://scenes/levels/level4.tscn"
 
 [node name="HUD" parent="." unique_id=1840153991 instance=ExtResource("7_ah4rv")]
 

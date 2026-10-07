@@ -1,3 +1,4 @@
+CodeEdit
 VBoxContainer
 MarginContainer
 HBoxContainer
@@ -11,4 +12,3 @@ Sprite2D
 Timer
 Node
 TileMap
-ColorRect

@@ -6,6 +6,7 @@ func show_result(won: bool) -> void:
 		$VBoxContainer/Label.text = "Mission Success"
 	else:
 		$VBoxContainer/Label.text = "Mission Failed"
+	$VBoxContainer/HBoxContainer/nextlvlButton.visible = won
 
 func _on_retry_button_pressed() -> void:
 	get_tree().reload_current_scene() 

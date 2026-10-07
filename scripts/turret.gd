@@ -1,6 +1,6 @@
 extends Node2D
 @export var tilemap: TileMapLayer
-
+@export var shoot_range := 4
 var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
 const TILE_SIZE = 96  # fallback only, used if no tilemap is assigned
@@ -71,20 +71,32 @@ func turn(degrees: int) -> void:
 
 func shoot() -> void:
 	var dir = DIRECTIONS[facing]
+	var nearest_target = null
+	var nearest_distance = INF
+
 	for target in get_tree().get_nodes_in_group(enemy_group):
 		if target.is_destroyed:
 			continue
 		var diff = target.gridPosition - gridPosition
-		var hit = false
+		var aligned = false
+		var distance = 0
 		if dir.x != 0:
-			hit = diff.y == 0 and diff.x != 0 and sign(diff.x) == sign(dir.x)
+			aligned = diff.y == 0 and diff.x != 0 and sign(diff.x) == sign(dir.x)
+			distance = abs(diff.x)
 		else:
-			hit = diff.x == 0 and diff.y != 0 and sign(diff.y) == sign(dir.y)
-		if hit:
-			target.destroy()
-			print(name, " hit ", target.name)
-			await get_tree().create_timer(0.5).timeout
-			return
+			aligned = diff.x == 0 and diff.y != 0 and sign(diff.y) == sign(dir.y)
+			distance = abs(diff.y)
+
+		if aligned and distance <= shoot_range and distance < nearest_distance:
+			nearest_target = target
+			nearest_distance = distance
+
+	if nearest_target:
+		nearest_target.destroy()
+		print(name, " hit ", nearest_target.name)
+		await get_tree().create_timer(0.5).timeout
+		return
+
 	print(name, " fired, no target hit")
 	await get_tree().create_timer(0.5).timeout
 

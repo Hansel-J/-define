@@ -55,6 +55,7 @@ target_scene_path = "res://scenes/levels/level3.tscn"
 layout_mode = 2
 text = "4"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level4.tscn"
 
 [node name="Level5" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=372118810]
 layout_mode = 2

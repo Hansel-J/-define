@@ -4,6 +4,8 @@ signal objectives_updated
 @export var objective_descriptions: Array[String] = ["Defeat all enemy turrets"]
 @export var require_if_statement: bool = false
 var player_used_if := false
+@export var require_loop: bool = false
+var player_used_loop := false
 
 enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
@@ -42,11 +44,18 @@ func advancePhase():
 			#advancePhase()
 		Phase.Execute:
 			if count_alive("enemy") == 0:
-				if not require_if_statement or player_used_if:
+				var if_ok = not require_if_statement or player_used_if
+				var loop_ok = not require_loop or player_used_loop
+				if if_ok and loop_ok:
 					show_feedback(true)
 					return
 				else:
-					print("All enemies defeated, but you must use at least one if-statement to clear this level!")
+					var missing = []
+					if not if_ok:
+						missing.append("an if-statement")
+					if not loop_ok:
+						missing.append("a loop")
+					print("All enemies defeated, but you must still use: ", ", ".join(missing))
 			currentPhase = Phase.enemyTurn
 			print("enemy turn")
 			await runEnemyTurn()
