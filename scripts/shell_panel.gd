@@ -1,22 +1,66 @@
 extends Control
-
 signal program_ready(program)
+signal compile_failed(detail: String)
+signal instruction_count_changed(used: int, max_lines: int)
 
-@onready var turn_manager = get_node('../TurnManager')
+## Names the wrapper emits itself; a player function may not reuse them.
+const WRAPPER_RESERVED_NAMES := ["run", "scan_enemies", "turret_lookup"]
+
+const GDSCRIPT_KEYWORDS := [
+	"and", "as", "await", "break", "class", "class_name", "const", "continue",
+	"elif", "else", "enum", "extends", "false", "for", "func", "if", "in", "is",
+	"match", "not", "null", "or", "pass", "preload", "return", "self", "signal",
+	"static", "super", "true", "var", "void", "while",
+]
+
+## Constructs that only make sense at the top of a file, not in a player program.
+const DISALLOWED_TOP_LEVEL := [
+	"extends", "class_name", "class", "signal", "@export", "@onready", "@tool",
+]
+
+const ACTION_METHODS := ["move", "turn", "shoot"]
+
+@onready var turn_manager = get_tree().current_scene.find_child("TurnManager", true, false)
 @onready var textEdit = $TextEdit
+
+@export var max_instruction_lines := 5  # 0 = unlimited, set per level
 
 var next_letter_index := 0
 var pending_turret_node: Node2D = null
 var pending_default_name: String = ""
 
+var _line_map: Array[int] = []  # generated line index -> player line (1-based), 0 = internal
+
+var _call_regex := RegEx.new()
+var _func_header_regex := RegEx.new()
+var _loop_header_regex := RegEx.new()
+var _if_header_regex := RegEx.new()
+var _wall_loop_regex := RegEx.new()
+var _identifier_regex := RegEx.new()
+
 func _ready() -> void:
+	_compile_regexes()
 	program_ready.connect(turn_manager._on_program_ready)
 	textEdit.text_changed.connect(_on_text_changed)
+	compile_failed.connect(_on_compile_failed)
 	$runButton.pressed.connect(_on_run_pressed)
 	$HBoxContainer/moveTemplateButton.pressed.connect(_on_move_pressed)
 	$HBoxContainer/shootTemplateButton.pressed.connect(_on_shoot_pressed)
 	$HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
 	$NamePromptDialog.confirmed.connect(_on_name_prompt_confirmed)
+
+func _compile_regexes() -> void:
+	# Exactly one call per line, optionally followed by a trailing comment.
+	_call_regex.compile("^(\\t*)([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)?)\\s*\\(.*\\)\\s*(#.*)?$")
+	_func_header_regex.compile("^func\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(")
+	_loop_header_regex.compile("^\\s*(for\\s+[A-Za-z_][A-Za-z0-9_]*\\s+in\\s+.+|while\\s+.+):\\s*$")
+	_if_header_regex.compile("^\\s*if\\s+.+:\\s*$")
+	# A while whose condition asks the turret about the tile in front of it, e.g.
+	# "while not A.wall_ahead():". A for-loop counting tiles does not count.
+	_wall_loop_regex.compile("^\\s*while\\s+.*wall_ahead\\s*\\(\\s*\\).*:\\s*$")
+	_identifier_regex.compile("^[A-Za-z_][A-Za-z0-9_]*$")
+
+# --- template buttons -------------------------------------------------------
 
 func _on_move_pressed() -> void:
 	textEdit.insert_text_at_caret("subject.move(5)\n")
@@ -27,50 +71,80 @@ func _on_turn_pressed() -> void:
 func _on_shoot_pressed() -> void:
 	textEdit.insert_text_at_caret("subject.shoot()\n")
 
+# --- run --------------------------------------------------------------------
+
 func _on_run_pressed() -> void:
+	$ErrorLabel.text = ""
+	$ErrorLabel.visible = false
 	turn_manager.get_node("Timer").stop()
-	var used_lines = _count_active_lines()
+
+	var used_lines := _count_active_lines()
 	if max_instruction_lines > 0 and used_lines > max_instruction_lines:
-		print("Too many instructions - max is ", max_instruction_lines)
+		_report_error("Too many instructions: %d used, the limit is %d." % [used_lines, max_instruction_lines])
 		return
 
-	var preamble = ""
-	for turret_name in turn_manager.turret_lookup.keys():
-		preamble += "\tvar %s = turret_lookup[\"%s\"]\n" % [turret_name, turret_name]
-
-	var body = ""
+	var raw_lines: Array[String] = []
 	for line in textEdit.text.split("\n"):
-		var transformed = _auto_await(line)
-		body += "\t" + transformed + "\n"
+		raw_lines.append(line)
 
-	var source = "extends \"res://scripts/playerProgramBase.gd\"\n\nfunc run():\n" + preamble + body
+	var lines := _normalize_indentation(raw_lines)
 
-	var script = GDScript.new()
-	script.source_code = source
-	var err = script.reload()
-	
-	if err != OK:
-		print("Syntax error - check indentation, colons, and parentheses")
+	var turret_names: Array[String] = []
+	for turret_name in turn_manager.turret_lookup.keys():
+		turret_names.append(str(turret_name))
+
+	var turret_error := _validate_turret_names(turret_names)
+	if turret_error != "":
+		_report_error(turret_error)
+		return
+
+	var func_names := _collect_function_names(lines)
+	var func_error := _validate_function_names(func_names, turret_names)
+	if func_error != "":
+		_report_error(func_error)
+		return
+
+	var method_error := _validate_method_calls(lines, turret_names)
+	if method_error != "":
+		_report_error(method_error)
 		return
 	
-	if _contains_if_statement(textEdit.text):
-		turn_manager.player_used_if = true
-		turn_manager.objectives_updated.emit()
-		
-	if _contains_loop(textEdit.text):
-		turn_manager.player_used_loop = true
-		turn_manager.objectives_updated.emit()
+	var loop_error := _validate_while_loops(lines)
+	if loop_error != "":
+		_report_error(loop_error)
+		return
 	
+	var split := _split_program(lines)
+	if not split["ok"]:
+		_report_error(split["error"])
+		return
+
+	var built := _build_source(split["blocks"], split["run_items"], turret_names, func_names)
+	_line_map = built["line_map"]
+
+	var script := GDScript.new()
+	script.source_code = built["code"]
+	var err := script.reload()
+
+	if err != OK:
+		_report_compile_failure(built["lines"])
+		return
+
+	# Assigned, not latched: the requirement must be satisfied by the program that
+	# actually finishes the level, not by some earlier one. TurnManager's win check
+	# reads these flags after run() returns.
+	turn_manager.player_used_if = _contains_meaningful_if_statement(lines)
+	turn_manager.player_used_loop = _contains_loop(lines)
+	turn_manager.player_used_nested_loop = _contains_nested_loop(lines)
+	turn_manager.player_used_wall_loop = _contains_wall_loop(lines)
+	turn_manager.player_used_function = _functions_are_all_called(lines, func_names)
+	turn_manager.player_used_param_function = _has_param_function(lines)
+	turn_manager.objectives_updated.emit()
+
 	var program = script.new()
 	program_ready.emit(program)
 
-func _auto_await(line: String) -> String:
-	var regex = RegEx.new()
-	regex.compile("^(\\t*)([A-Za-z_][A-Za-z0-9_]*\\.(move|turn|shoot)\\(.*\\))\\s*$")
-	var m = regex.search(line)
-	if m:
-		return m.get_string(1) + "await " + m.get_string(2)
-	return line
+# --- #define ----------------------------------------------------------------
 
 func register_turret_name(turret_node: Node2D) -> void:
 	var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -80,7 +154,7 @@ func register_turret_name(turret_node: Node2D) -> void:
 	pending_default_name = default_name
 	$NamePromptDialog/NameLineEdit.text = default_name
 	$NamePromptDialog.popup_centered()
-	
+
 func _on_name_prompt_confirmed() -> void:
 	var chosen_name = $NamePromptDialog/NameLineEdit.text.strip_edges()
 	if chosen_name == "":
@@ -90,6 +164,8 @@ func _on_name_prompt_confirmed() -> void:
 	textEdit.insert_text_at_caret("#define turret as %s\n" % chosen_name)
 	textEdit.register_variable_name(chosen_name)
 
+# --- line budget ------------------------------------------------------------
+
 func _count_active_lines() -> int:
 	var count = 0
 	for line in textEdit.text.split("\n"):
@@ -97,33 +173,467 @@ func _count_active_lines() -> int:
 		if trimmed != "" and not trimmed.begins_with("#"):
 			count += 1
 	return count
-	
+
 func _on_text_changed() -> void:
 	instruction_count_changed.emit(_count_active_lines(), max_instruction_lines)
+	$ErrorLabel.text = ""
+	$ErrorLabel.visible = false
 
-func _contains_if_statement(source: String) -> bool:
-	var lines = source.split("\n")
-	var if_regex = RegEx.new()
-	if_regex.compile("^(\\t*)if\\s.*:\\s*$")
+# --- indentation ------------------------------------------------------------
+#
+# Everything downstream (splitting, auto-await, requirement detection) assumes tab
+# indentation, so the player's text is normalised once, up front. Leading whitespace
+# is the only thing rewritten; string contents are never touched.
+
+func _normalize_indentation(raw: Array[String]) -> Array[String]:
+	var space_unit := _detect_space_unit(raw)
+	var out: Array[String] = []
+	for line in raw:
+		out.append(_normalize_line(line, space_unit))
+	return out
+
+## Guesses the width of one indent level for players who type spaces instead of tabs.
+func _detect_space_unit(raw: Array[String]) -> int:
+	var unit := 0
+	for line in raw:
+		var spaces := 0
+		var i := 0
+		while i < line.length() and (line[i] == " " or line[i] == "\t"):
+			if line[i] == " ":
+				spaces += 1
+			i += 1
+		if spaces > 0 and (unit == 0 or spaces < unit):
+			unit = spaces
+	return unit if unit > 0 else 4
+
+func _normalize_line(line: String, space_unit: int) -> String:
+	var depth := 0
+	var pending_spaces := 0
+	var i := 0
+	while i < line.length():
+		var ch := line[i]
+		if ch == "\t":
+			depth += 1
+			pending_spaces = 0
+			i += 1
+		elif ch == " ":
+			pending_spaces += 1
+			if pending_spaces >= space_unit:
+				depth += 1
+				pending_spaces = 0
+			i += 1
+		else:
+			break
+	if pending_spaces > 0:
+		depth += 1
+	return "\t".repeat(depth) + line.substr(i)
+
+func _indent_depth(line: String) -> int:
+	var depth := 0
+	while depth < line.length() and line[depth] == "\t":
+		depth += 1
+	return depth
+
+# --- splitting --------------------------------------------------------------
+
+func _collect_function_names(lines: Array[String]) -> Array[String]:
+	var names: Array[String] = []
+	for line in lines:
+		if _indent_depth(line) != 0:
+			continue
+		var m := _func_header_regex.search(line)
+		if m != null:
+			names.append(m.get_string(1))
+	return names
+
+func _validate_turret_names(names: Array[String]) -> String:
+	var seen := {}
+	for n in names:
+		if _identifier_regex.search(n) == null:
+			return "The turret name \"%s\" is not a valid GDScript variable name. Re-#define it using letters, digits and underscores only, and don't start with a digit." % n
+		if n in WRAPPER_RESERVED_NAMES or n in GDSCRIPT_KEYWORDS:
+			return "The turret name \"%s\" is a reserved word in GDScript. Re-#define it as something else." % n
+		if seen.has(n):
+			return "Two of your turrets are both called \"%s\". Each name has to be unique." % n
+		seen[n] = true
+	return ""
+
+func _validate_function_names(names: Array[String], turret_names: Array[String]) -> String:
+	var seen := {}
+	for n in names:
+		if n.begins_with("_"):
+			return "The function name \"%s\" starts with an underscore. Those names belong to Godot's own callbacks; pick a normal name." % n
+		if n in WRAPPER_RESERVED_NAMES or n in GDSCRIPT_KEYWORDS:
+			return "\"%s\" is already taken by the game. Pick a different function name." % n
+		if n in turret_names:
+			return "Your function \"%s\" has the same name as one of your turrets. Rename one of them." % n
+		if seen.has(n):
+			return "The function \"%s\" is defined twice." % n
+		seen[n] = true
+	return ""
+
+func _looks_like_func_header(trimmed: String) -> bool:
+	if not trimmed.begins_with("func"):
+		return false
+	return trimmed.length() == 4 or trimmed[4] == " " or trimmed[4] == "\t"
+
+func _disallowed_construct(trimmed: String) -> String:
+	if trimmed.begins_with("static func"):
+		return "static func"
+	for word in DISALLOWED_TOP_LEVEL:
+		if trimmed == word or trimmed.begins_with(word + " ") or trimmed.begins_with(word + "\t"):
+			return word
+	return ""
+
+## Splits the program into player `func` blocks (class level) and everything else
+## (run body). Comments and blank lines never end a block.
+func _split_program(lines: Array[String]) -> Dictionary:
+	var blocks: Array = []
+	var run_items: Array = []
+	var current: Dictionary = {}
 
 	for i in lines.size():
-		var m = if_regex.search(lines[i])
-		if m:
-			var if_indent = m.get_string(1).length()
-			if i + 1 < lines.size():
-				var next_line = lines[i + 1]
-				var next_indent = 0
-				while next_indent < next_line.length() and next_line[next_indent] == "\t":
-					next_indent += 1
-				var next_trimmed = next_line.strip_edges()
-				if next_trimmed != "" and next_indent > if_indent:
-					return true
+		var line: String = lines[i]
+		var trimmed: String = line.strip_edges()
+		var depth := _indent_depth(line)
+		var is_blank := trimmed == ""
+		var is_comment := trimmed.begins_with("#")
+
+		if not current.is_empty():
+			var nested_header := not is_blank and not is_comment and _looks_like_func_header(trimmed)
+			if nested_header:
+				return {
+					"ok": false,
+					"error": "Line %d: a function can't be defined inside another function. Move it to the far left, with no indentation above it." % (i + 1),
+				}
+			if is_blank or is_comment or depth > 0:
+				if not is_blank and not is_comment:
+					current["has_statement"] = true
+				current["body"].append({"raw": line, "no": i + 1})
+				continue
+			# A real statement back at column zero closes the function.
+			blocks.append(current)
+			current = {}
+
+		if _looks_like_func_header(trimmed):
+			if depth > 0:
+				return {
+					"ok": false,
+					"error": "Line %d: a function definition has to start at the very left edge. Remove the Tab in front of \"func\"." % (i + 1),
+				}
+			current = {"header": line, "no": i + 1, "body": [], "has_statement": false}
+			continue
+
+		var construct := _disallowed_construct(trimmed)
+		if construct != "":
+			return {
+				"ok": false,
+				"error": "Line %d: \"%s\" isn't allowed in your program. Write normal statements and \"func\" definitions only." % [i + 1, construct],
+			}
+
+		run_items.append({"raw": line, "no": i + 1})
+
+	if not current.is_empty():
+		blocks.append(current)
+
+	for block in blocks:
+		if not block["has_statement"]:
+			return {
+				"ok": false,
+				"error": "Line %d: this function has no statements. Indent its body with Tab, right under the \"func\" line." % int(block["no"]),
+			}
+
+	return {"ok": true, "blocks": blocks, "run_items": run_items}
+
+# --- emission ---------------------------------------------------------------
+
+func _build_source(blocks: Array, run_items: Array, turret_names: Array[String], func_names: Array[String]) -> Dictionary:
+	var out: Array[String] = []
+	var map: Array[int] = []
+
+	_emit(out, map, 'extends "res://scripts/playerProgramBase.gd"', 0)
+	_emit(out, map, "", 0)
+
+	if turret_names.size() > 0:
+		for n in turret_names:
+			_emit(out, map, "var %s" % n, 0)
+		_emit(out, map, "", 0)
+
+	for block in blocks:
+		_emit(out, map, str(block["header"]), int(block["no"]))
+		for entry in block["body"]:
+			_emit_player_line(out, map, str(entry["raw"]), int(entry["no"]), func_names, 0)
+		_emit(out, map, "", 0)
+
+	_emit(out, map, "func run() -> void:", 0)
+	for n in turret_names:
+		_emit(out, map, "\t%s = turret_lookup[\"%s\"]" % [n, n], 0)
+
+	var trimmed_items := _trim_blank_edges(run_items)
+	if trimmed_items.is_empty():
+		_emit(out, map, "\tpass", 0)
+	for item in trimmed_items:
+		_emit_player_line(out, map, str(item["raw"]), int(item["no"]), func_names, 1)
+
+	var packed := PackedStringArray(out)
+	return {"code": "\n".join(packed) + "\n", "lines": out, "line_map": map}
+
+func _emit(lines: Array[String], map: Array[int], text: String, player_line: int) -> void:
+	lines.append(text)
+	map.append(player_line)
+
+## Emits one line of player code, auto-awaited, shifted by `extra_depth` tabs.
+func _emit_player_line(lines: Array[String], map: Array[int], raw: String, player_line: int, func_names: Array[String], extra_depth: int) -> void:
+	if raw.strip_edges() == "":
+		_emit(lines, map, "", player_line)
+		return
+	var text_lines := _auto_await(raw, func_names, extra_depth)
+	for text in text_lines:
+		_emit(lines, map, text, player_line)
+
+func _trim_blank_edges(items: Array) -> Array:
+	var start := 0
+	var end := items.size()
+	while start < end and str(items[start]["raw"]).strip_edges() == "":
+		start += 1
+	while end > start and str(items[end - 1]["raw"]).strip_edges() == "":
+		end -= 1
+	var out: Array = []
+	for i in range(start, end):
+		out.append(items[i])
+	return out
+
+## Inserts `await` in front of turret actions and calls to the player's own
+## functions, so each action finishes before the next line runs. Lines holding
+## more than a single call (assignments, conditions) are left alone on purpose.
+func _auto_await(line: String, func_names: Array[String], extra_depth: int) -> Array[String]:
+	var m := _call_regex.search(line)
+	if m == null:
+		return ["\t".repeat(extra_depth) + line]
+
+	var indent := m.get_string(1)
+	var callee := m.get_string(2)
+	if callee.begins_with("await"):
+		return ["\t".repeat(extra_depth) + line]
+
+	var should_await := false
+	var parts := callee.split(".")
+	if parts.size() == 2 and parts[1] in ACTION_METHODS:
+		should_await = true
+	elif parts.size() == 1 and parts[0] in func_names:
+		should_await = true
+
+	if not should_await:
+		return ["\t".repeat(extra_depth) + line]
+
+	var total_indent := "\t".repeat(extra_depth) + indent
+	return [
+		total_indent + "if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:",
+		total_indent + "\treturn",
+		total_indent + "await " + line.substr(indent.length())
+	]
+
+# --- requirement detection --------------------------------------------------
+
+## True when there is an if-statement with a block, AND the condition actually
+## checks something that isn't a literal (like `if true:` or `if 1 == 1:`).
+func _contains_meaningful_if_statement(lines: Array[String]) -> bool:
+	for i in lines.size():
+		if _if_header_regex.search(lines[i]) == null:
+			continue
+			
+		var base := _indent_depth(lines[i])
+		var j := i + 1
+		var has_block := false
+		while j < lines.size():
+			var next_trimmed := lines[j].strip_edges()
+			if next_trimmed == "" or next_trimmed.begins_with("#"):
+				j += 1
+				continue
+			if _indent_depth(lines[j]) > base:
+				has_block = true
+			break
+			
+		if not has_block:
+			continue
+			
+		# Extract the condition between "if " and ":"
+		var m := _if_header_regex.search(lines[i])
+		if m != null:
+			var condition := m.get_string().strip_edges()
+			condition = condition.substr(2, condition.length() - 3).strip_edges() # removes "if " and ":"
+			if _condition_is_meaningful(condition):
+				return true
 	return false
 
-func _contains_loop(source: String) -> bool:
-	var regex = RegEx.new()
-	regex.compile("(?m)^\\s*(for\\s+\\w+\\s+in\\s+.+:|while\\s+.+:)\\s*$")
-	return regex.search(source) != null
+## Checks if the condition contains at least one variable or function call.
+func _condition_is_meaningful(cond: String) -> bool:
+	# Replace operators and brackets with spaces to isolate words
+	var cleaned := cond.replace("(", " ").replace(")", " ").replace("=", " ").replace("!", " ").replace("<", " ").replace(">", " ").replace("+", " ").replace("-", " ").replace("*", " ").replace("/", " ").replace("%", " ").replace("&", " ").replace("|", " ")
+	
+	# Split into words
+	for word in cleaned.split(" "):
+		var w := word.strip_edges()
+		if w == "":
+			continue
+		if w.is_valid_int() or w.is_valid_float():
+			continue
+		if w in ["true", "false", "and", "or", "not", "null"]:
+			continue
+		if "\"" in w or "'" in w:
+			continue # It's a string literal
+		return true # Found a variable or function name!
+		
+	return false
+	
+func _contains_loop(lines: Array[String]) -> bool:
+	for line in lines:
+		if _loop_header_regex.search(line) != null:
+			return true
+	return false
 
-signal instruction_count_changed(used: int, max_lines: int)
-@export var max_instruction_lines := 5  # 0 = unlimited, set per level
+## The L6 construct: a while loop whose stop condition reads the tile ahead of the
+## turret, so the same program works in corridors of different lengths.
+func _contains_wall_loop(lines: Array[String]) -> bool:
+	for line in lines:
+		if _wall_loop_regex.search(line) != null:
+			return true
+	return false
+
+## A loop counts as nested only when it sits inside another loop that is still
+## open. Comparing against every loop seen so far would treat a function's loop
+## followed by a top-level loop as nested.
+func _contains_nested_loop(lines: Array[String]) -> bool:
+	var open_loop_depths: Array[int] = []
+	for line in lines:
+		var trimmed := line.strip_edges()
+		if trimmed == "" or trimmed.begins_with("#"):
+			continue
+		var depth := _indent_depth(line)
+		while not open_loop_depths.is_empty() and depth <= open_loop_depths[open_loop_depths.size() - 1]:
+			open_loop_depths.pop_back()
+		if _loop_header_regex.search(line) != null:
+			if not open_loop_depths.is_empty():
+				return true
+			open_loop_depths.append(depth)
+	return false
+
+## True when the player defined at least one function and every function they
+## defined is called somewhere other than its own header line. Defining a helper
+## and never calling it does not count.
+func _functions_are_all_called(lines: Array[String], func_names: Array[String]) -> bool:
+	if func_names.is_empty():
+		return false
+	var called := {}
+	for line in lines:
+		var trimmed := line.strip_edges()
+		if trimmed == "" or trimmed.begins_with("#") or _looks_like_func_header(trimmed):
+			continue
+		for n in func_names:
+			# Matches "n(" as a real call, not "n =" or "n.x".
+			var needle := n + "("
+			var idx := trimmed.find(needle)
+			while idx != -1:
+				var before_ok := idx == 0 or not _is_identifier_char(trimmed[idx - 1])
+				if before_ok:
+					called[n] = true
+					break
+				idx = trimmed.find(needle, idx + 1)
+	for n in func_names:
+		if not called.has(n):
+			return false
+	return true
+
+## True when at least one function header has a non-empty argument list.
+func _has_param_function(lines: Array[String]) -> bool:
+	for line in lines:
+		if _indent_depth(line) != 0:
+			continue
+		var trimmed := line.strip_edges()
+		if not _looks_like_func_header(trimmed):
+			continue
+		var open := trimmed.find("(")
+		var close := trimmed.rfind(")")
+		if open == -1 or close == -1 or close <= open + 1:
+			continue
+		var args := trimmed.substr(open + 1, close - open - 1).strip_edges()
+		if args != "":
+			return true
+	return false
+
+func _is_identifier_char(ch: String) -> bool:
+	return (ch >= "a" and ch <= "z") or (ch >= "A" and ch <= "Z") or (ch >= "0" and ch <= "9") or ch == "_"
+
+func _validate_while_loops(lines: Array[String]) -> String:
+	var while_regex := RegEx.new()
+	while_regex.compile("^\\s*while\\s+(.+):\\s*$")
+	for i in lines.size():
+		var m := while_regex.search(lines[i])
+		if m != null:
+			var cond := m.get_string(1)
+			if not _condition_is_meaningful(cond):
+				return "Line %d: the while loop condition does nothing. It must check a variable or a turret (like A.wall_ahead())." % (i + 1)
+			
+			# Check the body of the loop
+			var base_indent := _indent_depth(lines[i])
+			var j := i + 1
+			var has_action := false
+			while j < lines.size():
+				var trimmed := lines[j].strip_edges()
+				if trimmed == "":
+					j += 1
+					continue
+				if _indent_depth(lines[j]) <= base_indent:
+					break
+				# ONLY allow lines that _auto_await can wrap (exactly one call)
+				if _call_regex.search(trimmed) != null:
+					has_action = true
+				j += 1
+				
+			if not has_action:
+				return "Line %d: this while loop has no actions inside it. Add a move, turn, shoot, or function call so the game doesn't freeze." % (i + 1)
+	return ""
+
+func _on_compile_failed(detail: String) -> void:
+	$ErrorLabel.text = detail
+	$ErrorLabel.visible = true
+
+## Checks if the player typed A.mov() instead of A.move()
+func _validate_method_calls(lines: Array[String], turret_names: Array[String]) -> String:
+	var allowed_methods := ["move", "turn", "shoot", "wall_ahead"]
+	for i in lines.size():
+		var line := lines[i].strip_edges()
+		if line.begins_with("#"):
+			continue
+			
+		for t_name in turret_names:
+			var regex := RegEx.new()
+			# \b ensures we match the exact turret name (e.g., "A." and not "Alpha.")
+			regex.compile("\\b" + t_name + "\\.([A-Za-z_][A-Za-z0-9_]*)\\s*\\(")
+			var matches := regex.search_all(line)
+			
+			for m in matches:
+				var method := m.get_string(1)
+				if method not in allowed_methods:
+					return "Line %d: the turret '%s' does not have an action called '%s'. Try 'move', 'turn', 'shoot', or 'wall_ahead'." % [i + 1, t_name, method]
+	return ""
+
+# --- reporting --------------------------------------------------------------
+
+func _report_error(message: String) -> void:
+	print("[#define] " + message)
+	compile_failed.emit(message)
+
+## Godot's compiler message goes straight to the Output panel; the engine gives a
+## script line number but no way to read the text back. This dump translates that
+## line number into the player's own line.
+func _report_compile_failure(code_lines: Array[String]) -> void:
+	var text := "Your program did not compile. Here is the script Godot tried to compile.\n"
+	text += "The left number is the line Godot's error refers to; the bracket says which of your lines it came from.\n"
+	for i in code_lines.size():
+		var origin := "internal"
+		if i < _line_map.size() and _line_map[i] > 0:
+			origin = "your line %d" % _line_map[i]
+		text += "%3d | %s    [%s]\n" % [i + 1, code_lines[i], origin]
+	text += "The compiler's own message is printed above this block in the Output panel."
+	_report_error(text)

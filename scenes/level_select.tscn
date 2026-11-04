@@ -61,28 +61,34 @@ target_scene_path = "res://scenes/levels/level4.tscn"
 layout_mode = 2
 text = "5"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level5.tscn"
 
 [node name="Level6" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=862732719]
 layout_mode = 2
 text = "6"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level6.tscn"
 
 [node name="Level7" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=636200124]
 layout_mode = 2
 text = "7"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level7.tscn"
 
 [node name="Level8" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=711884919]
 layout_mode = 2
 text = "8"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level8.tscn"
 
 [node name="Level9" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=1550149162]
 layout_mode = 2
 text = "9"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level9.tscn"
 
 [node name="Level10" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=1643077703]
 layout_mode = 2
 text = "10"
 script = ExtResource("2_p0wlc")
+target_scene_path = "res://scenes/levels/level10.tscn"

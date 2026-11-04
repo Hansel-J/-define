@@ -1,6 +1,7 @@
 extends Node2D
 @export var tilemap: TileMapLayer
 @export var shoot_range := 4
+@export_range(0, 3) var start_facing := 0   # 0=up, 1=right, 2=down, 3=left
 var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
 const TILE_SIZE = 96  # fallback only, used if no tilemap is assigned
@@ -13,6 +14,8 @@ var is_destroyed := false
 
 func _ready() -> void:
 	add_to_group("player")
+	facing = start_facing
+	rotation_degrees = facing * 90
 	_sync_grid_position()
 	if name_tag:
 		name_tag.turret_node = self
@@ -21,6 +24,7 @@ func _ready() -> void:
 	if hover_area:
 		hover_area.mouse_entered.connect(_on_hover_area_mouse_entered)
 		hover_area.mouse_exited.connect(_on_hover_area_mouse_exited)
+	print(name, " starts facing ", facing)   # TEMPORARY: delete after confirming it prints 1 on Level 5
 
 func _on_hover_area_mouse_entered() -> void:
 	if name_tag:
@@ -57,6 +61,10 @@ func is_within_bounds(pos: Vector2i) -> bool:
 
 func move(steps: int) -> void:
 	for i in steps:
+		if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
+			return
+		PlayerProgramBase.total_actions += 1
+		
 		if not is_within_bounds(gridPosition + DIRECTIONS[facing]):
 			break
 		gridPosition += DIRECTIONS[facing]
@@ -64,12 +72,19 @@ func move(steps: int) -> void:
 		await get_tree().create_timer(0.5).timeout
 
 func turn(degrees: int) -> void:
+	if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
+		return
+	PlayerProgramBase.total_actions += 1
+	
 	var steps = degrees / 90
 	facing = wrapi(facing + steps, 0, 4)
 	rotation_degrees = facing * 90
 	await get_tree().create_timer(0.5).timeout
 
 func shoot() -> void:
+	if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
+		return
+	PlayerProgramBase.total_actions += 1
 	var dir = DIRECTIONS[facing]
 	var nearest_target = null
 	var nearest_distance = INF

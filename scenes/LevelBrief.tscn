@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bjkc5sx23fbe8"]
+
+[ext_resource type="Script" uid="uid://g2u1mtrcxa7c" path="res://scripts/level_brief.gd" id="1_qtpnx"]
+[ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="2_3d1dn"]
+
+[node name="LevelBrief" type="VBoxContainer" unique_id=1502207286]
+custom_minimum_size = Vector2(300, 0)
+script = ExtResource("1_qtpnx")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1521744029]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Title"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1066913806]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StatementLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=692072025]
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="Diagram" type="Control" parent="." unique_id=1408498389]
+layout_mode = 2
+script = ExtResource("2_3d1dn")
+
+[node name="ExampleDiagram" type="Control" parent="." unique_id=1608805285]
+layout_mode = 2
+script = ExtResource("2_3d1dn")
+
+[node name="ExampleCaption" type="Label" parent="." unique_id=585592328]
+layout_mode = 2

@@ -6,6 +6,14 @@ signal objectives_updated
 var player_used_if := false
 @export var require_loop: bool = false
 var player_used_loop := false
+@export var require_nested_loop: bool = false
+var player_used_nested_loop := false
+@export var require_wall_loop: bool = false
+var player_used_wall_loop := false
+@export var require_function: bool = false
+var player_used_function := false
+@export var require_param_function: bool = false
+var player_used_param_function := false
 
 enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
@@ -14,7 +22,7 @@ var turret_lookup := {}
 var turn_count := 0
 func _ready() -> void:
 	turret_lookup = {}
-	$Timer.timeout.connect(_on_timer_timeout)	
+	$Timer.timeout.connect(_on_timer_timeout)
 	advancePhase()
 
 func advancePhase():
@@ -31,8 +39,18 @@ func advancePhase():
 		Phase.Interact:
 			currentPhase = Phase.Execute
 			print("Execute")
+			var builder = get_tree().current_scene.find_child("Level6Builder", true, false)
+			if builder and builder.has_method("reveal"):
+				builder.reveal()
+
 			if pending_program:
+				PlayerProgramBase.total_actions = 0 # RESET COUNTER
 				await pending_program.run()
+				
+				if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
+					show_feedback(false, "Program aborted: action limit reached (50). Check for infinite loops!")
+					return
+					
 			advancePhase()
 		#Phase.Execute:
 			#if count_alive("enemy") == 0:
@@ -46,7 +64,12 @@ func advancePhase():
 			if count_alive("enemy") == 0:
 				var if_ok = not require_if_statement or player_used_if
 				var loop_ok = not require_loop or player_used_loop
-				if if_ok and loop_ok:
+				var nested_ok = not require_nested_loop or player_used_nested_loop
+				var wall_ok = not require_wall_loop or player_used_wall_loop
+				var func_ok = not require_function or player_used_function
+				var param_ok = not require_param_function or player_used_param_function
+				
+				if if_ok and loop_ok and nested_ok and wall_ok and func_ok and param_ok:
 					show_feedback(true)
 					return
 				else:
@@ -55,7 +78,21 @@ func advancePhase():
 						missing.append("an if-statement")
 					if not loop_ok:
 						missing.append("a loop")
+					if not nested_ok:
+						missing.append("a nested loop")
+					if not wall_ok:
+						missing.append("a while loop that checks the wall ahead")
+					if not func_ok:
+						missing.append("a function that you actually call")
+					if not param_ok:
+						missing.append("a function that takes a parameter")
+					
+					var reason = "You must still use: " + ", ".join(missing)
 					print("All enemies defeated, but you must still use: ", ", ".join(missing))
+					# Fail immediately if enemies are dead but conditions are missing
+					show_feedback(false, reason)
+					return
+					
 			currentPhase = Phase.enemyTurn
 			print("enemy turn")
 			await runEnemyTurn()
@@ -72,21 +109,45 @@ func _on_timer_timeout() -> void:
 	if currentPhase != Phase.Interact:
 		return
 	print("Time's up! Turn skipped")
+	
+	# Move the reveal ABOVE advancePhase so it happens before the failure screen
+	var builder = get_tree().current_scene.find_child("Level6Builder", true, false)
+	if builder and builder.has_method("reveal"):
+		builder.reveal()
+		
 	pending_program = null
 	currentPhase = Phase.enemyTurn
 	advancePhase()
 
 func runEnemyTurn() -> void:
 	for enemy in get_tree().get_nodes_in_group("enemy"):
-		if not is_instance_valid(enemy):
+		if not is_instance_valid(enemy) or enemy.is_destroyed:
 			continue
-		var target = turret_lookup.values()[0]
+		var target = _nearest_player_turret(enemy)
+		if target == null:
+			continue
 		await enemy.decide_action(target)
 		await get_tree().create_timer(0.2).timeout
 
-func show_feedback(won: bool) -> void:
-	var overlay = get_node("../feedbackOverlay")
-	overlay.show_result(won)
+## Greedy targeting: the closest living player turret by grid distance.
+## Resolved fresh for each enemy, so an enemy earlier in the turn can kill a
+## turret without the later ones acting on a freed node.
+func _nearest_player_turret(from: Node) -> Node:
+	var best: Node = null
+	var best_distance := INF
+	for candidate in get_tree().get_nodes_in_group("player"):
+		if not is_instance_valid(candidate) or candidate.is_destroyed:
+			continue
+		var diff: Vector2i = candidate.gridPosition - from.gridPosition
+		var distance : int = abs(diff.x) + abs(diff.y)
+		if distance < best_distance:
+			best = candidate
+			best_distance = distance
+	return best
+
+func show_feedback(won: bool, reason: String = "") -> void:
+	var overlay = get_tree().current_scene.find_child("feedbackOverlay", true, false)
+	overlay.show_result(won, reason)
 
 func _on_program_ready(program) -> void:
 	program.turret_lookup = turret_lookup
@@ -101,4 +162,4 @@ func count_alive(group_name: String) -> int:
 	return alive
 
 signal turn_changed(current: int, max_turns: int)
-@export var max_turns := 3  # 0 = unlimited
+@export var max_turns := 0  # 0 = unlimited

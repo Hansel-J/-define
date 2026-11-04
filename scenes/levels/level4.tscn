@@ -1,13 +1,17 @@
 [gd_scene format=4 uid="uid://cksw8c5380dld"]
 
+[ext_resource type="Script" uid="uid://ccq0k7u2nl08d" path="res://scripts/cameraController.gd" id="1_g1ckg"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="1_s45gt"]
 [ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="2_4vryo"]
+[ext_resource type="PackedScene" uid="uid://bjkc5sx23fbe8" path="res://scenes/LevelBrief.tscn" id="3_4vryo"]
 [ext_resource type="PackedScene" uid="uid://45mcn1y1q3tk" path="res://scenes/TurnManager.tscn" id="3_g1ckg"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="4_t7v7a"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_xx6b8"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="6_f62st"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_w24lh"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="8_5sfmg"]
+
+[sub_resource type="Theme" id="Theme_dywbp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_s45gt")
@@ -135,47 +139,16 @@ texture = ExtResource("1_s45gt")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[sub_resource type="Theme" id="Theme_dywbp"]
-
 [node name="Level4" type="Node" unique_id=1500204720]
 
-[node name="levelMap" type="Node" parent="." unique_id=1333414483]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2063368706]
+position = Vector2(1050, 310)
+position_smoothing_enabled = true
+script = ExtResource("1_g1ckg")
 
-[node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
-use_parent_material = true
-scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAcAAAADAAkAAAAQAAUAAAAAAAkAAAAQAAMAAAAAAAkAAAAQAAEAAAAAAAkAAAAQAAYAAAAAAA8AAAAQAAQAAAAAAA8AAAAQAAIAAAAAAA8AAAAQAAkAAAAAAAkAAAAQAAAAAAAAAA8AAAA=")
-tile_set = SubResource("TileSet_dywbp")
-use_kinematic_bodies = true
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=2014613542]
 
-[node name="Turret" parent="." unique_id=2139678057 node_paths=PackedStringArray("tilemap") instance=ExtResource("2_4vryo")]
-position = Vector2(1057, 613)
-tilemap = NodePath("../levelMap/Layer0")
-
-[node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("3_g1ckg")]
-require_loop = true
-
-[node name="ShellPanel" parent="." unique_id=623188159 instance=ExtResource("4_t7v7a")]
-mouse_filter = 1
-max_instruction_lines = 4
-
-[node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
-position = Vector2(1056, 227)
-tilemap = NodePath("../levelMap/Layer0")
-
-[node name="EnemyTurret2" parent="." unique_id=398048245 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
-position = Vector2(1055, 354)
-tilemap = NodePath("../levelMap/Layer0")
-
-[node name="EnemyTurret3" parent="." unique_id=1133675559 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
-position = Vector2(1055, 483)
-tilemap = NodePath("../levelMap/Layer0")
-
-[node name="EnemyTurret4" parent="." unique_id=1545864294 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
-position = Vector2(1058, 97)
-tilemap = NodePath("../levelMap/Layer0")
-
-[node name="feedbackOverlay" type="Control" parent="." unique_id=598314725]
+[node name="feedbackOverlay" type="Control" parent="UILayer" unique_id=598314725]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -185,7 +158,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_f62st")
 
-[node name="ColorRect" type="ColorRect" parent="feedbackOverlay" unique_id=1072780030]
+[node name="ColorRect" type="ColorRect" parent="UILayer/feedbackOverlay" unique_id=1072780030]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,7 +170,7 @@ grow_vertical = 2
 theme = SubResource("Theme_dywbp")
 color = Color(0, 0, 0, 0.33333334)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="feedbackOverlay" unique_id=140004524]
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/feedbackOverlay" unique_id=140004524]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
@@ -209,35 +182,106 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="feedbackOverlay/VBoxContainer" unique_id=1855889269]
+[node name="Label" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=1855889269]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="feedbackOverlay/VBoxContainer" unique_id=294923994]
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=294923994]
 layout_mode = 2
 alignment = 1
 
-[node name="retryButton" type="Button" parent="feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1757266714]
+[node name="retryButton" type="Button" parent="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1757266714]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Retry"
 
-[node name="menuButton" type="Button" parent="feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1948518300]
+[node name="menuButton" type="Button" parent="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1948518300]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Level select"
 
-[node name="nextlvlButton" type="Button" parent="feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1562470645]
+[node name="nextlvlButton" type="Button" parent="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1562470645]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Next level"
 script = ExtResource("7_w24lh")
 target_scene_path = "res://scenes/levels/level5.tscn"
 
-[node name="HUD" parent="." unique_id=1840153991 instance=ExtResource("8_5sfmg")]
+[node name="UIRoot" type="HBoxContainer" parent="UILayer" unique_id=1805686598]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[connection signal="pressed" from="feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="feedbackOverlay" method="_on_retry_button_pressed"]
-[connection signal="pressed" from="feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="feedbackOverlay" method="_on_menu_button_pressed"]
-[connection signal="pressed" from="feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
-[connection signal="pressed" from="feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="feedbackOverlay" method="_on_nextlvl_button_pressed"]
+[node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("4_t7v7a")]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=255960617]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightDiv" type="VBoxContainer" parent="UILayer/UIRoot" unique_id=1807595744]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=854852255]
+layout_mode = 2
+theme_override_constants/margin_right = 10
+
+[node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("8_5sfmg")]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("3_4vryo")]
+layout_mode = 2
+size_flags_vertical = 3
+statement = "The"
+
+[node name="levelMap" type="Node" parent="." unique_id=1333414483]
+
+[node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+use_parent_material = true
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAAQAAgAAAAAAAkAAAAQAAYAAAAAAAkAAAAQAAcAAAAAAA8AAAAQAAUAAAAAAA8AAAAQAAkAAAAAAA8AAAAQAAMAAAAAAA8AAAAQAAEAAAAAAA8AAAAQAAQAAAAAAAkAAAAQAAIAAAAAAAkAAAAQAAAAAAAAAAkAAAA=")
+tile_set = SubResource("TileSet_dywbp")
+use_kinematic_bodies = true
+
+[node name="Turret" parent="." unique_id=2139678057 node_paths=PackedStringArray("tilemap") instance=ExtResource("2_4vryo")]
+position = Vector2(1057, 612)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("3_g1ckg")]
+require_loop = true
+
+[node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
+position = Vector2(1056, 223)
+rotation = 3.1415927
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret2" parent="." unique_id=398048245 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
+position = Vector2(1058, 352)
+rotation = 3.1415927
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret3" parent="." unique_id=1133675559 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
+position = Vector2(1057, 94)
+rotation = 3.1415927
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret4" parent="." unique_id=1545864294 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
+position = Vector2(1058, 481)
+rotation = 3.1415927
+tilemap = NodePath("../levelMap/Layer0")
+
+[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
+[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="UILayer/feedbackOverlay" method="_on_nextlvl_button_pressed"]

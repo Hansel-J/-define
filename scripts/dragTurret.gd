@@ -4,6 +4,6 @@ extends Control
 
 func _get_drag_data(at_position: Vector2):
 	var preview = Label.new()
-	preview.text = "Turret"
+	preview.text = "?"
 	set_drag_preview(preview)
 	return {"type": "turret_ref", "node": turret_node}

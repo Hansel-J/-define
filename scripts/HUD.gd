@@ -6,8 +6,8 @@ extends Control
 var turn_manager_ref
 
 func _ready() -> void:
-	turn_manager_ref = get_node("../TurnManager")
-	var shell_panel = get_node("../ShellPanel")
+	turn_manager_ref = get_tree().current_scene.find_child("TurnManager", true, false)
+	var shell_panel = get_tree().current_scene.find_child("ShellPanel", true, false)
 	turn_manager_ref.turn_changed.connect(_on_turn_changed)
 	turn_manager_ref.objectives_updated.connect(_refresh_objectives)
 	shell_panel.instruction_count_changed.connect(_on_instruction_count_changed)
@@ -58,6 +58,11 @@ func _build_objectives_list() -> void:
 		loop_label.name = "LoopObjectiveLabel"
 		loop_label.text = "- Use at least one loop"
 		objectives_container.add_child(loop_label)
+	if turn_manager_ref.require_nested_loop:
+		var nested_label = Label.new()
+		nested_label.name = "NestedLoopObjectiveLabel"
+		nested_label.text = "- Use a nested loop"
+		objectives_container.add_child(nested_label)
 		
 func _refresh_objectives() -> void:
 	var if_label = objectives_container.get_node_or_null("IfObjectiveLabel")
@@ -68,3 +73,7 @@ func _refresh_objectives() -> void:
 	if loop_label and turn_manager_ref.player_used_loop:
 		loop_label.add_theme_color_override("font_color", Color.GREEN)
 		loop_label.text = "- Use at least one loop"
+	var nested_label = objectives_container.get_node_or_null("NestedLoopObjectiveLabel")
+	if nested_label and turn_manager_ref.player_used_nested_loop:
+		nested_label.add_theme_color_override("font_color", Color.GREEN)
+		nested_label.text = "- Use a nested loop"

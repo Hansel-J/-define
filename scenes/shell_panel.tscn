@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://12malu8pk0r4"]
 
-[ext_resource type="Script" uid="uid://unvgx37m5fmk" path="res://scripts/shell_panel.gd" id="1_fc2cl"]
+[ext_resource type="Script" uid="uid://b65fhsw5su2rk" path="res://scripts/shell_panel.gd" id="1_usrav"]
 [ext_resource type="Script" uid="uid://bb6gj2anun02x" path="res://scripts/textEdit.gd" id="2_33yu1"]
 [ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="2_usrav"]
 
@@ -12,7 +12,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 340.0
 offset_bottom = 500.0
-script = ExtResource("1_fc2cl")
+script = ExtResource("1_usrav")
 
 [node name="runButton" type="Button" parent="." unique_id=879138085]
 layout_mode = 0
@@ -55,3 +55,11 @@ text = "turn()"
 [node name="NameLineEdit" type="LineEdit" parent="NamePromptDialog" unique_id=1559803525]
 offset_right = 68.5
 offset_bottom = 31.0
+
+[node name="ErrorLabel" type="Label" parent="." unique_id=152260116]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 434.0
+offset_right = 335.0
+offset_bottom = 490.0
+autowrap_mode = 2
