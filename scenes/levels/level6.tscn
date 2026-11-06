@@ -277,6 +277,7 @@ start_facing = 1
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("3_wrd1n")]
 require_wall_loop = true
+level_number = 6
 max_turns = 1
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("6_53v2u")]

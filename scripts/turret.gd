@@ -59,13 +59,21 @@ func is_within_bounds(pos: Vector2i) -> bool:
 		return true
 	return tilemap.get_cell_source_id(pos) != -1
 
+func is_tile_occupied(pos: Vector2i) -> bool:
+	var all_turrets = get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("enemy")
+	for t in all_turrets:
+		if not t.is_destroyed and t.gridPosition == pos:
+			return true
+	return false
+
 func move(steps: int) -> void:
 	for i in steps:
 		if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
 			return
 		PlayerProgramBase.total_actions += 1
 		
-		if not is_within_bounds(gridPosition + DIRECTIONS[facing]):
+		var next_pos = gridPosition + DIRECTIONS[facing]
+		if not is_within_bounds(next_pos) or is_tile_occupied(next_pos):
 			break
 		gridPosition += DIRECTIONS[facing]
 		_snap_to_tile()

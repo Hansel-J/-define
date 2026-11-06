@@ -14,6 +14,7 @@ var player_used_wall_loop := false
 var player_used_function := false
 @export var require_param_function: bool = false
 var player_used_param_function := false
+@export var level_number: int = 1
 
 enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
@@ -70,6 +71,7 @@ func advancePhase():
 				var param_ok = not require_param_function or player_used_param_function
 				
 				if if_ok and loop_ok and nested_ok and wall_ok and func_ok and param_ok:
+					SaveManager.unlock_level(level_number + 1)
 					show_feedback(true)
 					return
 				else:
@@ -148,6 +150,12 @@ func _nearest_player_turret(from: Node) -> Node:
 func show_feedback(won: bool, reason: String = "") -> void:
 	var overlay = get_tree().current_scene.find_child("feedbackOverlay", true, false)
 	overlay.show_result(won, reason)
+
+	var shell_panel = get_tree().current_scene.find_child("ShellPanel", true, false)
+	var lines_used = shell_panel._count_active_lines() if shell_panel else 0
+	var max_lines = shell_panel.max_instruction_lines if shell_panel else 0
+	
+	overlay.show_result(won, reason, turn_count, max_turns, lines_used, max_lines)
 
 func _on_program_ready(program) -> void:
 	program.turret_lookup = turret_lookup

@@ -33,3 +33,7 @@ alignment = 2
 
 [node name="ObjectivesContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=409220803]
 layout_mode = 2
+
+[node name="Timerlabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1865284531]
+layout_mode = 2
+text = "Time: 15s"
