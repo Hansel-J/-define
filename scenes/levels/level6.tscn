@@ -192,6 +192,32 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 
+[node name="overlaystat" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=2096779442]
+layout_mode = 2
+alignment = 1
+
+[node name="turnsStat" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat" unique_id=1963981040]
+layout_mode = 2
+
+[node name="turnlabel" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/turnsStat" unique_id=1433042406]
+layout_mode = 2
+text = "Turns used:"
+
+[node name="turnvalue" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/turnsStat" unique_id=748255318]
+layout_mode = 2
+text = "0/0"
+
+[node name="linesStat" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat" unique_id=650251694]
+layout_mode = 2
+
+[node name="linelabel" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/linesStat" unique_id=1643583276]
+layout_mode = 2
+text = "Lines used:"
+
+[node name="linevalue" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/linesStat" unique_id=1251277775]
+layout_mode = 2
+text = "0/0"
+
 [node name="HBoxContainer" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=294923994]
 layout_mode = 2
 alignment = 1
