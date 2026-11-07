@@ -15,6 +15,8 @@ var player_used_function := false
 @export var require_param_function: bool = false
 var player_used_param_function := false
 @export var level_number: int = 1
+@export var max_actions: int = 50
+var cap_tripped: bool = false
 
 enum Phase{Observe, Interact, Execute, enemyTurn}
 var currentPhase = Phase.Observe
@@ -40,16 +42,17 @@ func advancePhase():
 		Phase.Interact:
 			currentPhase = Phase.Execute
 			print("Execute")
-			var builder = get_tree().current_scene.find_child("Level6Builder", true, false)
-			if builder and builder.has_method("reveal"):
-				builder.reveal()
-
+			get_tree().call_group("builder", "reveal") # New group hook
+			
 			if pending_program:
-				PlayerProgramBase.total_actions = 0 # RESET COUNTER
+				PlayerProgramBase.total_actions = 0
+				PlayerProgramBase.MAX_ACTIONS = max_actions # Pass per-level limit
+				cap_tripped = false
+				
 				await pending_program.run()
 				
-				if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
-					show_feedback(false, "Program aborted: action limit reached (50). Check for infinite loops!")
+				if cap_tripped:
+					show_feedback(false, "Program aborted: action limit reached (%d). Check for infinite loops!" % max_actions)
 					return
 					
 			advancePhase()
@@ -112,10 +115,7 @@ func _on_timer_timeout() -> void:
 		return
 	print("Time's up! Turn skipped")
 	
-	# Move the reveal ABOVE advancePhase so it happens before the failure screen
-	var builder = get_tree().current_scene.find_child("Level6Builder", true, false)
-	if builder and builder.has_method("reveal"):
-		builder.reveal()
+	get_tree().call_group("builder", "reveal")
 		
 	pending_program = null
 	currentPhase = Phase.enemyTurn
@@ -149,9 +149,8 @@ func _nearest_player_turret(from: Node) -> Node:
 
 func show_feedback(won: bool, reason: String = "") -> void:
 	var overlay = get_tree().current_scene.find_child("feedbackOverlay", true, false)
-	overlay.show_result(won, reason)
-
 	var shell_panel = get_tree().current_scene.find_child("ShellPanel", true, false)
+	
 	var lines_used = shell_panel._count_active_lines() if shell_panel else 0
 	var max_lines = shell_panel.max_instruction_lines if shell_panel else 0
 	

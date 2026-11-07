@@ -17,6 +17,7 @@ var lengths: Array[int] = []
 var _is_revealed := false
 
 func _ready() -> void:
+	add_to_group("builder")
 	print("Level6Builder: _ready() called")
 	var available = [3, 4, 5, 6, 7]
 	available.shuffle()

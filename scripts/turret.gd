@@ -69,6 +69,8 @@ func is_tile_occupied(pos: Vector2i) -> bool:
 func move(steps: int) -> void:
 	for i in steps:
 		if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
+			var tm = get_tree().current_scene.find_child("TurnManager", true, false)
+			if tm: tm.cap_tripped = true
 			return
 		PlayerProgramBase.total_actions += 1
 		
@@ -81,7 +83,9 @@ func move(steps: int) -> void:
 
 func turn(degrees: int) -> void:
 	if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
-		return
+			var tm = get_tree().current_scene.find_child("TurnManager", true, false)
+			if tm: tm.cap_tripped = true
+			return
 	PlayerProgramBase.total_actions += 1
 	
 	var steps = degrees / 90
@@ -91,7 +95,9 @@ func turn(degrees: int) -> void:
 
 func shoot() -> void:
 	if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
-		return
+			var tm = get_tree().current_scene.find_child("TurnManager", true, false)
+			if tm: tm.cap_tripped = true
+			return
 	PlayerProgramBase.total_actions += 1
 	var dir = DIRECTIONS[facing]
 	var nearest_target = null

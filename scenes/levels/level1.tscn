@@ -269,7 +269,12 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("2_plydf")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "The start"
+statement = "Lorem ipsum sit dolor amet"
+
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
+size_flags_horizontal = 3
+fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
@@ -295,3 +300,5 @@ tilemap = NodePath("../levelMap/Layer0")
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="UILayer/feedbackOverlay" method="_on_nextlvl_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
+
+[editable path="UILayer/UIRoot/RightDiv/LevelBrief"]

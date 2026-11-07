@@ -574,7 +574,6 @@ func _validate_while_loops(lines: Array[String]) -> String:
 			if not _condition_is_meaningful(cond):
 				return "Line %d: the while loop condition does nothing. It must check a variable or a turret (like A.wall_ahead())." % (i + 1)
 			
-			# Check the body of the loop
 			var base_indent := _indent_depth(lines[i])
 			var j := i + 1
 			var has_action := false
@@ -585,9 +584,12 @@ func _validate_while_loops(lines: Array[String]) -> String:
 					continue
 				if _indent_depth(lines[j]) <= base_indent:
 					break
-				# ONLY allow lines that _auto_await can wrap (exactly one call)
-				if _call_regex.search(trimmed) != null:
-					has_action = true
+				# ONLY allow lines that are actual game commands
+				if "(" in trimmed and not trimmed.begins_with("#"):
+					for action in ["move", "turn", "shoot", "scan_enemies", "wall_ahead", "await"]:
+						if action in trimmed:
+							has_action = true
+							break
 				j += 1
 				
 			if not has_action:
@@ -600,7 +602,7 @@ func _on_compile_failed(detail: String) -> void:
 
 ## Checks if the player typed A.mov() instead of A.move()
 func _validate_method_calls(lines: Array[String], turret_names: Array[String]) -> String:
-	var allowed_methods := ["move", "turn", "shoot", "wall_ahead"]
+	var allowed_methods := ["move", "turn", "shoot", "wall_ahead", "scan_enemies"]
 	for i in lines.size():
 		var line := lines[i].strip_edges()
 		if line.begins_with("#"):

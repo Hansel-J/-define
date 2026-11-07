@@ -11,6 +11,7 @@ extends Node
 ]
 
 func _ready() -> void:
+	add_to_group("builder")
 	if spawn_points.size() < 2:
 		print("ERROR: You need at least 2 spawn points in the array!")
 		return

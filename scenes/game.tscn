@@ -6,25 +6,14 @@
 
 [node name="Game" type="Node2D" unique_id=810266438]
 
-[node name="UI" type="Control" parent="." unique_id=1889404288]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="UI" type="CanvasLayer" parent="." unique_id=1182848533]
 
 [node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=392088787]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2.0
 offset_top = -1.0
-offset_right = 1150.0
-offset_bottom = 646.0
 grow_horizontal = 2
 grow_vertical = 2
 
