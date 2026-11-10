@@ -2,3 +2,5 @@ res://scenes/turret.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
 res://scenes/shell_panel.tscn
+res://scripts/turret.gd
+res://scenes/levels/level1.tscn

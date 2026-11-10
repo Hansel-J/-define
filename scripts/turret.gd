@@ -9,7 +9,7 @@ const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)
 
 var enemy_group := "enemy"
 var is_destroyed := false
-@onready var name_tag = get_node_or_null("NameTag")
+@onready var name_tag = $CanvasLayer/NameTag
 @onready var hover_area = get_node_or_null("HoverArea")
 
 func _ready() -> void:
@@ -43,7 +43,8 @@ func _sync_grid_position() -> void:
 func _process(delta: float) -> void:
 	if name_tag:
 		#name_tag.global_position = global_position + Vector2(-name_tag.size.x / 2.0, 30)
-		name_tag.global_position = global_position - name_tag.size / 2.0
+		var turret_origin = get_global_transform_with_canvas().origin
+		name_tag.global_position = turret_origin + Vector2(-name_tag.size.x / 2.0, 20)
 
 func set_display_name(new_name: String) -> void:
 	name_tag.text = new_name

@@ -23,7 +23,16 @@ texture = ExtResource("2_485p4")
 region_enabled = true
 region_rect = Rect2(4047.1829, -1.0455246, 97.69409, 242.56622)
 
-[node name="NameTag" type="Label" parent="." unique_id=1589483226]
+[node name="HoverArea" type="Area2D" parent="." unique_id=533162112]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=1761131489]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_485p4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=418198086]
+layer = 3
+
+[node name="NameTag" type="Label" parent="CanvasLayer" unique_id=1589483226]
 top_level = true
 layout_direction = 1
 offset_left = -33.0
@@ -34,9 +43,3 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 12
 text = "Drag turret"
 script = ExtResource("3_485p4")
-
-[node name="HoverArea" type="Area2D" parent="." unique_id=533162112]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=1761131489]
-position = Vector2(0, -4)
-shape = SubResource("RectangleShape2D_485p4")
