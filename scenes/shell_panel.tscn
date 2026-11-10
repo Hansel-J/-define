@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b65fhsw5su2rk" path="res://scripts/shell_panel.gd" id="1_usrav"]
 [ext_resource type="Script" uid="uid://bb6gj2anun02x" path="res://scripts/textEdit.gd" id="2_33yu1"]
+[ext_resource type="Texture2D" uid="uid://chcx4ajp56byg" path="res://assets/free-assets/UI assests/Vector/Extra/panel_glass_tab_blade.svg" id="2_qahgs"]
 [ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="2_usrav"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
@@ -10,33 +11,47 @@ base_font = ExtResource("2_usrav")
 [node name="ShellPanel" type="Control" unique_id=623188159]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 381.0
+offset_right = 354.0
 offset_bottom = 648.0
 script = ExtResource("1_usrav")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=134495074]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qahgs")
+region_rect = Rect2(0, 1.5999908, 63.200012, 61.600006)
+patch_margin_left = 44
+patch_margin_top = 35
+patch_margin_right = 8
+patch_margin_bottom = 8
 
 [node name="runButton" type="Button" parent="." unique_id=879138085]
 layout_mode = 0
 offset_left = 281.0
-offset_top = 582.0
+offset_top = 611.0
 offset_right = 320.0
-offset_bottom = 613.0
+offset_bottom = 642.0
 text = "Run"
 
 [node name="TextEdit" type="CodeEdit" parent="." unique_id=1556455339]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 17.0
+offset_top = 46.0
 offset_right = 335.0
-offset_bottom = 491.0
+offset_bottom = 520.0
 theme_override_fonts/font = SubResource("FontVariation_33yu1")
 script = ExtResource("2_33yu1")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1547345826]
 layout_mode = 0
 offset_left = 13.0
-offset_top = 500.0
+offset_top = 529.0
 offset_right = 335.0
-offset_bottom = 544.0
+offset_bottom = 573.0
 
 [node name="moveTemplateButton" type="Button" parent="HBoxContainer" unique_id=801910821]
 layout_mode = 2
@@ -59,7 +74,7 @@ offset_bottom = 31.0
 [node name="ErrorLabel" type="Label" parent="." unique_id=152260116]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 434.0
+offset_top = 463.0
 offset_right = 335.0
-offset_bottom = 490.0
+offset_bottom = 519.0
 autowrap_mode = 2

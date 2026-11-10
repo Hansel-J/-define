@@ -1,4 +1,5 @@
 NinePatchRect
+Panel
 Control
 Sprite2D
 Node
@@ -11,4 +12,3 @@ VBoxContainer
 MarginContainer
 Camera2D
 CodeEdit
-CollisionShape2D
