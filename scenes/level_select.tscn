@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://de7ska0axk6cw"]
 
+[ext_resource type="Script" uid="uid://dg8dw7shpwusw" path="res://scripts/level_select.gd" id="1_2epne"]
 [ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_3shnc"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="2_p0wlc"]
 
 [node name="LevelSelect" type="Node" unique_id=276795798]
+script = ExtResource("1_2epne")
 
 [node name="UI" type="Control" parent="." unique_id=1006690907]
 layout_mode = 3

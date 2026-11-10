@@ -148,6 +148,13 @@ script = ExtResource("1_5ntmo")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=453214248]
 
+[node name="NinePatchRect" type="NinePatchRect" parent="UILayer" unique_id=559454279]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="feedbackOverlay" type="Control" parent="UILayer" unique_id=598314725]
 visible = false
 layout_mode = 3
@@ -262,7 +269,7 @@ layout_mode = 2
 theme_override_constants/margin_right = 10
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("7_2r1tl")]
-custom_minimum_size = Vector2(0, 350)
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 

@@ -1,32 +1,40 @@
 [gd_scene format=3 uid="uid://b0qi1wetpdlx3"]
 
 [ext_resource type="Script" uid="uid://ceoa3ydesr4ja" path="res://scripts/turret.gd" id="1_el7wl"]
-[ext_resource type="Texture2D" uid="uid://du5o8ixf3dnns" path="res://assets/turret_placeholder.png" id="2_el7wl"]
+[ext_resource type="Texture2D" uid="uid://du200jrwk3wrn" path="res://assets/free-assets/Tank assets/topdownTanks_vector.svg" id="2_485p4"]
 [ext_resource type="Script" uid="uid://c5mdy1ggsw3ww" path="res://scripts/turretNameTag.gd" id="3_485p4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_485p4"]
-size = Vector2(60, 82)
+size = Vector2(54, 63)
 
 [node name="Turret" type="Node2D" unique_id=2139678057]
 script = ExtResource("1_el7wl")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=972915542]
-position = Vector2(0, -10)
-rotation = -1.5707964
-scale = Vector2(0.063131355, 0.063131355)
-texture = ExtResource("2_el7wl")
+[node name="Body" type="Sprite2D" parent="." unique_id=972915542]
+scale = Vector2(0.16019844, 0.18644015)
+texture = ExtResource("2_485p4")
+region_enabled = true
+region_rect = Rect2(3373.52, -0.88648987, 336.90967, 337.08105)
+
+[node name="Barrel" type="Sprite2D" parent="." unique_id=159357662]
+position = Vector2(0, -15)
+scale = Vector2(0.21145806, 0.21145806)
+texture = ExtResource("2_485p4")
+region_enabled = true
+region_rect = Rect2(4047.1829, -1.0455246, 97.69409, 242.56622)
 
 [node name="NameTag" type="Label" parent="." unique_id=1589483226]
 top_level = true
-offset_left = -43.0
+offset_left = -33.0
 offset_top = 32.0
-offset_right = 44.0
-offset_bottom = 62.0
+offset_right = 33.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 12
 text = "Drag turret"
 script = ExtResource("3_485p4")
 
 [node name="HoverArea" type="Area2D" parent="." unique_id=533162112]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=1761131489]
-position = Vector2(0, -10)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_485p4")

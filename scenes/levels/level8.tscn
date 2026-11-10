@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cpyyan3ayis2c"]
 
+[ext_resource type="Script" uid="uid://d22jgisw51jqj" path="res://scripts/Level8_builder.gd" id="1_komt3"]
 [ext_resource type="Script" uid="uid://ccq0k7u2nl08d" path="res://scripts/cameraController.gd" id="2_5x7nc"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="2_komt3"]
 [ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="3_5x7nc"]
@@ -139,10 +140,18 @@ texture = ExtResource("2_komt3")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[node name="Level8" type="Node" unique_id=1500204720]
+[node name="Level8" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "enemy5", "enemy6", "player_turret", "tilemap")]
+script = ExtResource("1_komt3")
+enemy1 = NodePath("EnemyTurret")
+enemy2 = NodePath("EnemyTurret2")
+enemy3 = NodePath("EnemyTurret3")
+enemy4 = NodePath("EnemyTurret4")
+enemy5 = NodePath("EnemyTurret5")
+enemy6 = NodePath("EnemyTurret6")
+player_turret = NodePath("Turret")
+tilemap = NodePath("levelMap/Layer0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=950068736]
-position = Vector2(959.955, 510)
 position_smoothing_enabled = true
 script = ExtResource("2_5x7nc")
 
@@ -247,6 +256,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
+max_instruction_lines = 11
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=423344869]
 layout_mode = 2
@@ -269,7 +279,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_uek6a")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+statement = "[b]Goal:[/b] defeat all 6 enemies.
+
+Your turret [code]A[/code] moves along a long bridge. There are three clusters of enemies. Each cluster has one enemy on the bridge directly ahead of a junction, and one enemy directly below in a pocket.
+
+The distance between the clusters is random and changes every attempt. Write a function that accepts the distance to the junction as a parameter.
+
+[b]Limits:[/b] 11 lines, 3 turns. Required: a function with a parameter."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
@@ -289,7 +305,7 @@ tilemap = NodePath("../levelMap/Layer0")
 require_nested_loop = true
 require_function = true
 level_number = 8
-max_turns = 5
+max_turns = 3
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_ofvo0")]
 position = Vector2(990, 478)
@@ -301,6 +317,18 @@ tilemap = NodePath("../levelMap/Layer0")
 
 [node name="EnemyTurret3" parent="." unique_id=84155805 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_ofvo0")]
 position = Vector2(751, 584)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret4" parent="." unique_id=2017435329 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_ofvo0")]
+position = Vector2(1502, 1168)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret5" parent="." unique_id=997896956 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_ofvo0")]
+position = Vector2(2253, 1752)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret6" parent="." unique_id=2088665929 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_ofvo0")]
+position = Vector2(3004, 2336)
 tilemap = NodePath("../levelMap/Layer0")
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]

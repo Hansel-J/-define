@@ -2,10 +2,22 @@
 
 [ext_resource type="Script" uid="uid://g2u1mtrcxa7c" path="res://scripts/level_brief.gd" id="1_qtpnx"]
 [ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="2_3d1dn"]
+[ext_resource type="Texture2D" uid="uid://br3s5txa2twmq" path="res://assets/free-assets/UI assests/Vector/Blue/button_square_header_blade_square.svg" id="2_dpkgw"]
 
 [node name="LevelBrief" type="VBoxContainer" unique_id=1502207286]
 custom_minimum_size = Vector2(300, 0)
 script = ExtResource("1_qtpnx")
+
+[node name="Control" type="Control" parent="." unique_id=613671705]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=300599609]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 300.0
+offset_bottom = 4.0
+texture = ExtResource("2_dpkgw")
 
 [node name="TitleLabel" type="Label" parent="." unique_id=1521744029]
 layout_mode = 2

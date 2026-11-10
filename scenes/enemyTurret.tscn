@@ -1,13 +1,30 @@
 [gd_scene format=3 uid="uid://ciaop1gcbtbas"]
 
-[ext_resource type="Texture2D" uid="uid://dfl7xb4lfm27d" path="res://assets/enemyTurret_placeholder.png" id="1_je5le"]
 [ext_resource type="Script" uid="uid://b6do2xydiyht1" path="res://scripts/enemyTurret.gd" id="1_ji13q"]
+[ext_resource type="Texture2D" uid="uid://du200jrwk3wrn" path="res://assets/free-assets/Vector/topdownTanks_vector.svg" id="2_ji13q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ji13q"]
+size = Vector2(301.0753, 322.5807)
 
 [node name="EnemyTurret" type="Node2D" unique_id=314712175]
 script = ExtResource("1_ji13q")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=953457433]
-position = Vector2(-4.2632564e-14, -10)
-rotation = -1.5707964
-scale = Vector2(0.063131355, 0.063131355)
-texture = ExtResource("1_je5le")
+[node name="Body" type="Sprite2D" parent="." unique_id=953457433]
+scale = Vector2(0.186, 0.186)
+texture = ExtResource("2_ji13q")
+region_enabled = true
+region_rect = Rect2(2273.5542, -1.3998947, 303.72705, 322.36066)
+
+[node name="Barrel" type="Sprite2D" parent="." unique_id=1296685553]
+position = Vector2(0, -13)
+scale = Vector2(0.211, 0.211)
+texture = ExtResource("2_ji13q")
+region_enabled = true
+region_rect = Rect2(2927.1372, -0.520586, 97.295166, 240.45311)
+
+[node name="HoverArea" type="Area2D" parent="." unique_id=801829367]
+scale = Vector2(0.186, 0.186)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=409708699]
+position = Vector2(0, -1.27566755e-05)
+shape = SubResource("RectangleShape2D_ji13q")

@@ -1,10 +1,6 @@
-res://scenes/levels/level10.tscn
+res://scenes/LevelBrief.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
-res://scripts/turnManager.gd
-res://scripts/turret.gd
-res://scripts/shell_panel.gd
-res://scripts/level6_randomizer.gd
-res://scripts/level7_randomizer.gd
+res://scenes/HUD.tscn
 res://scenes/levels/level1.tscn
-res://scenes/game.tscn
+res://scenes/shell_panel.tscn
