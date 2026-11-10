@@ -10,8 +10,8 @@ base_font = ExtResource("2_usrav")
 [node name="ShellPanel" type="Control" unique_id=623188159]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 340.0
-offset_bottom = 500.0
+offset_right = 381.0
+offset_bottom = 648.0
 script = ExtResource("1_usrav")
 
 [node name="runButton" type="Button" parent="." unique_id=879138085]

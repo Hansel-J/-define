@@ -1,6 +1,4 @@
-res://scenes/LevelBrief.tscn
+res://scenes/turret.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
-res://scenes/HUD.tscn
-res://scenes/levels/level1.tscn
 res://scenes/shell_panel.tscn

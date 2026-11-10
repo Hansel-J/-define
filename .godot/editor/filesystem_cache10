@@ -1,5 +1,5 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1794337691
+::res://::1794341623
 icon.svg::CompressedTexture2D::179070383130823074::1786431761::1786431770::1::::<><><>0<>0<>6e1c6ea070674f09a9d4dbdf5981420a<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://assets/::1793973779
 enemyTurret_placeholder.png::CompressedTexture2D::7534898539422115583::1789054719::1789054722::1::::<><><>0<>0<>2f109ef09b5ad980a9a56e350b2e5dd5<>res://.godot/imported/enemyTurret_placeholder.png-16d8493760e9335efc5066805ba580b5.ctex::
@@ -7,7 +7,7 @@ JetBrainsMono-Medium.ttf::FontFile::5893168446618075417::1673709601::1791133543:
 turret_placeholder.png::CompressedTexture2D::8625879681541366840::1789054705::1789054722::1::::<><><>0<>0<>2196421dccce03ee1c8198d1290530a5<>res://.godot/imported/turret_placeholder.png-8f2aee13430593467431b37244dd1fe2.ctex::
 world_tileset.png::CompressedTexture2D::5291584816800348824::1789475014::1789475015::1::::<><><>0<>0<>b5433613b59aa63de7e35acdd56f1d68<>res://.godot/imported/world_tileset.png-43b294f106264424c84ae223dbce0789.ctex::
 ::res://assets/free-assets/::1794341110
-::res://assets/free-assets/Tank assets/::1794341110
+::res://assets/free-assets/Tank assets/::1794341157
 topdownTanks_vector.svg::CompressedTexture2D::8620340192852244391::1794341110::1794341157::1::::<><><>0<>0<>b77ccf86ebb53097e367f60fa0307a11<>res://.godot/imported/topdownTanks_vector.svg-0e1c1bd823643e81af7b89fc9de902b8.ctex::
 ::res://assets/free-assets/UI assests/::1794341110
 License.txt::TextFile::-1::1794341110::0::1::::<><><>0<>0<><>::
@@ -17,7 +17,7 @@ Sample.png::CompressedTexture2D::351515141603224088::1794341110::1794341110::1::
 Kenney Future Narrow.ttf::FontFile::1165436320290784904::1794341110::1794341110::1::::<><><>0<>0<>70645d7aedde2568032af1ed13b3d3cc<>res://.godot/imported/Kenney Future Narrow.ttf-bb21d047abf8973fa2835c0c05d75e29.fontdata::
 Kenney Future.ttf::FontFile::2278064683759788467::1794341110::1794341110::1::::<><><>0<>0<>5efb72bcf695af3b14dd4ed13c4d00ef<>res://.godot/imported/Kenney Future.ttf-70739d026d00b670e1e04ea055db3036.fontdata::
 ::res://assets/free-assets/UI assests/Vector/::1794341111
-::res://assets/free-assets/UI assests/Vector/Blue/::1794341110
+::res://assets/free-assets/UI assests/Vector/Blue/::1794341148
 bar_round_gloss_large.svg::CompressedTexture2D::1720724287525096451::1794341110::1794341148::1::::<><><>0<>0<>65cf46c18b51a0c5cdc5b0ab2049a076<>res://.godot/imported/bar_round_gloss_large.svg-b0a7be37ce3d4edc7aba58a49e715b17.ctex::
 bar_round_gloss_large_l.svg::CompressedTexture2D::8256833161507110201::1794341110::1794341148::1::::<><><>0<>0<>95111fa87875b5bdf7f929c44e5dc58b<>res://.godot/imported/bar_round_gloss_large_l.svg-01fa03c0e68c0f61feffef0e96fa1055.ctex::
 bar_round_gloss_large_m.svg::CompressedTexture2D::2595765888965142660::1794341110::1794341148::1::::<><><>0<>0<>418d5bfdd3a109566bfb6c908a3bc934<>res://.godot/imported/bar_round_gloss_large_m.svg-7dbbf4c50925f67af5c9eed2871c939c.ctex::
@@ -78,7 +78,7 @@ crosshair_color_a.svg::CompressedTexture2D::7992659600074439040::1794341110::179
 crosshair_color_b.svg::CompressedTexture2D::3061209670681412637::1794341110::1794341147::1::::<><><>0<>0<>45ffd6f1ee01a1c63669a59ce5160d7a<>res://.godot/imported/crosshair_color_b.svg-51b2822a03753e21a815eab340216552.ctex::
 crosshair_color_c.svg::CompressedTexture2D::5842772761179653046::1794341110::1794341147::1::::<><><>0<>0<>b8439d4430c1306f13837863e738d921<>res://.godot/imported/crosshair_color_c.svg-20a4dade1f7e6533b32e1c96bf60f4e7.ctex::
 crosshair_color_d.svg::CompressedTexture2D::231197144447563794::1794341110::1794341147::1::::<><><>0<>0<>c8ecd6593974cd1d538237ee777eb6bc<>res://.godot/imported/crosshair_color_d.svg-a649742eca0afea80525b79d764eefa0.ctex::
-::res://assets/free-assets/UI assests/Vector/Extra/::1794341110
+::res://assets/free-assets/UI assests/Vector/Extra/::1794341148
 bar_shadow_round_large.svg::CompressedTexture2D::1062148501345580138::1794341110::1794341147::1::::<><><>0<>0<>ec14b291270d6c82e0151cc77dada912<>res://.godot/imported/bar_shadow_round_large.svg-3b5506defe19d21e4463deed5446072b.ctex::
 bar_shadow_round_large_l.svg::CompressedTexture2D::3298143546384965814::1794341110::1794341147::1::::<><><>0<>0<>9361b5a75d7980f8e385668c0cff7371<>res://.godot/imported/bar_shadow_round_large_l.svg-6cb97d45c38cd3cd8cadfefb88d28b10.ctex::
 bar_shadow_round_large_m.svg::CompressedTexture2D::2495051434336558414::1794341110::1794341147::1::::<><><>0<>0<>54ef23f50312e17b4d332e1d353259f4<>res://.godot/imported/bar_shadow_round_large_m.svg-0fcc578c4ca0632b877621e2aae1aa33.ctex::
@@ -149,7 +149,7 @@ panel_rectangle.svg::CompressedTexture2D::6179403760365500545::1794341110::17943
 panel_rectangle_screws.svg::CompressedTexture2D::1595317701216175336::1794341110::1794341148::1::::<><><>0<>0<>93f9e97cef9d59eebc512d3f26d15d9f<>res://.godot/imported/panel_rectangle_screws.svg-33a27c110c807623f35a2030b86193fd.ctex::
 panel_square.svg::CompressedTexture2D::8535568076213858664::1794341110::1794341148::1::::<><><>0<>0<>86e87ecb04e4dff6df43483a575f5ef3<>res://.godot/imported/panel_square.svg-09c52fee55e9b02394dd1b839b9abf92.ctex::
 panel_square_screws.svg::CompressedTexture2D::8255186905211065338::1794341110::1794341148::1::::<><><>0<>0<>bea009fc11c11b13e0746f631adc8c20<>res://.godot/imported/panel_square_screws.svg-b0c4ed20b2d03abc76b3059a135245f4.ctex::
-::res://assets/free-assets/UI assests/Vector/Green/::1794341111
+::res://assets/free-assets/UI assests/Vector/Green/::1794341148
 bar_round_gloss_large.svg::CompressedTexture2D::6849746991775266196::1794341110::1794341148::1::::<><><>0<>0<>a90dad14c46c2a5ffc8e0abaaf6d29b4<>res://.godot/imported/bar_round_gloss_large.svg-22aa0587b2e5c7d3e0ef523e5d490801.ctex::
 bar_round_gloss_large_l.svg::CompressedTexture2D::1562366888204514338::1794341110::1794341148::1::::<><><>0<>0<>211d4445d61507d90f5a1f7ba51a5da9<>res://.godot/imported/bar_round_gloss_large_l.svg-72f155fb45d9f50293eebb1bce3a5c23.ctex::
 bar_round_gloss_large_m.svg::CompressedTexture2D::3699474258382837708::1794341110::1794341148::1::::<><><>0<>0<>8e87789eb763e2baa5a3effd7bdbc4fb<>res://.godot/imported/bar_round_gloss_large_m.svg-b9d090ed0635cddae97408f997f506ab.ctex::
@@ -210,7 +210,7 @@ crosshair_color_a.svg::CompressedTexture2D::6136512049559587510::1794341111::179
 crosshair_color_b.svg::CompressedTexture2D::2394860534163881916::1794341111::1794341146::1::::<><><>0<>0<>74d4cdf1e38ce2ee73f607a148c1a734<>res://.godot/imported/crosshair_color_b.svg-a971cb22a0abe0e665db1e2d7c29851d.ctex::
 crosshair_color_c.svg::CompressedTexture2D::3609629771784666713::1794341111::1794341146::1::::<><><>0<>0<>cae282cd5e14151280f402dcd10f14dd<>res://.godot/imported/crosshair_color_c.svg-41d0f2fffdfd1e4ebe9f65dcda9c15e9.ctex::
 crosshair_color_d.svg::CompressedTexture2D::8724419555954299170::1794341111::1794341146::1::::<><><>0<>0<>c2445f0536f5d4314f2067cfc878bcfa<>res://.godot/imported/crosshair_color_d.svg-7af6438a809a9ebe96cc7a87c00e37fc.ctex::
-::res://assets/free-assets/UI assests/Vector/Grey/::1794341111
+::res://assets/free-assets/UI assests/Vector/Grey/::1794341147
 bar_round_gloss_large.svg::CompressedTexture2D::4897296687293201660::1794341111::1794341146::1::::<><><>0<>0<>4db858befc5b0750d20f43f63de8c945<>res://.godot/imported/bar_round_gloss_large.svg-3959a507105e69a04eaadf8f8376d20f.ctex::
 bar_round_gloss_large_l.svg::CompressedTexture2D::1780600834750801658::1794341111::1794341146::1::::<><><>0<>0<>516482993494419c2c9dedc3db615d2e<>res://.godot/imported/bar_round_gloss_large_l.svg-9fcc0613d54dba27f9dfcb86f653698c.ctex::
 bar_round_gloss_large_m.svg::CompressedTexture2D::2622808654409147648::1794341111::1794341146::1::::<><><>0<>0<>4e56a9cf342d3ddba4e286cded764e3e<>res://.godot/imported/bar_round_gloss_large_m.svg-779ed7b373611b52c5544693c9acff02.ctex::
@@ -271,7 +271,7 @@ crosshair_color_a.svg::CompressedTexture2D::5184552249955635550::1794341111::179
 crosshair_color_b.svg::CompressedTexture2D::8079299102157380059::1794341111::1794341146::1::::<><><>0<>0<>20e5cd5cde41398dcc22d70028125dad<>res://.godot/imported/crosshair_color_b.svg-5c57a5b7b69e12708db82fc2661ae954.ctex::
 crosshair_color_c.svg::CompressedTexture2D::1742609056160428651::1794341111::1794341146::1::::<><><>0<>0<>b2ba4f0b7194ed03423d45ecbc3e48fa<>res://.godot/imported/crosshair_color_c.svg-84f86280aa9234f857b156f441b0d8e3.ctex::
 crosshair_color_d.svg::CompressedTexture2D::3934955395534774975::1794341111::1794341146::1::::<><><>0<>0<>b24a80f2ac40df7cc3f8a8f97d0a25e6<>res://.godot/imported/crosshair_color_d.svg-710d39a22bd904396e11c37639f1170a.ctex::
-::res://assets/free-assets/UI assests/Vector/Red/::1794341111
+::res://assets/free-assets/UI assests/Vector/Red/::1794341147
 bar_round_gloss_large.svg::CompressedTexture2D::5445065489315950492::1794341111::1794341146::1::::<><><>0<>0<>4d4212fdcbe1e1607b739367cd896697<>res://.godot/imported/bar_round_gloss_large.svg-c7e224d4f2b302b9f631d10b645e7770.ctex::
 bar_round_gloss_large_l.svg::CompressedTexture2D::2064478113213957624::1794341111::1794341146::1::::<><><>0<>0<>1a1032e4954543b95c6bc729de3c7cea<>res://.godot/imported/bar_round_gloss_large_l.svg-db4bf1f0f276bb6fe778e239416ce715.ctex::
 bar_round_gloss_large_m.svg::CompressedTexture2D::2759069437095983496::1794341111::1794341146::1::::<><><>0<>0<>018c76a4dadaf7ce4a46a9f2bbcbf385<>res://.godot/imported/bar_round_gloss_large_m.svg-6112a3d64e87119242563b7f78d12b90.ctex::
@@ -332,7 +332,7 @@ crosshair_color_a.svg::CompressedTexture2D::172259159880783702::1794341111::1794
 crosshair_color_b.svg::CompressedTexture2D::3273596085570238465::1794341111::1794341147::1::::<><><>0<>0<>43a1ac29624bae065c62a7fb038960a5<>res://.godot/imported/crosshair_color_b.svg-22c571fbbaead04eb86517d698dbee77.ctex::
 crosshair_color_c.svg::CompressedTexture2D::5469749723790580478::1794341111::1794341147::1::::<><><>0<>0<>9b6c99294382de2b52a9c4a5ea309779<>res://.godot/imported/crosshair_color_c.svg-cabb0a46f3cf58615bb297d13ca84715.ctex::
 crosshair_color_d.svg::CompressedTexture2D::6482982930359260424::1794341111::1794341147::1::::<><><>0<>0<>01c96ce4b4329938a125bc2849c79f80<>res://.godot/imported/crosshair_color_d.svg-d1943331e5612e2597b988a06df8c9e4.ctex::
-::res://assets/free-assets/UI assests/Vector/Yellow/::1794341111
+::res://assets/free-assets/UI assests/Vector/Yellow/::1794341147
 bar_round_gloss_large.svg::CompressedTexture2D::5705121757801935087::1794341111::1794341147::1::::<><><>0<>0<>ef9077f10c4e5a96dcc8a08981d5931d<>res://.godot/imported/bar_round_gloss_large.svg-8e41d0b9ad07ba5e6272353d39727abd.ctex::
 bar_round_gloss_large_l.svg::CompressedTexture2D::7050419099121099505::1794341111::1794341147::1::::<><><>0<>0<>3a98163ed279045ddcc1bc709396bdad<>res://.godot/imported/bar_round_gloss_large_l.svg-40f956183a31325294b3c1ca36b38405.ctex::
 bar_round_gloss_large_m.svg::CompressedTexture2D::8816059779881148484::1794341111::1794341147::1::::<><><>0<>0<>ca7fc497c1e0d39a0f3fce2a8f2516db<>res://.godot/imported/bar_round_gloss_large_m.svg-a41a3890cc0f154d9f7c57fc5ae23ecb.ctex::
@@ -404,9 +404,9 @@ LevelBrief.tscn::PackedScene::3038940043993845941::1794341111::0::1::::<><><>0<>
 level_select.tscn::PackedScene::7507188316221465942::1794341111::0::1::::<><><>0<>0<><>::uid://dg8dw7shpwusw::::res://scripts/level_select.gd<>uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd
 shell_panel.tscn::PackedScene::1881377348034429987::1794341111::0::1::::<><><>0<>0<><>::uid://b65fhsw5su2rk::::res://scripts/shell_panel.gd<>uid://bb6gj2anun02x::::res://scripts/textEdit.gd<>uid://cp7xvgsx0vmnx::::res://assets/JetBrainsMono-Medium.ttf
 TurnManager.tscn::PackedScene::2098140697720063264::1793784895::0::1::::<><><>0<>0<><>::uid://dud0fxsqkwq5s::::res://scripts/turnManager.gd
-turret.tscn::PackedScene::4174705147868896446::1794341111::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://cbf3avlx0sgow::::res://assets/free-assets/tanks/Vector/topdownTanks_vector.svg<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd
-::res://scenes/levels/::1794341111
-level1.tscn::PackedScene::1739366494002559735::1794341111::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://v88hcvfp38q2::::res://scenes/feedback_overlay.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn
+turret.tscn::PackedScene::4174705147868896446::1794341111::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd
+::res://scenes/levels/::1794341608
+level1.tscn::PackedScene::1739366494002559735::1794341608::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd
 level2.tscn::PackedScene::2693518548118918525::1794340439::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd
 level3.tscn::PackedScene::1780168590662892482::1793968032::0::1::::<><><>0<>0<><>::uid://cy8ycpfm4rp1n::::res://scripts/level3Randomizer.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd
 level4.tscn::PackedScene::5513283461087435869::1793968047::0::1::::<><><>0<>0<><>::uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn
