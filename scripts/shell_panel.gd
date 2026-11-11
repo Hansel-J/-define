@@ -43,11 +43,12 @@ func _ready() -> void:
 	program_ready.connect(turn_manager._on_program_ready)
 	textEdit.text_changed.connect(_on_text_changed)
 	compile_failed.connect(_on_compile_failed)
-	$runButton.pressed.connect(_on_run_pressed)
+	$HBoxContainer2/runButton.pressed.connect(_on_run_pressed)
 	$HBoxContainer/moveTemplateButton.pressed.connect(_on_move_pressed)
 	$HBoxContainer/shootTemplateButton.pressed.connect(_on_shoot_pressed)
 	$HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
 	$NamePromptDialog.confirmed.connect(_on_name_prompt_confirmed)
+	$HelpDialog.visibility_changed.connect(_on_help_dialog_visibility_changed)
 
 func _compile_regexes() -> void:
 	# Exactly one call per line, optionally followed by a trailing comment.
@@ -639,3 +640,28 @@ func _report_compile_failure(code_lines: Array[String]) -> void:
 		text += "%3d | %s    [%s]\n" % [i + 1, code_lines[i], origin]
 	text += "The compiler's own message is printed above this block in the Output panel."
 	_report_error(text)
+
+
+func _on_help_button_pressed() -> void:
+	$HelpDialog.popup_centered()
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
+
+
+func _on_reset_button_pressed() -> void:
+	get_tree().reload_current_scene()
+
+func _on_help_dialog_visibility_changed() -> void:
+	# Safety check to ensure the turn_manager exists
+	if not turn_manager: return
+	
+	var timer = turn_manager.get_node("Timer")
+	if not timer: return
+	
+	# If the help dialog is visible, pause the timer. Otherwise, resume it.
+	if $HelpDialog.visible:
+		timer.paused = true
+	else:
+		timer.paused = false

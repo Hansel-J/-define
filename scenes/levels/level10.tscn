@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cyb7sqr8714au"]
 
+[ext_resource type="Script" uid="uid://gksh16dkrc7d" path="res://scripts/level10_builder.gd" id="1_s4x5n"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="2_8kjvp"]
 [ext_resource type="Script" uid="uid://ccq0k7u2nl08d" path="res://scripts/cameraController.gd" id="2_s4x5n"]
 [ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="3_bu22b"]
@@ -138,7 +139,16 @@ texture = ExtResource("2_8kjvp")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[node name="Level10" type="Node" unique_id=1500204720]
+[node name="Level10" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "player_turret", "tilemap")]
+script = ExtResource("1_s4x5n")
+enemy1 = NodePath("EnemyTurret")
+enemy2 = NodePath("EnemyTurret2")
+enemy3 = NodePath("EnemyTurret3")
+enemy4 = NodePath("EnemyTurret4")
+player_turret = NodePath("Turret")
+tilemap = NodePath("levelMap/Layer0")
+floor_atlas_coords_a = Vector2i(0, 9)
+floor_atlas_coords_b = Vector2i(0, 15)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=653126918]
 position = Vector2(959.955, 510)
@@ -289,6 +299,14 @@ tilemap = NodePath("../levelMap/Layer0")
 
 [node name="EnemyTurret2" parent="." unique_id=398048245 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
 position = Vector2(863, 481)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret3" parent="." unique_id=1646888789 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
+position = Vector2(1726, 962)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret4" parent="." unique_id=2017376130 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
+position = Vector2(2589, 1443)
 tilemap = NodePath("../levelMap/Layer0")
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]

@@ -44,8 +44,9 @@ func _process(delta: float) -> void:
 	if name_tag:
 		#name_tag.global_position = global_position + Vector2(-name_tag.size.x / 2.0, 30)
 		var turret_origin = get_global_transform_with_canvas().origin
-		name_tag.global_position = turret_origin + Vector2(-name_tag.size.x / 2.0, 20)
-
+		#name_tag.global_position = turret_origin + Vector2(-name_tag.size.x / 2.0, 0)
+		name_tag.global_position = turret_origin + Vector2(-name_tag.size.x / 2.0, -20)
+		
 func set_display_name(new_name: String) -> void:
 	name_tag.text = new_name
 

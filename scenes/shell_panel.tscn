@@ -29,28 +29,20 @@ patch_margin_top = 35
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="runButton" type="Button" parent="." unique_id=879138085]
-layout_mode = 0
-offset_left = 281.0
-offset_top = 611.0
-offset_right = 320.0
-offset_bottom = 642.0
-text = "Run"
-
 [node name="TextEdit" type="CodeEdit" parent="." unique_id=1556455339]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 46.0
-offset_right = 335.0
+offset_right = 334.0
 offset_bottom = 520.0
 theme_override_fonts/font = SubResource("FontVariation_33yu1")
 script = ExtResource("2_33yu1")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1547345826]
 layout_mode = 0
-offset_left = 13.0
+offset_left = 12.0
 offset_top = 529.0
-offset_right = 335.0
+offset_right = 334.0
 offset_bottom = 573.0
 
 [node name="moveTemplateButton" type="Button" parent="HBoxContainer" unique_id=801910821]
@@ -78,3 +70,53 @@ offset_top = 463.0
 offset_right = 335.0
 offset_bottom = 519.0
 autowrap_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1501561871]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 592.0
+offset_right = 334.0
+offset_bottom = 636.0
+
+[node name="resetButton" type="Button" parent="HBoxContainer2" unique_id=541073081]
+layout_mode = 2
+text = "Reset"
+
+[node name="helpButton" type="Button" parent="HBoxContainer2" unique_id=840853187]
+layout_mode = 2
+text = "Help"
+
+[node name="exitButton" type="Button" parent="HBoxContainer2" unique_id=1168705905]
+layout_mode = 2
+text = "Exit"
+
+[node name="runButton" type="Button" parent="HBoxContainer2" unique_id=879138085]
+layout_mode = 2
+text = "Run"
+
+[node name="HelpDialog" type="AcceptDialog" parent="." unique_id=967777143]
+title = "Available Commands"
+size = Vector2i(500, 400)
+
+[node name="Helptext" type="RichTextLabel" parent="HelpDialog" unique_id=2074578471]
+offset_right = 40.0
+offset_bottom = 40.0
+bbcode_enabled = true
+text = "[b]Turret Commands:[/b]
+[code]A.move(steps)[/code] - Moves the turret forward.
+[code]A.turn(degrees)[/code] - Turns the turret (90 = right, -90 = left).
+[code]A.shoot()[/code] - Fires a laser forward.
+[code]A.wall_ahead()[/code] - Returns true if a wall is in front.
+
+[b]Global Commands:[/b]
+[code]scan_enemies()[/code] - Returns an array of enemy positions.
+
+[b]Control Flow:[/b]
+[code]if condition:[/code]
+[code]for i in range(x):[/code]
+[code]while not A.wall_ahead():[/code]
+[code]func my_function():[/code]"
+
+[connection signal="pressed" from="HBoxContainer2/resetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="HBoxContainer2/helpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="HBoxContainer2/exitButton" to="." method="_on_exit_button_pressed"]

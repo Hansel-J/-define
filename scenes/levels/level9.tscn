@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cb3hdl810xc0e"]
 
+[ext_resource type="Script" uid="uid://cmyfoevmq4a6k" path="res://scripts/level9_builder.gd" id="1_1na5m"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="2_1na5m"]
 [ext_resource type="Script" uid="uid://ccq0k7u2nl08d" path="res://scripts/cameraController.gd" id="2_xkdka"]
 [ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="3_xkdka"]
@@ -139,7 +140,15 @@ texture = ExtResource("2_1na5m")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[node name="Level9" type="Node" unique_id=1500204720]
+[node name="Level9" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "player_turret", "tilemap")]
+script = ExtResource("1_1na5m")
+enemy1 = NodePath("EnemyTurret")
+enemy2 = NodePath("EnemyTurret2")
+enemy3 = NodePath("EnemyTurret3")
+player_turret = NodePath("Turret")
+tilemap = NodePath("levelMap/Layer0")
+floor_atlas_coords_a = Vector2i(0, 9)
+floor_atlas_coords_b = Vector2i(0, 15)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=349335348]
 position = Vector2(959.955, 510)
@@ -247,6 +256,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
+max_instruction_lines = 15
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=2081523600]
 layout_mode = 2
@@ -286,10 +296,10 @@ rotation = 1.5707964
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("4_fal67")]
-require_nested_loop = true
+require_if_statement = true
 require_function = true
 level_number = 9
-max_turns = 5
+max_turns = 3
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_xntys")]
 position = Vector2(990, 478)
@@ -297,6 +307,10 @@ tilemap = NodePath("../levelMap/Layer0")
 
 [node name="EnemyTurret2" parent="." unique_id=398048245 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_xntys")]
 position = Vector2(863, 481)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret3" parent="." unique_id=1678436035 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_xntys")]
+position = Vector2(1726, 962)
 tilemap = NodePath("../levelMap/Layer0")
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
