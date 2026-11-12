@@ -139,6 +139,10 @@ func _update_camera() -> void:
 	# Clamp so it doesn't zoom in too much or out too far
 	target_zoom = clamp(target_zoom, 0.4, 1.0)
 	cam.zoom = Vector2(target_zoom, target_zoom)
+	
+	# NEW: Save this as the reset point for the R key
+	if cam.has_method("set_home_position"):
+		cam.set_home_position(cam.global_position, Vector2(target_zoom, target_zoom))
 
 func describe_instance() -> String:
 	return "Lengths: %d, %d, %d" % [lengths[0], lengths[1], lengths[2]]

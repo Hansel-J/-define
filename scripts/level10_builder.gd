@@ -68,6 +68,8 @@ func _update_camera() -> void:
 	var center_world = tilemap.to_global(tilemap.map_to_local(Vector2(1.5, 2.5)))
 	cam.global_position = center_world + Vector2(camera_offset_x, 0)
 	cam.zoom = Vector2(0.7, 0.7)
+	if cam.has_method("set_home_position"):
+		cam.set_home_position(center_world + Vector2(camera_offset_x, 0), cam.zoom)
 
 func describe_instance() -> String:
 	return "Path: Winding 16-step corridor"

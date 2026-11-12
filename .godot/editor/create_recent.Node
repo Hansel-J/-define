@@ -1,3 +1,5 @@
+CenterContainer
+Control
 RichTextLabel
 AcceptDialog
 Button
@@ -5,7 +7,6 @@ HBoxContainer
 CanvasLayer
 NinePatchRect
 Panel
-Control
 Sprite2D
 Node
 ScrollContainer

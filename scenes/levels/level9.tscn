@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="5_eu1gj"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="7_xntys"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="8_iek1g"]
+[ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="8_xkdka"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="9_a25dg"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_2p0ou"]
 
@@ -151,7 +152,6 @@ floor_atlas_coords_a = Vector2i(0, 9)
 floor_atlas_coords_b = Vector2i(0, 15)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=349335348]
-position = Vector2(959.955, 510)
 position_smoothing_enabled = true
 script = ExtResource("2_xkdka")
 
@@ -280,6 +280,19 @@ size_flags_vertical = 0
 layout_mode = 2
 size_flags_vertical = 3
 statement = "The"
+
+[node name="BlueprintContainer" type="CenterContainer" parent="UILayer" unique_id=1597539633]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Blueprint" type="Control" parent="UILayer/BlueprintContainer" unique_id=829521114]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+script = ExtResource("8_xkdka")
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

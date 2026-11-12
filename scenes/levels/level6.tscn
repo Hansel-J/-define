@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bjkc5sx23fbe8" path="res://scenes/LevelBrief.tscn" id="4_6x3xw"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="6_53v2u"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="7_3mgnq"]
+[ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="8_2rkt7"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="8_uc8rk"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="9_hseji"]
 
@@ -275,6 +276,22 @@ size_flags_vertical = 0
 layout_mode = 2
 size_flags_vertical = 3
 statement = "The"
+
+[node name="Blueprint" type="Control" parent="UILayer" unique_id=696363025]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_2rkt7")
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

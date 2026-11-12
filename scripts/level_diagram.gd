@@ -5,17 +5,16 @@ var cell_size := 32.0
 var _draw_origin := Vector2.ZERO
 
 func _ready() -> void:
-	custom_minimum_size.y = rows.size() * 32.0
-	custom_minimum_size.x = 300
+	queue_redraw()
 
 func set_rows(new_rows: PackedStringArray) -> void:
 	rows = new_rows
-	custom_minimum_size.y = rows.size() * 32.0
 	queue_redraw()
 
 func _draw() -> void:
 	if rows.is_empty(): return
 	
+	var cell_size := 40.0
 	var max_cols := 0
 	for r in rows:
 		if r.length() > max_cols: max_cols = r.length()

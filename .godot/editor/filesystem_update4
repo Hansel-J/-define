@@ -1,10 +1,11 @@
-res://scenes/shell_panel.tscn
+res://scenes/levels/level9.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
-res://scripts/shell_panel.gd
-res://scripts/level9_builder.gd
-res://scenes/levels/level9.tscn
-res://scripts/level10_builder.gd
 res://scenes/levels/level10.tscn
-res://scripts/turret.gd
-res://scenes/turret.tscn
+res://scenes/levels/level6.tscn
+res://scripts/level9_builder.gd
+res://scripts/level_diagram.gd
+res://scripts/cameraController.gd
+res://scripts/level10_builder.gd
+res://scripts/level6_randomizer.gd
+res://scripts/level3Randomizer.gd
