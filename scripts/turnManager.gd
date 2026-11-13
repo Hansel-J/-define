@@ -23,10 +23,20 @@ var currentPhase = Phase.Observe
 var pending_program = null
 var turret_lookup := {}
 var turn_count := 0
+
 func _ready() -> void:
 	turret_lookup = {}
 	$Timer.timeout.connect(_on_timer_timeout)
 	advancePhase()
+	
+	# Hide the real map on start if a Blueprint exists
+	var bp = get_tree().current_scene.find_child("Blueprint", true, false)
+	var map = get_tree().current_scene.find_child("levelMap", true, false)
+	#var turret = get_tree().current_scene.find_child("Turret", true, false)
+	if bp and map:
+		map.visible = false
+		for e in get_tree().get_nodes_in_group("enemy"):
+			e.visible = false
 
 func advancePhase():
 	match currentPhase:
@@ -42,11 +52,25 @@ func advancePhase():
 		Phase.Interact:
 			currentPhase = Phase.Execute
 			print("Execute")
-			get_tree().call_group("builder", "reveal") # New group hook
 			
+			# 1. Tell dynamic builders (Level 6, 9, 10) to generate and reveal
+			get_tree().call_group("builder", "reveal") 
+			
+			# 2. Handle static maps (Level 1, 2, 3, 4, 5, 7, 8) and hide the blueprint
+			var bp = get_tree().current_scene.find_child("Blueprint", true, false)
+			var map = get_tree().current_scene.find_child("levelMap", true, false)
+			var turret = get_tree().current_scene.find_child("Turret", true, false)
+			if bp:
+				bp.queue_free()
+				if map: map.visible = true
+				if turret: turret.visible = true
+				for e in get_tree().get_nodes_in_group("enemy"):
+					e.visible = true
+			
+			# 3. Run the player's program
 			if pending_program:
 				PlayerProgramBase.total_actions = 0
-				PlayerProgramBase.MAX_ACTIONS = max_actions # Pass per-level limit
+				PlayerProgramBase.MAX_ACTIONS = max_actions
 				cap_tripped = false
 				
 				await pending_program.run()
@@ -55,6 +79,7 @@ func advancePhase():
 					show_feedback(false, "Program aborted: action limit reached (%d). Check for infinite loops!" % max_actions)
 					return
 					
+			# 4. Move to the next phase (checking for win conditions)
 			advancePhase()
 		#Phase.Execute:
 			#if count_alive("enemy") == 0:

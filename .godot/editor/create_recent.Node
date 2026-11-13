@@ -1,5 +1,7 @@
-CenterContainer
+Node
 Control
+Node2D
+CenterContainer
 RichTextLabel
 AcceptDialog
 Button
@@ -8,8 +10,5 @@ CanvasLayer
 NinePatchRect
 Panel
 Sprite2D
-Node
 ScrollContainer
 Label
-VBoxContainer
-MarginContainer

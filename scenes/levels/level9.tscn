@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="5_eu1gj"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="7_xntys"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="8_iek1g"]
-[ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="8_xkdka"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="9_a25dg"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_2p0ou"]
 
@@ -159,6 +158,8 @@ script = ExtResource("2_xkdka")
 
 [node name="feedbackOverlay" type="Control" parent="UILayer" unique_id=598314725]
 visible = false
+z_index = 5
+z_as_relative = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -281,19 +282,6 @@ layout_mode = 2
 size_flags_vertical = 3
 statement = "The"
 
-[node name="BlueprintContainer" type="CenterContainer" parent="UILayer" unique_id=1597539633]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Blueprint" type="Control" parent="UILayer/BlueprintContainer" unique_id=829521114]
-custom_minimum_size = Vector2(400, 300)
-layout_mode = 2
-script = ExtResource("8_xkdka")
-
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
@@ -325,6 +313,16 @@ tilemap = NodePath("../levelMap/Layer0")
 [node name="EnemyTurret3" parent="." unique_id=1678436035 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_xntys")]
 position = Vector2(1726, 962)
 tilemap = NodePath("../levelMap/Layer0")
+
+[node name="Node" type="Node" parent="." unique_id=1816116873 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "player_turret", "tilemap")]
+script = ExtResource("1_1na5m")
+enemy1 = NodePath("../EnemyTurret")
+enemy2 = NodePath("../EnemyTurret2")
+enemy3 = NodePath("../EnemyTurret3")
+player_turret = NodePath("../Turret")
+tilemap = NodePath("../levelMap/Layer0")
+floor_atlas_coords_a = Vector2i(0, 9)
+floor_atlas_coords_b = Vector2i(0, 15)
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
