@@ -21,10 +21,11 @@ func _ready() -> void:
 	length = randi_range(5, 8)
 	is_pockets = (randi() % 2 == 0)
 	
+	# Defer by one frame so add_child() doesn't fail
 	if hidden_instance:
-		_build_fixed_part()
+		_build_fixed_part.call_deferred()
 	else:
-		reveal()
+		reveal.call_deferred()
 
 func _build_fixed_part() -> void:
 	# Hide the real world, but KEEP the player turret visible
@@ -45,6 +46,7 @@ func _build_fixed_part() -> void:
 	blueprint_node = Node2D.new()
 	blueprint_node.set_script(load("res://scripts/worldBlueprint.gd"))
 	blueprint_node.name = "Blueprint"
+	blueprint_node.z_index = -1
 	
 	# Start with "." so the real turret covers it, instead of ">"
 	var row1 = "."

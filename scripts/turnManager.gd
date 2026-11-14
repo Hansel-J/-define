@@ -29,14 +29,13 @@ func _ready() -> void:
 	$Timer.timeout.connect(_on_timer_timeout)
 	advancePhase()
 	
-	# Hide the real map on start if a Blueprint exists
+		# Hide the real map on start if a Blueprint exists
 	var bp = get_tree().current_scene.find_child("Blueprint", true, false)
 	var map = get_tree().current_scene.find_child("levelMap", true, false)
-	#var turret = get_tree().current_scene.find_child("Turret", true, false)
 	if bp and map:
-		map.visible = false
+		if map is CanvasItem: map.visible = false # Safety check added
 		for e in get_tree().get_nodes_in_group("enemy"):
-			e.visible = false
+			if e is CanvasItem: e.visible = false
 
 func advancePhase():
 	match currentPhase:
@@ -62,10 +61,10 @@ func advancePhase():
 			var turret = get_tree().current_scene.find_child("Turret", true, false)
 			if bp:
 				bp.queue_free()
-				if map: map.visible = true
-				if turret: turret.visible = true
+				if map is CanvasItem: map.visible = true # Safety check added
+				if turret is CanvasItem: turret.visible = true # Safety check added
 				for e in get_tree().get_nodes_in_group("enemy"):
-					e.visible = true
+					if e is CanvasItem: e.visible = true
 			
 			# 3. Run the player's program
 			if pending_program:

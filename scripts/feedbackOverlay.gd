@@ -32,7 +32,9 @@ func show_result(won: bool, reason: String = "", turns_used: int = 0, max_turns:
 	else:
 		lines_value.text = "%d" % lines_used
 		
-	$VBoxContainer/HBoxContainer/nextlvlButton.visible = won
+	var next_btn = get_node_or_null("VBoxContainer/HBoxContainer/nextlvlButton")
+	if next_btn:
+		next_btn.visible = won
 
 func _on_retry_button_pressed() -> void:
 	get_tree().reload_current_scene() 

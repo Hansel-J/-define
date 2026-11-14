@@ -18,7 +18,7 @@ func _draw() -> void:
 	var grid_w := max_cols * cell_size
 	var grid_h := rows.size() * cell_size
 	
-	_draw_origin = Vector2.ZERO
+	_draw_origin = Vector2(-cell_size / 2.0, -cell_size / 2.0)
 
 	var font := ThemeDB.fallback_font
 	var font_size := int(cell_size * 0.6)

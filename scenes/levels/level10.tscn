@@ -252,6 +252,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
+max_instruction_lines = 12
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=1253455854]
 layout_mode = 2
@@ -307,10 +308,12 @@ rotation = 1.5707964
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("4_6sre3")]
-require_nested_loop = true
+require_if_statement = true
+require_loop = true
 require_function = true
 level_number = 10
-max_turns = 5
+max_actions = 100
+max_turns = 2
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
 position = Vector2(990, 478)
@@ -327,6 +330,17 @@ tilemap = NodePath("../levelMap/Layer0")
 [node name="EnemyTurret4" parent="." unique_id=2017376130 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
 position = Vector2(2589, 1443)
 tilemap = NodePath("../levelMap/Layer0")
+
+[node name="Node" type="Node" parent="." unique_id=106981835 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "player_turret", "tilemap")]
+script = ExtResource("1_s4x5n")
+enemy1 = NodePath("../EnemyTurret")
+enemy2 = NodePath("../EnemyTurret2")
+enemy3 = NodePath("../EnemyTurret3")
+enemy4 = NodePath("../EnemyTurret4")
+player_turret = NodePath("../Turret")
+tilemap = NodePath("../levelMap/Layer0")
+floor_atlas_coords_a = Vector2i(0, 9)
+floor_atlas_coords_b = Vector2i(0, 15)
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

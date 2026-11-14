@@ -149,6 +149,7 @@ player_turret = NodePath("Turret")
 tilemap = NodePath("levelMap/Layer0")
 floor_atlas_coords_a = Vector2i(0, 9)
 floor_atlas_coords_b = Vector2i(0, 15)
+camera_offset_x = 15.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=349335348]
 position_smoothing_enabled = true
