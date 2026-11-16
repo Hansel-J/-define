@@ -1,5 +1,5 @@
-res://scenes/levels/level10.tscn
+res://scenes/levels/level7.tscn
 res://UI themes/test_theme.tres
 res://UI themes/main_menu_buttons.tres
-res://scripts/feedbackOverlay.gd
-res://scripts/level10_builder.gd
+res://scripts/level7_randomizer.gd
+res://scripts/worldBlueprint.gd

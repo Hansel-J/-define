@@ -5,9 +5,9 @@ extends Node
 
 # Add your valid spawn locations here in the Inspector
 @export var spawn_points: Array[Vector2i] = [
-	Vector2i(15, 5), 
-	Vector2i(15, 7), 
-	Vector2i(15, 9)
+	Vector2i(11, 5), 
+	Vector2i(11, 7), 
+	Vector2i(11, 9)
 ]
 
 func _ready() -> void:

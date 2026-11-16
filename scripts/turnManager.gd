@@ -27,15 +27,15 @@ var turn_count := 0
 func _ready() -> void:
 	turret_lookup = {}
 	$Timer.timeout.connect(_on_timer_timeout)
-	advancePhase()
 	
-		# Hide the real map on start if a Blueprint exists
 	var bp = get_tree().current_scene.find_child("Blueprint", true, false)
-	var map = get_tree().current_scene.find_child("levelMap", true, false)
+	var map = get_tree().current_scene.find_child("Layer0", true, false)
 	if bp and map:
-		if map is CanvasItem: map.visible = false # Safety check added
+		if map is CanvasItem: map.visible = false
 		for e in get_tree().get_nodes_in_group("enemy"):
 			if e is CanvasItem: e.visible = false
+			
+	advancePhase()
 
 func advancePhase():
 	match currentPhase:
@@ -57,12 +57,12 @@ func advancePhase():
 			
 			# 2. Handle static maps (Level 1, 2, 3, 4, 5, 7, 8) and hide the blueprint
 			var bp = get_tree().current_scene.find_child("Blueprint", true, false)
-			var map = get_tree().current_scene.find_child("levelMap", true, false)
+			var map = get_tree().current_scene.find_child("Layer0", true, false)
 			var turret = get_tree().current_scene.find_child("Turret", true, false)
 			if bp:
 				bp.queue_free()
-				if map is CanvasItem: map.visible = true # Safety check added
-				if turret is CanvasItem: turret.visible = true # Safety check added
+				if map is CanvasItem: map.visible = true
+				if turret is CanvasItem: turret.visible = true
 				for e in get_tree().get_nodes_in_group("enemy"):
 					if e is CanvasItem: e.visible = true
 			

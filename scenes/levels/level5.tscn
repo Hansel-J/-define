@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="6_pm1y0"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_2eb3b"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="8_kykwg"]
+[ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_sd6f7"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -318,6 +319,13 @@ tilemap = NodePath("../levelMap/Layer0")
 [node name="EnemyTurret6" parent="." unique_id=630591840 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_vnf24")]
 position = Vector2(928, 609)
 tilemap = NodePath("../levelMap/Layer0")
+
+[node name="Blueprint" type="Node2D" parent="." unique_id=1667853347]
+z_index = -1
+position = Vector2(1056, 546)
+rotation = 4.712389
+script = ExtResource("11_sd6f7")
+rows = ["-E--", "-EEE", "EEE-", "--E-"]
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
