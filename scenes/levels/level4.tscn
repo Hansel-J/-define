@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="6_f62st"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_w24lh"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="8_5sfmg"]
+[ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_t7v7a"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -309,6 +310,13 @@ tilemap = NodePath("../levelMap/Layer0")
 position = Vector2(1058, 481)
 rotation = 3.1415927
 tilemap = NodePath("../levelMap/Layer0")
+
+[node name="Blueprint" type="Node2D" parent="." unique_id=2135160421]
+z_index = -1
+position = Vector2(1056, 546)
+rotation = 4.712389
+script = ExtResource("11_t7v7a")
+rows = ["--E-E-E-E-"]
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

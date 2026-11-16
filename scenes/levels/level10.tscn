@@ -265,7 +265,6 @@ layout_mode = 2
 
 [node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=1257721366]
 layout_mode = 2
-theme_override_constants/margin_right = 10
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("10_w4xpj")]
 custom_minimum_size = Vector2(0, 350)

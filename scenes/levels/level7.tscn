@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="9_wkjcw"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_ricaf"]
 [ext_resource type="Script" uid="uid://cfqxoidn485gk" path="res://scripts/level7_randomizer.gd" id="11_1gkwy"]
+[ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="12_rge87"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -287,7 +288,7 @@ Your turret [code]A[/code] moves along the top corridor. There are two identical
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAANAAMAAAAAAAkAAAANAAUAAAAAAAkAAAANAAcAAAAAAAkAAAANAAkAAAAAAAkAAAANAAgAAAAAAA8AAAANAAYAAAAAAA8AAAANAAQAAAAAAA8AAAANAAoAAAAAAA8AAAAPAAUAAAAAAA8AAAAPAAcAAAAAAA8AAAAPAAkAAAAAAA8AAAA=")
+tile_map_data = PackedByteArray("AAANAAMAAAAAAAkAAAANAAUAAAAAAAkAAAANAAcAAAAAAAkAAAANAAkAAAAAAAkAAAANAAgAAAAAAA8AAAANAAYAAAAAAA8AAAANAAQAAAAAAA8AAAANAAoAAAAAAA8AAAALAAkAAAAAAA8AAAALAAcAAAAAAA8AAAALAAUAAAAAAA8AAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -314,6 +315,13 @@ tilemap = NodePath("../levelMap/Layer0")
 script = ExtResource("11_1gkwy")
 enemy1 = NodePath("../EnemyTurret")
 enemy2 = NodePath("../EnemyTurret2")
+
+[node name="Blueprint" type="Node2D" parent="." unique_id=1420972168]
+z_index = -1
+position = Vector2(864, 224)
+rotation = 1.5707964
+script = ExtResource("12_rge87")
+rows = ["--------", "", "  ? ? ?"]
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

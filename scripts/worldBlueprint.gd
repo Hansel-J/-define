@@ -4,6 +4,24 @@ extends Node2D
 var cell_size := 64.0
 var _draw_origin := Vector2.ZERO
 
+func _ready() -> void:
+	# 1. Hide the map and enemies
+	var map = get_tree().current_scene.find_child("Layer0", true, false)
+	if map and map is CanvasItem:
+		map.visible = false
+		
+	for e in get_tree().get_nodes_in_group("enemy"):
+		if e is CanvasItem:
+			e.visible = false
+			
+	# 2. Snap the Blueprint to the Turret's exact position
+	var turret = get_tree().current_scene.find_child("Turret", true, false)
+	if turret:
+		global_position = turret.global_position
+		
+	# 3. Force the blueprint to draw
+	queue_redraw()
+
 func set_rows(new_rows: PackedStringArray) -> void:
 	rows = new_rows
 	queue_redraw()
@@ -36,12 +54,25 @@ func _draw() -> void:
 				else:
 					draw_rect(rect, Color(0.15, 0.15, 0.15))
 					
-			if ch == '?':
+			# Handle both ? and - for dashed boxes
+						# Handle both ? and - for dashed boxes
+			if ch == '?' or ch == '-':
 				draw_dashed_line(pos, pos + Vector2(cell_size, 0), Color.WHITE, 2.0, 4.0)
 				draw_dashed_line(pos + Vector2(cell_size, 0), pos + Vector2(cell_size, cell_size), Color.WHITE, 2.0, 4.0)
 				draw_dashed_line(pos + Vector2(cell_size, cell_size), pos + Vector2(0, cell_size), Color.WHITE, 2.0, 4.0)
 				draw_dashed_line(pos + Vector2(0, cell_size), pos, Color.WHITE, 2.0, 4.0)
-				draw_string(font, pos + Vector2(cell_size*0.25, cell_size*0.75), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size * 1.5, Color.WHITE)
+				
+				# Only draw the question mark if it's ?
+				if ch == '?':
+					# 1. Move the drawing origin to the center of this specific tile
+					# 2. Rotate it by the negative of the node's rotation (-rotation)
+					draw_set_transform(pos + Vector2(cell_size/2.0, cell_size/2.0), -rotation, Vector2.ONE)
+					
+					# 3. Draw the text centered at the new origin
+					draw_string(font, Vector2(-cell_size/2.0, font_size * 0.4), "?", HORIZONTAL_ALIGNMENT_CENTER, cell_size, font_size * 1.5, Color.WHITE)
+					
+					# 4. Reset the transform back to normal for the next tile
+					draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 				
 			if ch == 'E':
 				draw_circle(pos + Vector2(cell_size/2, cell_size/2), cell_size * 0.4, Color.RED)
