@@ -9,6 +9,7 @@ size = Vector2(61, 77)
 
 [node name="Turret" type="Node2D" unique_id=2139678057]
 script = ExtResource("1_el7wl")
+shoot_range = 2
 
 [node name="Body" type="Sprite2D" parent="." unique_id=972915542]
 scale = Vector2(0.16019844, 0.18644015)

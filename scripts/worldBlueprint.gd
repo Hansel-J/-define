@@ -5,7 +5,6 @@ var cell_size := 64.0
 var _draw_origin := Vector2.ZERO
 
 func _ready() -> void:
-	# 1. Hide the map and enemies
 	var map = get_tree().current_scene.find_child("Layer0", true, false)
 	if map and map is CanvasItem:
 		map.visible = false
@@ -14,12 +13,10 @@ func _ready() -> void:
 		if e is CanvasItem:
 			e.visible = false
 			
-	# 2. Snap the Blueprint to the Turret's exact position
 	var turret = get_tree().current_scene.find_child("Turret", true, false)
 	if turret:
 		global_position = turret.global_position
 		
-	# 3. Force the blueprint to draw
 	queue_redraw()
 
 func set_rows(new_rows: PackedStringArray) -> void:
@@ -33,46 +30,63 @@ func _draw() -> void:
 	for r in rows:
 		if r.length() > max_cols: max_cols = r.length()
 	
-	var grid_w := max_cols * cell_size
-	var grid_h := rows.size() * cell_size
+	var padded_rows: Array[String] = []
+	for r in rows:
+		var padded = r + " ".repeat(max_cols - r.length())
+		padded_rows.append(padded)
+		
+	var floor_grid: Array = []
+	for r in padded_rows:
+		var row_floats: Array[bool] = []
+		for i in range(r.length()):
+			var c = r[i]
+			var is_floor = (c == "." or c == "E" or c in [">", "<", "^", "v", "?", "-"])
+			row_floats.append(is_floor)
+		floor_grid.append(row_floats)
 	
 	_draw_origin = Vector2(-cell_size / 2.0, -cell_size / 2.0)
 
 	var font := ThemeDB.fallback_font
 	var font_size := int(cell_size * 0.6)
-
-	for y in rows.size():
-		var row := rows[y]
-		for x in row.length():
-			var ch := row[x]
-			var pos := _draw_origin + Vector2(x * cell_size, y * cell_size)
-			var rect := Rect2(pos, Vector2(cell_size, cell_size))
-			
-			if ch == '.' or ch == 'E' or ch in ['>', '<', '^', 'v']:
+	
+	# PASS 1: Draw Backgrounds
+	for y in padded_rows.size():
+		for x in padded_rows[y].length():
+			if floor_grid[y][x]:
+				var pos := _draw_origin + Vector2(x * cell_size, y * cell_size)
+				var rect := Rect2(pos, Vector2(cell_size, cell_size))
 				if (x + y) % 2 == 0:
 					draw_rect(rect, Color(0.2, 0.2, 0.2))
 				else:
 					draw_rect(rect, Color(0.15, 0.15, 0.15))
-					
-			# Handle both ? and - for dashed boxes
-						# Handle both ? and - for dashed boxes
-			if ch == '?' or ch == '-':
-				draw_dashed_line(pos, pos + Vector2(cell_size, 0), Color.WHITE, 2.0, 4.0)
-				draw_dashed_line(pos + Vector2(cell_size, 0), pos + Vector2(cell_size, cell_size), Color.WHITE, 2.0, 4.0)
-				draw_dashed_line(pos + Vector2(cell_size, cell_size), pos + Vector2(0, cell_size), Color.WHITE, 2.0, 4.0)
-				draw_dashed_line(pos + Vector2(0, cell_size), pos, Color.WHITE, 2.0, 4.0)
-				
-				# Only draw the question mark if it's ?
-				if ch == '?':
-					# 1. Move the drawing origin to the center of this specific tile
-					# 2. Rotate it by the negative of the node's rotation (-rotation)
-					draw_set_transform(pos + Vector2(cell_size/2.0, cell_size/2.0), -rotation, Vector2.ONE)
-					
-					# 3. Draw the text centered at the new origin
-					draw_string(font, Vector2(-cell_size/2.0, font_size * 0.4), "?", HORIZONTAL_ALIGNMENT_CENTER, cell_size, font_size * 1.5, Color.WHITE)
-					
-					# 4. Reset the transform back to normal for the next tile
-					draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	# PASS 2: Draw Full Dashed Borders (4 per tile)
+	for y in padded_rows.size():
+		for x in padded_rows[y].length():
+			if not floor_grid[y][x]: continue
+			
+			var pos := _draw_origin + Vector2(x * cell_size, y * cell_size)
+			var p_tr = pos + Vector2(cell_size, 0)
+			var p_bl = pos + Vector2(0, cell_size)
+			var p_br = pos + Vector2(cell_size, cell_size)
+			
+			# Draw all 4 borders for every tile
+			draw_dashed_line(pos, p_tr, Color.WHITE, 2.0, 4.0) # Top
+			draw_dashed_line(p_tr, p_br, Color.WHITE, 2.0, 4.0) # Right
+			draw_dashed_line(p_bl, p_br, Color.WHITE, 2.0, 4.0) # Bottom
+			draw_dashed_line(pos, p_bl, Color.WHITE, 2.0, 4.0) # Left
+
+	# PASS 3: Draw Text and Icons
+	for y in padded_rows.size():
+		for x in padded_rows[y].length():
+			var ch := padded_rows[y][x]
+			var pos := _draw_origin + Vector2(x * cell_size, y * cell_size)
+			
+			if ch == '?':
+				draw_set_transform_matrix(Transform2D.IDENTITY)
+				draw_set_transform(pos + Vector2(cell_size/2.0, cell_size/2.0), -rotation, Vector2.ONE)
+				draw_string(font, Vector2(-cell_size/2.0, font_size * 0.4), "?", HORIZONTAL_ALIGNMENT_CENTER, cell_size, font_size * 1.5, Color.WHITE)
+				draw_set_transform_matrix(Transform2D.IDENTITY)
 				
 			if ch == 'E':
 				draw_circle(pos + Vector2(cell_size/2, cell_size/2), cell_size * 0.4, Color.RED)

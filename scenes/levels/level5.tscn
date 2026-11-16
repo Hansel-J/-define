@@ -323,9 +323,8 @@ tilemap = NodePath("../levelMap/Layer0")
 [node name="Blueprint" type="Node2D" parent="." unique_id=1667853347]
 z_index = -1
 position = Vector2(1056, 546)
-rotation = 4.712389
 script = ExtResource("11_sd6f7")
-rows = ["-E--", "-EEE", "EEE-", "--E-"]
+rows = ["--E-", "E-E-", "-E-E", "-E--"]
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

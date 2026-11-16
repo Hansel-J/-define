@@ -140,12 +140,14 @@ texture = ExtResource("2_8kjvp")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[node name="Level10" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "player_turret", "tilemap")]
+[node name="Level10" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "enemy5", "enemy6", "player_turret", "tilemap")]
 script = ExtResource("1_s4x5n")
 enemy1 = NodePath("EnemyTurret")
 enemy2 = NodePath("EnemyTurret2")
 enemy3 = NodePath("EnemyTurret3")
 enemy4 = NodePath("EnemyTurret4")
+enemy5 = NodePath("EnemyTurret5")
+enemy6 = NodePath("EnemyTurret6")
 player_turret = NodePath("Turret")
 tilemap = NodePath("levelMap/Layer0")
 floor_atlas_coords_a = Vector2i(0, 9)
@@ -252,7 +254,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
-max_instruction_lines = 12
+max_instruction_lines = 15
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=1253455854]
 layout_mode = 2
@@ -330,12 +332,22 @@ tilemap = NodePath("../levelMap/Layer0")
 position = Vector2(2589, 1443)
 tilemap = NodePath("../levelMap/Layer0")
 
-[node name="Node" type="Node" parent="." unique_id=106981835 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "player_turret", "tilemap")]
+[node name="EnemyTurret5" parent="." unique_id=1983877936 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
+position = Vector2(5178, 2886)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="EnemyTurret6" parent="." unique_id=1936694823 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
+position = Vector2(7767, 4329)
+tilemap = NodePath("../levelMap/Layer0")
+
+[node name="Node" type="Node" parent="." unique_id=106981835 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "enemy5", "enemy6", "player_turret", "tilemap")]
 script = ExtResource("1_s4x5n")
 enemy1 = NodePath("../EnemyTurret")
 enemy2 = NodePath("../EnemyTurret2")
 enemy3 = NodePath("../EnemyTurret3")
 enemy4 = NodePath("../EnemyTurret4")
+enemy5 = NodePath("../EnemyTurret5")
+enemy6 = NodePath("../EnemyTurret6")
 player_turret = NodePath("../Turret")
 tilemap = NodePath("../levelMap/Layer0")
 floor_atlas_coords_a = Vector2i(0, 9)

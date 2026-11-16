@@ -1,6 +1,6 @@
-[gd_scene format=4 uid="uid://cpyyan3ayis2c"]
+[gd_scene format=3 uid="uid://cpyyan3ayis2c"]
 
-[ext_resource type="Script" path="res://scripts/Level8_builder.gd" id="1_komt3"]
+[ext_resource type="Script" uid="uid://d22jgisw51jqj" path="res://scripts/Level8_builder.gd" id="1_komt3"]
 [ext_resource type="Script" uid="uid://ccq0k7u2nl08d" path="res://scripts/cameraController.gd" id="2_5x7nc"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="2_komt3"]
 [ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="3_5x7nc"]
@@ -294,7 +294,6 @@ The distance between the clusters is random and changes every attempt. Write a f
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAcAAAAAAAkAAAAQAAkAAAAAAAkAAAAQAAYAAAAAAA8AAAAPAAcAAAAAAA8AAAAOAAgAAAAAAA8AAAANAAkAAAAAAA8AAAAPAAkAAAAAAA8AAAANAAcAAAAAAA8AAAAOAAYAAAAAAA8AAAAOAAkAAAAAAAkAAAAPAAgAAAAAAAkAAAAPAAYAAAAAAAkAAAAOAAcAAAAAAAkAAAANAAYAAAAAAAkAAAANAAgAAAAAAAkAAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -304,7 +303,6 @@ rotation = 1.5707964
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("4_lifsd")]
-require_nested_loop = true
 require_function = true
 level_number = 8
 max_turns = 3

@@ -140,9 +140,10 @@ texture = ExtResource("1_f7rt6")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[node name="Level3" type="Node" unique_id=1500204720 node_paths=PackedStringArray("tilemap", "enemy_turret")]
+[node name="Level3" type="Node" unique_id=1500204720 node_paths=PackedStringArray("tilemap", "player_turret", "enemy_turret")]
 script = ExtResource("1_8w0pe")
 tilemap = NodePath("levelMap/Layer0")
+player_turret = NodePath("Turret")
 enemy_turret = NodePath("EnemyTurret")
 top_exit_tile = Vector2i(11, 3)
 left_exit_tile = Vector2i(10, 4)
