@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_ricaf"]
 [ext_resource type="Script" uid="uid://cfqxoidn485gk" path="res://scripts/level7_randomizer.gd" id="11_1gkwy"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="12_rge87"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="13_l0cwd"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="14_vnwci"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -140,6 +142,10 @@ texture = ExtResource("2_1gkwy")
 
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4u223"]
+shader = ExtResource("13_l0cwd")
+shader_parameter/SPEED = 0.5
 
 [node name="Level7" type="Node" unique_id=1500204720]
 
@@ -288,7 +294,7 @@ Your turret [code]A[/code] moves along the top corridor. There are two identical
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAANAAMAAAAAAAkAAAANAAUAAAAAAAkAAAANAAcAAAAAAAkAAAANAAkAAAAAAAkAAAANAAgAAAAAAA8AAAANAAYAAAAAAA8AAAANAAQAAAAAAA8AAAANAAoAAAAAAA8AAAALAAkAAAAAAA8AAAALAAcAAAAAAA8AAAALAAUAAAAAAA8AAAA=")
+tile_map_data = PackedByteArray("AAANAAMAAAADAAkAAAANAAUAAAADAAkAAAANAAcAAAADAAkAAAANAAkAAAADAAkAAAANAAgAAAADAAsAAAANAAYAAAADAAsAAAANAAQAAAADAAsAAAANAAoAAAADAAsAAAALAAkAAAADAAsAAAALAAcAAAADAAsAAAALAAUAAAADAAsAAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -322,6 +328,21 @@ position = Vector2(864, 224)
 rotation = 1.5707964
 script = ExtResource("12_rge87")
 rows = ["--------", "", "  ? ? ?"]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=506945457]
+z_index = -10
+material = SubResource("ShaderMaterial_4u223")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_vnwci")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

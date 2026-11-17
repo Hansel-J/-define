@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_2eb3b"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="8_kykwg"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_sd6f7"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_pm1y0"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_2eb3b"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -139,6 +141,10 @@ texture = ExtResource("1_dju2a")
 
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kykwg"]
+shader = ExtResource("12_pm1y0")
+shader_parameter/SPEED = 0.5
 
 [node name="Level5" type="Node" unique_id=1500204720]
 
@@ -279,7 +285,7 @@ statement = "The"
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAcAAAAAAAkAAAAQAAkAAAAAAAkAAAAQAAYAAAAAAA8AAAAPAAcAAAAAAA8AAAAOAAgAAAAAAA8AAAANAAkAAAAAAA8AAAAPAAkAAAAAAA8AAAANAAcAAAAAAA8AAAAOAAYAAAAAAA8AAAAOAAkAAAAAAAkAAAAPAAgAAAAAAAkAAAAPAAYAAAAAAAkAAAAOAAcAAAAAAAkAAAANAAYAAAAAAAkAAAANAAgAAAAAAAkAAAA=")
+tile_map_data = PackedByteArray("AAAQAAgAAAADAAsAAAAQAAcAAAADAAkAAAAQAAkAAAADAAkAAAAQAAYAAAADAAsAAAAPAAcAAAADAAsAAAAOAAgAAAADAAsAAAANAAkAAAADAAsAAAAPAAkAAAADAAsAAAANAAcAAAADAAsAAAAOAAYAAAADAAsAAAAOAAkAAAADAAkAAAAPAAgAAAADAAkAAAAPAAYAAAADAAkAAAAOAAcAAAADAAkAAAANAAYAAAADAAkAAAANAAgAAAADAAkAAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -325,6 +331,21 @@ z_index = -1
 position = Vector2(1056, 546)
 script = ExtResource("11_sd6f7")
 rows = ["--E-", "E-E-", "-E-E", "-E--"]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1931978221]
+z_index = -10
+material = SubResource("ShaderMaterial_kykwg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_2eb3b")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

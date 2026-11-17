@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de7ska0axk6cw"]
 
-[ext_resource type="Script" uid="uid://dg8dw7shpwusw" path="res://scripts/level_select.gd" id="1_2epne"]
+[ext_resource type="Script" path="res://scripts/level_select.gd" id="1_2epne"]
 [ext_resource type="Theme" uid="uid://dv0ssoeunso5f" path="res://UI themes/test_theme.tres" id="1_3shnc"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="2_p0wlc"]
 
@@ -34,6 +34,7 @@ theme = ExtResource("1_3shnc")
 [node name="GridContainer" type="GridContainer" parent="UI/CenterContainer/PanelContainer" unique_id=131541243]
 layout_mode = 2
 size_flags_stretch_ratio = 20.0
+columns = 3
 
 [node name="Level1" type="Button" parent="UI/CenterContainer/PanelContainer/GridContainer" unique_id=2005100661]
 layout_mode = 2

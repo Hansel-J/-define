@@ -11,10 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_2r1tl"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_8a7m2"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_nkeig"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_lgguw"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="12_nfihu"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lgguw"]
 texture = ExtResource("1_1seuy")
 0:0/0 = 0
 1:0/0 = 0
@@ -62,6 +64,9 @@ texture = ExtResource("1_1seuy")
 9:3/0 = 0
 0:4/0 = 0
 1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
 5:4/0 = 0
 6:4/0 = 0
 7:4/0 = 0
@@ -69,11 +74,17 @@ texture = ExtResource("1_1seuy")
 9:4/0 = 0
 0:5/0 = 0
 1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
 5:5/0 = 0
 6:5/0 = 0
 7:5/0 = 0
 8:5/0 = 0
 1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
 5:6/0 = 0
 6:6/0 = 0
 7:6/0 = 0
@@ -134,11 +145,13 @@ texture = ExtResource("1_1seuy")
 1:15/0 = 0
 2:15/0 = 0
 3:15/0 = 0
-2:4/size_in_atlas = Vector2i(3, 3)
-2:4/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_dywbp"]
-sources/0 = SubResource("TileSetAtlasSource_2r1tl")
+[sub_resource type="TileSet" id="TileSet_jprdt"]
+sources/0 = SubResource("TileSetAtlasSource_lgguw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jprdt"]
+shader = ExtResource("12_lgguw")
+shader_parameter/SPEED = 0.5
 
 [node name="Level1" type="Node" unique_id=1500204720]
 
@@ -291,8 +304,8 @@ fit_content = true
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAYAAAAAAA8AAAAQAAQAAAAAAA8AAAAQAAIAAAAAAA8AAAAQAAcAAAADAAkAAAAQAAUAAAADAAkAAAAQAAMAAAADAAkAAAAQAAEAAAADAAkAAAA=")
-tile_set = SubResource("TileSet_dywbp")
+tile_map_data = PackedByteArray("AAAQAAgAAAADAAsAAAAQAAYAAAADAAsAAAAQAAQAAAADAAsAAAAQAAIAAAADAAsAAAAQAAcAAAADAAkAAAAQAAUAAAADAAkAAAAQAAMAAAADAAkAAAAQAAEAAAADAAkAAAA=")
+tile_set = SubResource("TileSet_jprdt")
 use_kinematic_bodies = true
 
 [node name="Turret" parent="." unique_id=2139678057 node_paths=PackedStringArray("tilemap") instance=ExtResource("1_rus8k")]
@@ -314,6 +327,21 @@ position = Vector2(1056, 546)
 rotation = 4.712389
 script = ExtResource("11_nkeig")
 rows = ["-------E"]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=78035929]
+z_index = -10
+material = SubResource("ShaderMaterial_jprdt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_nfihu")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

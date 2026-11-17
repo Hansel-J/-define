@@ -6,8 +6,8 @@ extends Node
 @export var player_turret: Node2D
 @export var tilemap: TileMapLayer
 @export var floor_source_id := 0
-@export var floor_atlas_coords_a := Vector2i(0, 0)
-@export var floor_atlas_coords_b := Vector2i(1, 0)
+@export var floor_atlas_coords_a := Vector2i(3, 9)
+@export var floor_atlas_coords_b := Vector2i(3, 11)
 @export var camera_offset_x := 25.0
 @export var hidden_instance := true
 

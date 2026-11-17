@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="7_3mgnq"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="8_uc8rk"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="9_hseji"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_sdnvp"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_53v2u"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -139,6 +141,10 @@ texture = ExtResource("1_rkkp2")
 
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3mgnq"]
+shader = ExtResource("12_sdnvp")
+shader_parameter/SPEED = 0.5
 
 [node name="Level6" type="Node" unique_id=1500204720 node_paths=PackedStringArray("tilemap", "enemy1", "enemy2", "enemy3", "player_turret")]
 script = ExtResource("1_6x3xw")
@@ -309,6 +315,21 @@ tilemap = NodePath("../levelMap/Layer0")
 [node name="EnemyTurret3" parent="." unique_id=1125135981 node_paths=PackedStringArray("tilemap") instance=ExtResource("6_53v2u")]
 position = Vector2(993, 542)
 tilemap = NodePath("../levelMap/Layer0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1666108986]
+z_index = -10
+material = SubResource("ShaderMaterial_3mgnq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_53v2u")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

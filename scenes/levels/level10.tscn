@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cyb7sqr8714au"]
+[gd_scene format=3 uid="uid://cyb7sqr8714au"]
 
 [ext_resource type="Script" uid="uid://gksh16dkrc7d" path="res://scripts/level10_builder.gd" id="1_s4x5n"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="2_8kjvp"]
@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="7_634p2"]
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="8_21itu"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_w4xpj"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_6sre3"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_1se4v"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -139,6 +141,10 @@ texture = ExtResource("2_8kjvp")
 
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ysxgg"]
+shader = ExtResource("12_6sre3")
+shader_parameter/SPEED = 0.5
 
 [node name="Level10" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4", "enemy5", "enemy6", "player_turret", "tilemap")]
 script = ExtResource("1_s4x5n")
@@ -299,7 +305,6 @@ script = ExtResource("7_8kjvp")
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAcAAAAAAAkAAAAQAAkAAAAAAAkAAAAQAAYAAAAAAA8AAAAPAAcAAAAAAA8AAAAOAAgAAAAAAA8AAAANAAkAAAAAAA8AAAAPAAkAAAAAAA8AAAANAAcAAAAAAA8AAAAOAAYAAAAAAA8AAAAOAAkAAAAAAAkAAAAPAAgAAAAAAAkAAAAPAAYAAAAAAAkAAAAOAAcAAAAAAAkAAAANAAYAAAAAAAkAAAANAAgAAAAAAAkAAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -313,7 +318,7 @@ require_if_statement = true
 require_loop = true
 require_function = true
 level_number = 10
-max_actions = 100
+max_actions = 150
 max_turns = 2
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
@@ -350,8 +355,23 @@ enemy5 = NodePath("../EnemyTurret5")
 enemy6 = NodePath("../EnemyTurret6")
 player_turret = NodePath("../Turret")
 tilemap = NodePath("../levelMap/Layer0")
-floor_atlas_coords_a = Vector2i(0, 9)
-floor_atlas_coords_b = Vector2i(0, 15)
+floor_atlas_coords_a = Vector2i(3, 9)
+floor_atlas_coords_b = Vector2i(3, 11)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1411084850]
+z_index = -10
+material = SubResource("ShaderMaterial_ysxgg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_1se4v")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

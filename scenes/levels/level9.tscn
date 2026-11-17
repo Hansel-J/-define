@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="8_iek1g"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="9_a25dg"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_2p0ou"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_fal67"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_eu1gj"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
 
@@ -139,6 +141,10 @@ texture = ExtResource("2_1na5m")
 
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ace8g"]
+shader = ExtResource("12_fal67")
+shader_parameter/SPEED = 0.5
 
 [node name="Level9" type="Node" unique_id=1500204720 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "player_turret", "tilemap")]
 script = ExtResource("1_1na5m")
@@ -295,7 +301,6 @@ use_kinematic_bodies = true
 position = Vector2(863, 416)
 rotation = 1.5707964
 tilemap = NodePath("../levelMap/Layer0")
-shoot_range = 2
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("4_fal67")]
 require_if_statement = true
@@ -322,8 +327,21 @@ enemy2 = NodePath("../EnemyTurret2")
 enemy3 = NodePath("../EnemyTurret3")
 player_turret = NodePath("../Turret")
 tilemap = NodePath("../levelMap/Layer0")
-floor_atlas_coords_a = Vector2i(0, 9)
-floor_atlas_coords_b = Vector2i(0, 15)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1022454112]
+z_index = -10
+material = SubResource("ShaderMaterial_ace8g")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_eu1gj")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

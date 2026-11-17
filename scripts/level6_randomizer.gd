@@ -7,8 +7,8 @@ extends Node
 @export var enemy3: Node2D
 @export var player_turret: Node2D
 @export var floor_source_id := 0
-@export var floor_atlas_coords_a := Vector2i(0, 9)
-@export var floor_atlas_coords_b := Vector2i(0, 15)
+@export var floor_atlas_coords_a := Vector2i(3, 9)
+@export var floor_atlas_coords_b := Vector2i(3, 11)
 @export var camera_offset_x := 150.0 
 
 var lengths: Array[int] = []

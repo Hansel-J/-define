@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="6_8i1lk"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_hgky1"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_k0mew"]
+[ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="8_hgky1"]
+[ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="9_b4tpv"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_gycjm"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
@@ -140,7 +142,11 @@ texture = ExtResource("1_dj4wq")
 [sub_resource type="TileSet" id="TileSet_dywbp"]
 sources/0 = SubResource("TileSetAtlasSource_2r1tl")
 
-[node name="Level1" type="Node" unique_id=1500204720]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hgky1"]
+shader = ExtResource("8_hgky1")
+shader_parameter/SPEED = 0.5
+
+[node name="Level2" type="Node" unique_id=1500204720]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1339350382]
 position = Vector2(1025, 320)
@@ -280,7 +286,7 @@ statement = "The"
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
 use_parent_material = true
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAAQAAgAAAAAAA8AAAAQAAcAAAADAAkAAAAPAAgAAAAAAAkAAAAPAAYAAAAAAAkAAAAQAAUAAAAAAAkAAAAPAAQAAAAAAAkAAAAQAAMAAAAAAAkAAAAPAAIAAAAAAAkAAAAQAAEAAAAAAAkAAAAPAAcAAAAAAA8AAAAQAAYAAAAAAA8AAAAPAAUAAAAAAA8AAAAQAAQAAAAAAA8AAAAPAAMAAAAAAA8AAAAQAAIAAAAAAA8AAAAPAAEAAAAAAA8AAAA=")
+tile_map_data = PackedByteArray("AAAQAAgAAAADAAsAAAAQAAcAAAADAAkAAAAPAAgAAAADAAkAAAAPAAYAAAADAAkAAAAQAAUAAAADAAkAAAAPAAQAAAADAAkAAAAQAAMAAAADAAkAAAAPAAIAAAADAAkAAAAQAAEAAAADAAkAAAAPAAcAAAADAAsAAAAQAAYAAAADAAsAAAAPAAUAAAADAAsAAAAQAAQAAAADAAsAAAAPAAMAAAADAAsAAAAQAAIAAAADAAsAAAAPAAEAAAADAAsAAAA=")
 tile_set = SubResource("TileSet_dywbp")
 use_kinematic_bodies = true
 
@@ -309,6 +315,21 @@ position = Vector2(1056, 546)
 rotation = 4.712389
 script = ExtResource("11_gycjm")
 rows = ["-----E--", "---E---E"]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1620937248]
+z_index = -10
+material = SubResource("ShaderMaterial_hgky1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1674.0
+offset_top = -1242.0
+offset_right = 2729.5557
+offset_bottom = 1235.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_b4tpv")
+stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

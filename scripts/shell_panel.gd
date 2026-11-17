@@ -28,7 +28,7 @@ const ACTION_METHODS := ["move", "turn", "shoot"]
 var next_letter_index := 0
 var pending_turret_node: Node2D = null
 var pending_default_name: String = ""
-
+var total_lines_used := 0
 var _line_map: Array[int] = []  # generated line index -> player line (1-based), 0 = internal
 
 var _call_regex := RegEx.new()
@@ -134,14 +134,28 @@ func _on_run_pressed() -> void:
 	# Assigned, not latched: the requirement must be satisfied by the program that
 	# actually finishes the level, not by some earlier one. TurnManager's win check
 	# reads these flags after run() returns.
-	turn_manager.player_used_if = _contains_meaningful_if_statement(lines)
-	turn_manager.player_used_loop = _contains_loop(lines)
-	turn_manager.player_used_nested_loop = _contains_nested_loop(lines)
-	turn_manager.player_used_wall_loop = _contains_wall_loop(lines)
-	turn_manager.player_used_function = _functions_are_all_called(lines, func_names)
-	turn_manager.player_used_param_function = _has_param_function(lines)
-	turn_manager.objectives_updated.emit()
+	#turn_manager.player_used_if = _contains_meaningful_if_statement(lines)
+	#turn_manager.player_used_loop = _contains_loop(lines)
+	#turn_manager.player_used_nested_loop = _contains_nested_loop(lines)
+	#turn_manager.player_used_wall_loop = _contains_wall_loop(lines)
+	#turn_manager.player_used_function = _functions_are_all_called(lines, func_names)
+	#turn_manager.player_used_param_function = _has_param_function(lines)
+	#turn_manager.objectives_updated.emit()
 
+	# Assigned with 'or' so once a player uses a construct, it stays true for the level.
+	turn_manager.player_used_if = turn_manager.player_used_if or _contains_meaningful_if_statement(lines)
+	turn_manager.player_used_loop = turn_manager.player_used_loop or _contains_loop(lines)
+	turn_manager.player_used_nested_loop = turn_manager.player_used_nested_loop or _contains_nested_loop(lines)
+	turn_manager.player_used_wall_loop = turn_manager.player_used_wall_loop or _contains_wall_loop(lines)
+	turn_manager.player_used_function = turn_manager.player_used_function or _functions_are_all_called(lines, func_names)
+	turn_manager.player_used_param_function = turn_manager.player_used_param_function or _has_param_function(lines)
+	
+	# Add the lines just used to the aggregate total
+	total_lines_used += used_lines
+	instruction_count_changed.emit(total_lines_used, max_instruction_lines)
+	
+	turn_manager.objectives_updated.emit()
+	
 	var program = script.new()
 	program_ready.emit(program)
 
@@ -176,7 +190,7 @@ func _count_active_lines() -> int:
 	return count
 
 func _on_text_changed() -> void:
-	instruction_count_changed.emit(_count_active_lines(), max_instruction_lines)
+	instruction_count_changed.emit(total_lines_used + _count_active_lines(), max_instruction_lines)
 	$ErrorLabel.text = ""
 	$ErrorLabel.visible = false
 
