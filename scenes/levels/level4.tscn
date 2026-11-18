@@ -278,7 +278,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("3_4vryo")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "The Red Quartet"
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
+
+Enemies are placed at regular intervals along a long corridor. Writing the same instructions over and over wastes your line limit.
+
+[b]Limits:[/b] Requires a loop."
+hint = "Write the move-shoot logic once, then wrap it inside a for loop."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

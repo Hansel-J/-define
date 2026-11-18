@@ -278,7 +278,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("3_v0vb7")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "Snake Sweep"
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
+
+The enemies are spread across a 2D grid. You need to sweep through the rows and columns systematically.
+
+[b]Limits:[/b] Requires a nested loop."
+hint = "You need to repeat a row-sweep for every row. Put a for loop inside another for loop."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

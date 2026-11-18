@@ -288,7 +288,11 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_72x3h")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "Fork in the Road"
+statement = "[b]Goal:[/b] Defeat the enemy turret.
+
+The enemy is hiding in one of three exits randomly. You must use your sensors to figure out which path is open before you turn."
+hint = "wall_ahead() returns true if the tile in front of you is blocked. Use it inside an if statement to decide when to turn."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

@@ -287,13 +287,12 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_uek6a")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "[b]Goal:[/b] defeat all 6 enemies.
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
 
-Your turret [code]A[/code] moves along a long bridge. There are three clusters of enemies. Each cluster has one enemy on the bridge directly ahead of a junction, and one enemy directly below in a pocket.
+There are three enemy clusters, but they are spaced at random distances. A function without parameters won't work because the distance changes every time.
 
-The distance between the clusters is random and changes every attempt. Write a function that accepts the distance to the junction as a parameter.
-
-[b]Limits:[/b] 11 lines, 3 turns. Required: a function with a parameter."
+[b]Limits:[/b] Requires a function."
+hint = "Create a function that accepts a distance parameter: func clear(distance):"
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

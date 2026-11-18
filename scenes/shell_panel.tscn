@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b65fhsw5su2rk" path="res://scripts/shell_panel.gd" id="1_usrav"]
 [ext_resource type="Script" uid="uid://bb6gj2anun02x" path="res://scripts/textEdit.gd" id="2_33yu1"]
-[ext_resource type="Texture2D" uid="uid://chcx4ajp56byg" path="res://assets/free-assets/UI assests/Vector/Extra/panel_glass_tab_blade.svg" id="2_qahgs"]
+[ext_resource type="Texture2D" uid="uid://chcx4ajp56byg" path="res://assets/free-assets/UI assets/Vector/Extra/panel_glass_tab_blade.svg" id="2_qahgs"]
 [ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="2_usrav"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
@@ -86,6 +86,10 @@ text = "Reset"
 layout_mode = 2
 text = "Help"
 
+[node name="hintButton" type="Button" parent="HBoxContainer2" unique_id=1180978687]
+layout_mode = 2
+text = "Hint"
+
 [node name="exitButton" type="Button" parent="HBoxContainer2" unique_id=1168705905]
 layout_mode = 2
 text = "Exit"
@@ -117,6 +121,16 @@ text = "[b]Turret Commands:[/b]
 [code]while not A.wall_ahead():[/code]
 [code]func my_function():[/code]"
 
+[node name="HintDialog" type="AcceptDialog" parent="." unique_id=1783788705]
+title = "Hint: "
+size = Vector2i(500, 400)
+
+[node name="HintText" type="RichTextLabel" parent="HintDialog" unique_id=85136106]
+offset_right = 40.0
+offset_bottom = 40.0
+bbcode_enabled = true
+
 [connection signal="pressed" from="HBoxContainer2/resetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="HBoxContainer2/helpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="HBoxContainer2/hintButton" to="." method="_on_hint_button_pressed"]
 [connection signal="pressed" from="HBoxContainer2/exitButton" to="." method="_on_exit_button_pressed"]

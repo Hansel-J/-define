@@ -1,12 +1,12 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1794894455
+::res://::1794987586
 icon.svg::CompressedTexture2D::179070383130823074::1786431761::1786431770::1::::<><><>0<>0<>6e1c6ea070674f09a9d4dbdf5981420a<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://assets/::1794925441
+::res://assets/::1794926227
 background-ocean.svg::CompressedTexture2D::8442913733137510183::1794908531::1794908533::1::::<><><>0<>0<>22fe5d7d50c9e909e24fcbec90d76ad3<>res://.godot/imported/background-ocean.svg-85cf1473cee81e2e09ee4816ab626dbe.ctex::
+background.gdshader::Shader::1318190521706768682::1794908861::0::1::::<><><>0<>0<><>::
 enemyTurret_placeholder.png::CompressedTexture2D::7534898539422115583::1789054719::1789054722::1::::<><><>0<>0<>2f109ef09b5ad980a9a56e350b2e5dd5<>res://.godot/imported/enemyTurret_placeholder.png-16d8493760e9335efc5066805ba580b5.ctex::
 game-logo.svg::CompressedTexture2D::741622542299411701::1794926070::1794926227::1::::<><><>0<>0<>2e69feacff1a0783b2bd7b961c87cea5<>res://.godot/imported/game-logo.svg-b964c182db2fbd4e1d23d3b7884e31a2.ctex::
 JetBrainsMono-Medium.ttf::FontFile::5893168446618075417::1673709601::1791133543::1::::<><><>0<>0<>e68b84a1996e9645ccdb31b457e56894<>res://.godot/imported/JetBrainsMono-Medium.ttf-20678e75f4f393876ec547a984991c67.fontdata::
-background.gdshader::Shader::1318190521706768682::1794908861::0::1::::<><><>0<>0<><>::
 Sprite-0007.svg::CompressedTexture2D::8962375655924846286::1794908597::1794908600::1::::<><><>0<>0<>6c82f57303449cd3e666756923daee2a<>res://.godot/imported/Sprite-0007.svg-7a0465cb4b922d942a31163387916145.ctex::
 turret_placeholder.png::CompressedTexture2D::8625879681541366840::1789054705::1789054722::1::::<><><>0<>0<>2196421dccce03ee1c8198d1290530a5<>res://.godot/imported/turret_placeholder.png-8f2aee13430593467431b37244dd1fe2.ctex::
 world_tileset.png::CompressedTexture2D::5291584816800348824::1789475014::1789475015::1::::<><><>0<>0<>b5433613b59aa63de7e35acdd56f1d68<>res://.godot/imported/world_tileset.png-43b294f106264424c84ae223dbce0789.ctex::
@@ -421,10 +421,10 @@ crosshair_color_c.svg::CompressedTexture2D::1742609056160428651::1794341111::179
 crosshair_color_d.svg::CompressedTexture2D::3934955395534774975::1794341111::1794902603::1::::<><><>0<>0<>3289e7345966b524bd967ff4537fe779<>res://.godot/imported/crosshair_color_d.svg-d90f65741067207776567bbb016db37a.ctex::
 ::res://game/::1786433160
 ::res://nodes/::1786433154
-::res://scenes/::1794925040
+::res://scenes/::1794944505
 dragTurret.tscn::PackedScene::5146374895784318455::1794325208::0::1::::<><><>0<>0<><>::uid://cuoo0lehf81ke::::res://scripts/dragTurret.gd
 enemyTurret.tscn::PackedScene::5335230316266650494::1794341111::0::1::::<><><>0<>0<><>::uid://b6do2xydiyht1::::res://scripts/enemyTurret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Vector/topdownTanks_vector.svg
-game.tscn::PackedScene::6361711663881731890::1794925040::0::1::::<><><>0<>0<><>::uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://fagrc8sef618::::res://UI themes/main_menu_buttons.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png
+game.tscn::PackedScene::6361711663881731890::1794944505::0::1::::<><><>0<>0<><>::uid://fagrc8sef618::::res://UI themes/main_menu_buttons.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ktiodv8st8vp::::res://assets/game-logo.svg
 HUD.tscn::PackedScene::2439543112000437827::1794341111::0::1::::<><><>0<>0<><>::uid://b25u58o21eefu::::res://scripts/HUD.gd<>uid://neeq4gi5lcas::::res://assets/free-assets/UI assests/Vector/Extra/panel_glass_notch_tl.svg
 LevelBrief.tscn::PackedScene::3038940043993845941::1794341111::0::1::::<><><>0<>0<><>::uid://g2u1mtrcxa7c::::res://scripts/level_brief.gd<>uid://ds3ijkjw7l0jk::::res://scripts/level_diagram.gd<>uid://br3s5txa2twmq::::res://assets/free-assets/UI assests/Vector/Blue/button_square_header_blade_square.svg
 level_select.tscn::PackedScene::7507188316221465942::1794920784::0::1::::<><><>0<>0<><>::res://scripts/level_select.gd<>uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd

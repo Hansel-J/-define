@@ -279,7 +279,11 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("3_oyk6k")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "Row Sweep"
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
+
+Enemies are scattered in a grid. You need to move forward, turn to face the enemies, shoot, and turn back."
+hint = "Turn(90) turns you right, and turn(-90) or turn(270) turns you left."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

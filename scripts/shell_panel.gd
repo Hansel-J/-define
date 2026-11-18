@@ -49,6 +49,7 @@ func _ready() -> void:
 	$HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
 	$NamePromptDialog.confirmed.connect(_on_name_prompt_confirmed)
 	$HelpDialog.visibility_changed.connect(_on_help_dialog_visibility_changed)
+	
 
 func _compile_regexes() -> void:
 	# Exactly one call per line, optionally followed by a trailing comment.
@@ -679,3 +680,7 @@ func _on_help_dialog_visibility_changed() -> void:
 		timer.paused = true
 	else:
 		timer.paused = false
+
+
+func _on_hint_button_pressed() -> void:
+	$HintDialog.popup_centered()

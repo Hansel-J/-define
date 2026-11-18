@@ -282,7 +282,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_infop")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "The Spiral"
+statement = "b]Goal:[/b] Defeat all enemy turrets.
+
+This is the final test. The map is a big 7x7 square, and enemies are hidden along the path and in the center. You must use all your knowledge of functions, loops, and conditions to spiral inward.
+
+[b]Limits:[/b] 12 lines. Required: if, loop, and function."
+hint = "The distance you walk shrinks every two turns. Use a variable inside your loop, use if i % 2 == 0 somewhere in the solution. Wrap the walking logic in a function."
 
 [node name="Blueprint" type="Control" parent="UILayer" unique_id=1940161841]
 custom_minimum_size = Vector2(400, 300)

@@ -1,11 +1,9 @@
 [gd_scene format=4 uid="uid://cwvwpxws0dkmk"]
 
-[ext_resource type="Theme" uid="uid://fagrc8sef618" path="res://UI themes/main_menu_buttons.tres" id="2_lnu2h"]
+[ext_resource type="Theme" uid="uid://i2dlfqekorsi" path="res://assets/main_menu_button.tres" id="1_lbhrr"]
 [ext_resource type="Script" uid="uid://ceth5mkmw3cnm" path="res://scripts/play_button.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="4_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://ktiodv8st8vp" path="res://assets/game-logo.svg" id="5_iywne"]
-
-[sub_resource type="Theme" id="Theme_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("4_lbhrr")
@@ -163,7 +161,7 @@ alignment = 1
 
 [node name="playButton" type="Button" parent="UI/MarginContainer/HBoxContainer" unique_id=1979112985]
 layout_mode = 2
-theme = ExtResource("2_lnu2h")
+theme = ExtResource("1_lbhrr")
 theme_override_constants/line_spacing = 0
 theme_override_font_sizes/font_size = 32
 text = "Play"
@@ -171,18 +169,18 @@ script = ExtResource("3_lnu2h")
 
 [node name="statButton2" type="Button" parent="UI/MarginContainer/HBoxContainer" unique_id=527213246]
 layout_mode = 2
-theme = ExtResource("2_lnu2h")
+theme = ExtResource("1_lbhrr")
 text = "Settings
 "
 
 [node name="Credits" type="Button" parent="UI/MarginContainer/HBoxContainer" unique_id=694633717]
 layout_mode = 2
-theme = SubResource("Theme_lbhrr")
+theme = ExtResource("1_lbhrr")
 text = "Credits
 
 "
 
-[node name="TileMap" type="TileMapLayer" parent="." unique_id=2142428228]
+[node name="Background" type="TileMapLayer" parent="." unique_id=2142428228]
 z_index = -1
 scale = Vector2(1.8, 1.5)
 skew = 0.6632251

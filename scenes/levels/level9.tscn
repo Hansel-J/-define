@@ -287,7 +287,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_80f0i")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "3-step Plan"
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
+
+The enemies are hiding in a staircase formation. You don't know how deep the pockets go on this attempt, but all enemies share the same depth.
+
+[b]Limits:[/b] Requires a function and an if-statement."
+hint = "Use scan_enemies()[0].y to find out the exact depth of the pockets. Pass that number into a loop that turns, shoots, and turns back."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

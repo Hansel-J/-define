@@ -128,11 +128,15 @@ func reveal() -> void:
 	for pos in path_tiles:
 		_paint_tile(pos)
 		
-	# Place enemies at the 4 outer corners and 2 in the center
-	var spawn_positions = [
-		Vector2i(6,0), Vector2i(6,6), Vector2i(0,6), 
-		Vector2i(5,1), Vector2i(1,5), 
-		Vector2i(3,3) # The center
+	# 1. Get all valid path tiles, excluding the start (index 0 and 1) and the center (last index)
+	var valid_spawns = path_tiles.slice(2, path_tiles.size() - 1)
+	valid_spawns.shuffle()
+	
+	# 2. Pick the first 5 random tiles, and add the center tile at the end
+	var final_spawns = [
+		valid_spawns[0], valid_spawns[1], valid_spawns[2], 
+		valid_spawns[3], valid_spawns[4],
+		path_tiles[-1] # The center is always the last tile in the array
 	]
 	
 	var enemies = [enemy1, enemy2, enemy3, enemy4, enemy5, enemy6]
@@ -140,7 +144,7 @@ func reveal() -> void:
 	for i in range(6):
 		if enemies[i]:
 			enemies[i].visible = true
-			enemies[i].gridPosition = spawn_positions[i]
+			enemies[i].gridPosition = final_spawns[i]
 			enemies[i]._snap_to_tile()
 		
 	player_turret.gridPosition = path_tiles[0]

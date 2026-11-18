@@ -280,14 +280,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_v2r1a")]
 layout_mode = 2
 size_flags_vertical = 3
-title = "Repetition"
-statement = "[b]Goal:[/b] defeat all 2 enemies.
+title = "Two-thirds of a Mystery"
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
 
-Your turret [code]A[/code] moves along the top corridor. There are two identical enemy pockets along the way. To clear a pocket, your turret must step forward, turn down to shoot the enemy, and turn back to face the corridor.
+Your turret moves along the corridor. There are three identical pockets along the way. To clear a pocket, your turret must step forward, turn down to shoot the enemy, and turn back to face the corridor.
 
-[b]Turret:[/b] shoots the tile directly in front of it (range 1).
-
-[b]Limits:[/b] 10 lines. Required: define a function and call it."
+[b]Limits:[/b] Requires a function."
+hint = "Wrap the move-shoot-turn pattern inside a func clear_pocket(): and call it."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

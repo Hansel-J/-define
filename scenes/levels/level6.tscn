@@ -283,7 +283,13 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_6x3xw")]
 layout_mode = 2
 size_flags_vertical = 3
-statement = "The"
+title = "S-Bend"
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
+
+Three straight corridors are stacked. The lengths of these corridors are randomized alongside enemy placement every attempt. A fixed-count loop will fail.
+
+[b]Limits:[/b] Requires a loop using [code]wall_ahead()[/code]."
+hint = "You can use a \"while not\" loop to keep moving and shooting until you hit the end of the corridor."
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 

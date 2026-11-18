@@ -292,8 +292,11 @@ size_flags_vertical = 0
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("2_plydf")]
 layout_mode = 2
 size_flags_vertical = 3
-title = "The start"
-statement = "Lorem ipsum sit dolor amet"
+title = "First Contact"
+statement = "[b]Goal:[/b] Defeat the enemy turret.
+
+Your turret is at the bottom of a corridor. Move up the corridor and shoot the enemy."
+hint = "Try using the move command followed by a shoot command."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
