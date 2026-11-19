@@ -1,3 +1,6 @@
+AudioStreamPlayer2D
+AudioListener2D
+Sprite2D
 RichTextLabel
 AcceptDialog
 Button
@@ -7,9 +10,5 @@ TileMapLayer
 TileMap
 TextureRect
 AnimatedSprite2D
-Sprite2D
 ParallaxBackground
 ParallaxLayer
-Parallax2D
-Node2D
-Node

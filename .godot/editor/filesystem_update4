@@ -1,20 +1,11 @@
-res://scenes/game.tscn
-res://UI themes/main_menu_buttons.tres
+res://scenes/level_select.tscn
+res://assets/main_menu_button.tres
 res://UI themes/test_theme.tres
 res://assets/background.gdshader
-res://scripts/level10_builder.gd
+res://scenes/bullet.tscn
+res://scripts/turret.gd
+res://scenes/turret.tscn
 res://scenes/shell_panel.tscn
 res://scripts/shell_panel.gd
-res://scripts/level_brief.gd
-res://scenes/levels/level1.tscn
-res://scenes/levels/level2.tscn
-res://scenes/levels/level3.tscn
-res://scenes/levels/level4.tscn
-res://scenes/levels/level5.tscn
-res://scenes/levels/level6.tscn
-res://scenes/levels/level7.tscn
-res://scenes/levels/level8.tscn
-res://scenes/levels/level9.tscn
-res://scenes/levels/level10.tscn
-res://assets/main_menu_button.tres
-res://scenes/level_select.tscn
+res://scenes/game.tscn
+res://scenes/game.gd

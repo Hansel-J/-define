@@ -65,17 +65,24 @@ func _compile_regexes() -> void:
 # --- template buttons -------------------------------------------------------
 
 func _on_move_pressed() -> void:
+	$click.play()
 	textEdit.insert_text_at_caret("subject.move(5)\n")
 
 func _on_turn_pressed() -> void:
+	$click.play()
 	textEdit.insert_text_at_caret("subject.turn(angle)\n")
 
 func _on_shoot_pressed() -> void:
+	$click.play()
 	textEdit.insert_text_at_caret("subject.shoot()\n")
 
 # --- run --------------------------------------------------------------------
 
 func _on_run_pressed() -> void:
+	$click.play()
+	# Wait one frame so the audio engine can process the sound before the heavy compilation starts
+	await get_tree().process_frame
+	
 	$ErrorLabel.text = ""
 	$ErrorLabel.visible = false
 	turn_manager.get_node("Timer").stop()
@@ -659,13 +666,18 @@ func _report_compile_failure(code_lines: Array[String]) -> void:
 
 func _on_help_button_pressed() -> void:
 	$HelpDialog.popup_centered()
+	$specialClick.play()
 
 
 func _on_exit_button_pressed() -> void:
+	$click.play()
+	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 
 
 func _on_reset_button_pressed() -> void:
+	$specialClick.play()
+	await get_tree().create_timer(0.1).timeout
 	get_tree().reload_current_scene()
 
 func _on_help_dialog_visibility_changed() -> void:
@@ -684,3 +696,4 @@ func _on_help_dialog_visibility_changed() -> void:
 
 func _on_hint_button_pressed() -> void:
 	$HintDialog.popup_centered()
+	$specialClick.play()

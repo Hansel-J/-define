@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bb6gj2anun02x" path="res://scripts/textEdit.gd" id="2_33yu1"]
 [ext_resource type="Texture2D" uid="uid://chcx4ajp56byg" path="res://assets/free-assets/UI assets/Vector/Extra/panel_glass_tab_blade.svg" id="2_qahgs"]
 [ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="2_usrav"]
+[ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="5_nirx2"]
+[ext_resource type="AudioStream" uid="uid://bc25rop4j4x47" path="res://assets/audio/hint.ogg" id="6_44ui5"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
 base_font = ExtResource("2_usrav")
@@ -129,6 +131,12 @@ size = Vector2i(500, 400)
 offset_right = 40.0
 offset_bottom = 40.0
 bbcode_enabled = true
+
+[node name="click" type="AudioStreamPlayer2D" parent="." unique_id=1902020593]
+stream = ExtResource("5_nirx2")
+
+[node name="specialClick" type="AudioStreamPlayer2D" parent="." unique_id=2018198768]
+stream = ExtResource("6_44ui5")
 
 [connection signal="pressed" from="HBoxContainer2/resetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="HBoxContainer2/helpButton" to="." method="_on_help_button_pressed"]

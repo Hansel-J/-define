@@ -6,6 +6,7 @@ var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
 const TILE_SIZE = 96  # fallback only, used if no tilemap is assigned
 const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)]
+const BULLET_SCENE = preload("res://scenes/bullet.tscn")
 
 var enemy_group := "enemy"
 var is_destroyed := false
@@ -81,7 +82,9 @@ func move(steps: int) -> void:
 			break
 		gridPosition += DIRECTIONS[facing]
 		_snap_to_tile()
+		$move.play()
 		await get_tree().create_timer(0.5).timeout
+	
 
 func turn(degrees: int) -> void:
 	if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
@@ -97,10 +100,11 @@ func turn(degrees: int) -> void:
 
 func shoot() -> void:
 	if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:
-			var tm = get_tree().current_scene.find_child("TurnManager", true, false)
-			if tm: tm.cap_tripped = true
-			return
+		var tm = get_tree().current_scene.find_child("TurnManager", true, false)
+		if tm: tm.cap_tripped = true
+		return
 	PlayerProgramBase.total_actions += 1
+	
 	var dir = DIRECTIONS[facing]
 	var nearest_target = null
 	var nearest_distance = INF
@@ -121,15 +125,35 @@ func shoot() -> void:
 		if aligned and distance <= shoot_range and distance < nearest_distance:
 			nearest_target = target
 			nearest_distance = distance
+	$shoot.play()
 
+	# Spawn the bullet
+	var bullet = BULLET_SCENE.instantiate()
+	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = global_position
+	bullet.rotation_degrees = rotation_degrees
+
+	var target_pos = global_position
 	if nearest_target:
-		nearest_target.destroy()
-		print(name, " hit ", nearest_target.name)
-		await get_tree().create_timer(0.5).timeout
-		return
+		target_pos = nearest_target.global_position
+		print(name, " firing at ", nearest_target.name)
+	else:
+		# If no target, shoot up to max range
+		target_pos = global_position + (Vector2(dir) * TILE_SIZE * shoot_range)
+		print(name, " fired, no target hit")
 
-	print(name, " fired, no target hit")
-	await get_tree().create_timer(0.5).timeout
+	# Tween the bullet to the target over 0.2 seconds
+	var tween = create_tween()
+	tween.tween_property(bullet, "global_position", target_pos, 0.2)
+	await tween.finished
+
+	# If there was a target, destroy it after the bullet arrives
+	if nearest_target and is_instance_valid(nearest_target):
+		$hit.play()
+		nearest_target.destroy()
+		
+	bullet.queue_free()
+	await get_tree().create_timer(0.3).timeout # Slight delay after impact
 
 func wall_ahead() -> bool:
 	return not is_within_bounds(gridPosition + DIRECTIONS[facing])
