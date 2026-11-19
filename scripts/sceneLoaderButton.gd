@@ -21,5 +21,7 @@ func _ready() -> void:
 			modulate = Color.WHITE
 
 func _on_pressed() -> void:
+	$"../../../../../Click".play()
+	await get_tree().create_timer(0.1).timeout
 	if target_scene_path != "":
 		get_tree().change_scene_to_file(target_scene_path)

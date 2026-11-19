@@ -198,3 +198,7 @@ texture = ExtResource("5_iywne")
 
 [node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=606593151]
 stream = ExtResource("6_p57ef")
+
+[connection signal="pressed" from="UI/MarginContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/MarginContainer/HBoxContainer/statButton2" to="." method="_on_stat_button_2_pressed"]
+[connection signal="pressed" from="UI/MarginContainer/HBoxContainer/Credits" to="." method="_on_credits_pressed"]

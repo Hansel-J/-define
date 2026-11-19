@@ -1,11 +1,8 @@
-res://scenes/level_select.tscn
+res://scripts/game.gd
+res://scenes/game.tscn
 res://assets/main_menu_button.tres
 res://UI themes/test_theme.tres
 res://assets/background.gdshader
-res://scenes/bullet.tscn
-res://scripts/turret.gd
-res://scenes/turret.tscn
-res://scenes/shell_panel.tscn
-res://scripts/shell_panel.gd
-res://scenes/game.tscn
-res://scenes/game.gd
+res://scenes/level_select.tscn
+res://scripts/play_button.gd
+res://scripts/sceneLoaderButton.gd

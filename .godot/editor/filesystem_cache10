@@ -1,5 +1,5 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1795081761
+::res://::1795116650
 icon.svg::CompressedTexture2D::179070383130823074::1786431761::1786431770::1::::<><><>0<>0<>6e1c6ea070674f09a9d4dbdf5981420a<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://assets/::1795099034
 background - Copy.gdshader::Shader::3699514143482542255::1795081831::0::1::::<><><>0<>0<><>::
@@ -435,14 +435,14 @@ crosshair_color_c.svg::CompressedTexture2D::1742609056160428651::1794341111::179
 crosshair_color_d.svg::CompressedTexture2D::3934955395534774975::1794341111::1794902603::1::::<><><>0<>0<>3289e7345966b524bd967ff4537fe779<>res://.godot/imported/crosshair_color_d.svg-d90f65741067207776567bbb016db37a.ctex::
 ::res://game/::1786433160
 ::res://nodes/::1786433154
-::res://scenes/::1795105101
+::res://scenes/::1795105552
+bullet.tscn::PackedScene::4876868861562913921::1795088363::0::1::::<><><>0<>0<><>::uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg
 dragTurret.tscn::PackedScene::5146374895784318455::1794325208::0::1::::<><><>0<>0<><>::uid://cuoo0lehf81ke::::res://scripts/dragTurret.gd
 enemyTurret.tscn::PackedScene::5335230316266650494::1794341111::0::1::::<><><>0<>0<><>::uid://b6do2xydiyht1::::res://scripts/enemyTurret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Vector/topdownTanks_vector.svg
-game.tscn::PackedScene::6361711663881731890::1795105183::0::1::::<><><>0<>0<><>::uid://dl0xwa56csuaj::::res://scenes/game.gd<>uid://i2dlfqekorsi::::res://assets/main_menu_button.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ktiodv8st8vp::::res://assets/game-logo.svg<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg
+game.tscn::PackedScene::6361711663881731890::1795105552::0::1::::<><><>0<>0<><>::uid://dl0xwa56csuaj::::res://scripts/game.gd<>uid://i2dlfqekorsi::::res://assets/main_menu_button.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ktiodv8st8vp::::res://assets/game-logo.svg<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg
 HUD.tscn::PackedScene::2439543112000437827::1794341111::0::1::::<><><>0<>0<><>::uid://b25u58o21eefu::::res://scripts/HUD.gd<>uid://neeq4gi5lcas::::res://assets/free-assets/UI assests/Vector/Extra/panel_glass_notch_tl.svg
 LevelBrief.tscn::PackedScene::3038940043993845941::1794341111::0::1::::<><><>0<>0<><>::uid://g2u1mtrcxa7c::::res://scripts/level_brief.gd<>uid://ds3ijkjw7l0jk::::res://scripts/level_diagram.gd<>uid://br3s5txa2twmq::::res://assets/free-assets/UI assests/Vector/Blue/button_square_header_blade_square.svg
 level_select.tscn::PackedScene::7507188316221465942::1795081831::0::1::::<><><>0<>0<><>::res://scripts/level_select.gd<>uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://i2dlfqekorsi::::res://assets/main_menu_button.tres<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png
-bullet.tscn::PackedScene::4876868861562913921::1795088363::0::1::::<><><>0<>0<><>::uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg
 shell_panel.tscn::PackedScene::1881377348034429987::1795100423::0::1::::<><><>0<>0<><>::uid://b65fhsw5su2rk::::res://scripts/shell_panel.gd<>uid://bb6gj2anun02x::::res://scripts/textEdit.gd<>uid://chcx4ajp56byg::::res://assets/free-assets/UI assets/Vector/Extra/panel_glass_tab_blade.svg<>uid://cp7xvgsx0vmnx::::res://assets/JetBrainsMono-Medium.ttf<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg<>uid://bc25rop4j4x47::::res://assets/audio/hint.ogg
 TurnManager.tscn::PackedScene::2098140697720063264::1793784895::0::1::::<><><>0<>0<><>::uid://dud0fxsqkwq5s::::res://scripts/turnManager.gd
 turret.tscn::PackedScene::4174705147868896446::1795101210::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd<>uid://dkb4hxpjb78um::::res://assets/audio/shoot.wav<>uid://duekibbfawgx::::res://assets/audio/Hit.wav<>uid://c82komr558htl::::res://assets/audio/move.ogg
@@ -457,11 +457,12 @@ level7.tscn::PackedScene::3849602929030113220::1795015386::0::1::::<><><>0<>0<><
 level8.tscn::PackedScene::5876677021971001376::1795015495::0::1::::<><><>0<>0<><>::uid://d22jgisw51jqj::::res://scripts/Level8_builder.gd<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
 level9.tscn::PackedScene::4901263794420022054::1795017698::0::1::::<><><>0<>0<><>::uid://cmyfoevmq4a6k::::res://scripts/level9_builder.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
 level10.tscn::PackedScene::6461413948690318648::1795038059::0::1::::<><><>0<>0<><>::uid://gksh16dkrc7d::::res://scripts/level10_builder.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ds3ijkjw7l0jk::::res://scripts/level_diagram.gd<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
-::res://scripts/::1795102771
+::res://scripts/::1795105183
 cameraController.gd::GDScript::4947786594373317969::1794500293::0::1::::<>Camera2D<><>0<>0<><>::
 dragTurret.gd::GDScript::6206414795712165880::1793614731::0::1::::<>Control<><>0<>0<><>::
 enemyTurret.gd::GDScript::4569367469328755292::1791360562::0::1::::<>Node2D<><>0<>0<><>::
 feedbackOverlay.gd::GDScript::8898088520928335558::1794686633::0::1::::<>Control<><>0<>0<><>::
+game.gd::GDScript::7984384601004724073::1795105101::0::1::::<>Node<><>0<>0<><>::
 HUD.gd::GDScript::4344720464373724654::1793949186::0::1::::<>Control<><>0<>0<><>::
 level3Randomizer.gd::GDScript::6526959656156096341::1794834518::0::1::::<>Node<><>0<>0<><>::
 level6_randomizer.gd::GDScript::4153605048678230831::1794913192::0::1::::<>Node<><>0<>0<><>::
@@ -474,7 +475,6 @@ level_diagram.gd::GDScript::8480966161944380408::1794583627::0::1::::<>Control<>
 level_select.gd::GDScript::-1::1794341111::0::1::::<>Node<><>0<>0<><>::
 playerProgramBase.gd::GDScript::9077580427086486687::1794650626::0::1::::PlayerProgramBase<>RefCounted<><>0<>0<><>::
 play_button.gd::GDScript::5093299158335953166::1788719553::0::1::::<>Button<><>0<>0<><>::
-game.gd::GDScript::7984384601004724073::1795105101::0::1::::<>Node<><>0<>0<><>::
 saveManager.gd::GDScript::9166728788620413384::1793959430::0::1::::SaveManager<>RefCounted<><>0<>0<><>::
 sceneLoaderButton.gd::GDScript::3253200266950352592::1793962623::0::1::::<>Button<><>0<>0<><>::
 shell_panel.gd::GDScript::4624523235408999224::1795102771::0::1::::<>Control<><>0<>0<><>::
