@@ -112,10 +112,25 @@ func _on_run_pressed() -> void:
 	if func_error != "":
 		_report_error(func_error)
 		return
-
+	
 	var method_error := _validate_method_calls(lines, turret_names)
 	if method_error != "":
 		_report_error(method_error)
+		return
+	
+	var undef_error := _validate_undefined_turrets(lines, turret_names, func_names)
+	if undef_error != "":
+		_report_error(undef_error)
+		return
+	
+	var placeholder_error := _validate_placeholders(lines, turret_names, func_names)
+	if placeholder_error != "":
+		_report_error(placeholder_error)
+		return
+	
+	var empty_arg_error := _validate_empty_args(lines, turret_names)
+	if empty_arg_error != "":
+		_report_error(empty_arg_error)
 		return
 	
 	var loop_error := _validate_while_loops(lines)
@@ -623,6 +638,54 @@ func _on_compile_failed(detail: String) -> void:
 	$ErrorLabel.text = detail
 	$ErrorLabel.visible = true
 
+func _validate_undefined_turrets(lines: Array[String], turret_names: Array[String], func_names: Array[String]) -> String:
+	for i in lines.size():
+		var line := lines[i]
+		if line.strip_edges().begins_with("#"): continue
+		
+		var m := _call_regex.search(line)
+		if m != null:
+			var callee := m.get_string(2)
+			var parts := callee.split(".")
+			if parts.size() == 2:
+				var prefix := parts[0]
+				# If the prefix (e.g., "b") isn't a turret name, a function, or a built-in class
+				if prefix not in turret_names and prefix not in func_names and prefix not in ["PlayerProgramBase", "Engine", "self"]:
+					return "Line %d: Turret '%s' is not defined. Did you drag the turret to the shell panel and name it?" % [i + 1, prefix]
+	return ""
+
+func _validate_placeholders(lines: Array[String], turret_names: Array[String], func_names: Array[String]) -> String:
+	for i in lines.size():
+		var line := lines[i]
+		if line.strip_edges().begins_with("#"): continue
+		
+		# Catch the most common template mistakes
+		if "angle" in line and not "var angle" in line:
+			return "Line %d: 'angle' is not a number. Replace 'angle' with a real number, like A.turn(90)." % (i + 1)
+		if "distance" in line and not "var distance" in line:
+			return "Line %d: 'distance' is not a number. Replace 'distance' with a real number, like A.move(3)." % (i + 1)
+		if "subject" in line:
+			return "Line %d: 'subject' is not a real turret. Replace 'subject' with the name you gave your turret (e.g., A)." % (i + 1)
+			
+	return ""
+
+func _validate_empty_args(lines: Array[String], turret_names: Array[String]) -> String:
+	for i in lines.size():
+		var line := lines[i].strip_edges()
+		if line.begins_with("#"): continue
+		
+		for t_name in turret_names:
+			var regex := RegEx.new()
+			# Matches "A.move()" or "A.turn()" with optional spaces inside the parentheses
+			regex.compile("\\b" + t_name + "\\.(move|turn)\\s*\\(\\s*\\)")
+			var match = regex.search(line)
+			
+			if match != null:
+				var method_name := match.get_string(1)
+				return "Line %d: The '%s' action requires a number inside the parentheses. Try adding a number, like %s.%s(1)." % [i + 1, method_name, t_name, method_name]
+				
+	return ""
+
 ## Checks if the player typed A.mov() instead of A.move()
 func _validate_method_calls(lines: Array[String], turret_names: Array[String]) -> String:
 	var allowed_methods := ["move", "turn", "shoot", "wall_ahead", "scan_enemies"]
@@ -648,20 +711,13 @@ func _validate_method_calls(lines: Array[String], turret_names: Array[String]) -
 func _report_error(message: String) -> void:
 	print("[#define] " + message)
 	compile_failed.emit(message)
+	
+	if turn_manager and turn_manager.currentPhase == turn_manager.Phase.Interact:
+		turn_manager.get_node("Timer").start()
 
-## Godot's compiler message goes straight to the Output panel; the engine gives a
-## script line number but no way to read the text back. This dump translates that
-## line number into the player's own line.
+
 func _report_compile_failure(code_lines: Array[String]) -> void:
-	var text := "Your program did not compile. Here is the script Godot tried to compile.\n"
-	text += "The left number is the line Godot's error refers to; the bracket says which of your lines it came from.\n"
-	for i in code_lines.size():
-		var origin := "internal"
-		if i < _line_map.size() and _line_map[i] > 0:
-			origin = "your line %d" % _line_map[i]
-		text += "%3d | %s    [%s]\n" % [i + 1, code_lines[i], origin]
-	text += "The compiler's own message is printed above this block in the Output panel."
-	_report_error(text)
+	_report_error("Your program did not compile. Recheck your spelling, incorrect indentation, or syntax errors.")
 
 
 func _on_help_button_pressed() -> void:

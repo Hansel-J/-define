@@ -270,6 +270,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
+max_instruction_lines = 10
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=1932207493]
 layout_mode = 2
@@ -280,11 +281,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=547052844]
-layout_mode = 2
-theme_override_constants/margin_right = 10
-
-[node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("7_2r1tl")]
+[node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("7_2r1tl")]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
@@ -295,7 +292,17 @@ size_flags_vertical = 3
 title = "First Contact"
 statement = "[b]Goal:[/b] Defeat the enemy turret.
 
-Your turret is at the bottom of a corridor. Move up the corridor and shoot the enemy."
+Your turret is at the bottom of a corridor. Move up the corridor and shoot the enemy.
+
+[b]1. Define your Turret:[/b]
+Hover over the blue turret and click the [code]Drag turret[/code] text. Drag it into the Shell Panel on the left and name it whatever you like or leave it at default.
+
+[b]2. Write your Code:[/b]
+In the Shell Panel, type:
+the turret name followed by .move(5) or .shoot()
+
+[b]3. Run:[/b]
+Click the [b]Run[/b] button. Watch your algorithm execute!"
 hint = "Try using the move command followed by a shoot command."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
@@ -316,6 +323,7 @@ position = Vector2(1056, 546)
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("2_5xbjy")]
+max_actions = 999
 max_turns = 3
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("4_bfxgj")]

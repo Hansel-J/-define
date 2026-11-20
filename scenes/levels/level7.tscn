@@ -257,7 +257,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
-max_instruction_lines = 10
+max_instruction_lines = 20
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=185458763]
 layout_mode = 2
@@ -268,16 +268,12 @@ mouse_filter = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=528330120]
-layout_mode = 2
-theme_override_constants/margin_right = 10
-
-[node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("10_ricaf")]
-custom_minimum_size = Vector2(0, 350)
+[node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("10_ricaf")]
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_v2r1a")]
+[node name="LevelBrief2" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_v2r1a")]
 layout_mode = 2
 size_flags_vertical = 3
 title = "Two-thirds of a Mystery"
@@ -287,6 +283,13 @@ Your turret moves along the corridor. There are three identical pockets along th
 
 [b]Limits:[/b] Requires a function."
 hint = "Wrap the move-shoot-turn pattern inside a func clear_pocket(): and call it."
+
+[node name="TitleLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/MarginContainer" parent_id_path=PackedInt32Array(1502207286, 1706623402) index="0" unique_id=1521744029]
+theme_override_font_sizes/font_size = 20
+
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
+size_flags_horizontal = 3
+fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
@@ -306,6 +309,7 @@ start_facing = 2
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("4_emhfo")]
 require_function = true
 level_number = 7
+max_actions = 999
 max_turns = 2
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_4u223")]
@@ -347,3 +351,5 @@ stretch_mode = 1
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="UILayer/feedbackOverlay" method="_on_nextlvl_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
+
+[editable path="UILayer/UIRoot/RightDiv/LevelBrief2"]

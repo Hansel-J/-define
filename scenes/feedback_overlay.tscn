@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://djy71d8cj0s82"]
+
+[ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="1_6e6n4"]
+[ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="2_ylu3e"]
+[ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="3_ylu3e"]
+[ext_resource type="AudioStream" uid="uid://bc25rop4j4x47" path="res://assets/audio/hint.ogg" id="4_vu8du"]
+
+[sub_resource type="Theme" id="Theme_dywbp"]
+
+[node name="feedbackOverlay" type="Control" unique_id=1947038500]
+visible = false
+z_index = 5
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6e6n4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=890710187]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 142.0
+offset_bottom = -134.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_dywbp")
+color = Color(0, 0, 0, 0.33333334)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223804887]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -29.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2104972521]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="overlaystat" type="HBoxContainer" parent="VBoxContainer" unique_id=516356555]
+layout_mode = 2
+alignment = 1
+
+[node name="turnsStat" type="HBoxContainer" parent="VBoxContainer/overlaystat" unique_id=300869902]
+layout_mode = 2
+
+[node name="turnlabel" type="Label" parent="VBoxContainer/overlaystat/turnsStat" unique_id=92351246]
+layout_mode = 2
+text = "Turns used:"
+
+[node name="turnvalue" type="Label" parent="VBoxContainer/overlaystat/turnsStat" unique_id=1343702801]
+layout_mode = 2
+text = "0/0"
+
+[node name="linesStat" type="HBoxContainer" parent="VBoxContainer/overlaystat" unique_id=519266937]
+layout_mode = 2
+
+[node name="linelabel" type="Label" parent="VBoxContainer/overlaystat/linesStat" unique_id=956957958]
+layout_mode = 2
+text = "Lines used:"
+
+[node name="linevalue" type="Label" parent="VBoxContainer/overlaystat/linesStat" unique_id=1357818973]
+layout_mode = 2
+text = "0/0"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2020917509]
+layout_mode = 2
+alignment = 1
+
+[node name="retryButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1375188811]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Retry"
+
+[node name="menuButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=360315665]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Level select"
+
+[node name="nextlvlButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1528690204]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Next level"
+script = ExtResource("2_ylu3e")
+target_scene_path = "res://scenes/levels/level4.tscn"
+
+[node name="click" type="AudioStreamPlayer2D" parent="." unique_id=208322358]
+stream = ExtResource("3_ylu3e")
+
+[node name="specialClick" type="AudioStreamPlayer2D" parent="." unique_id=274622079]
+stream = ExtResource("4_vu8du")
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/retryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/nextlvlButton" to="." method="_on_nextlvl_button_pressed"]

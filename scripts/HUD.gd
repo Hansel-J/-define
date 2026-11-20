@@ -38,7 +38,7 @@ func _on_instruction_count_changed(used: int, max_lines: int) -> void:
 
 	for i in max_lines:
 		var pip = ColorRect.new()
-		pip.custom_minimum_size = Vector2(16, 16)
+		pip.custom_minimum_size = Vector2(8, 16)
 		pip.color = fill_color if i < used else Color.DARK_GRAY
 		pips_container.add_child(pip)
 
@@ -48,21 +48,25 @@ func _build_objectives_list() -> void:
 	for desc in turn_manager_ref.objective_descriptions:
 		var label = Label.new()
 		label.text = "- " + desc
+		label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(label)
 	if turn_manager_ref.require_if_statement:
 		var if_label = Label.new()
 		if_label.name = "IfObjectiveLabel"
 		if_label.text = "- Use at least one if-statement"
+		if_label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(if_label)
 	if turn_manager_ref.require_loop:
 		var loop_label = Label.new()
 		loop_label.name = "LoopObjectiveLabel"
 		loop_label.text = "- Use at least one loop"
+		loop_label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(loop_label)
 	if turn_manager_ref.require_nested_loop:
 		var nested_label = Label.new()
 		nested_label.name = "NestedLoopObjectiveLabel"
 		nested_label.text = "- Use a nested loop"
+		nested_label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(nested_label)
 
 func _refresh_objectives() -> void:

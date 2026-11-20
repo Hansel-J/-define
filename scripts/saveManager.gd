@@ -19,3 +19,22 @@ static func unlock_level(level: int) -> void:
 		config.set_value("progress", "max_level", level)
 		config.save(save_path)
 		print("Progress saved. Max unlocked level: ", level)
+		
+static func save_settings(volume: float, lang: String) -> void:
+	var config = ConfigFile.new()
+	config.load(save_path)
+	config.set_value("settings", "volume", volume)
+	config.set_value("settings", "language", lang)
+	config.save(save_path)
+
+static func load_volume() -> float:
+	var config = ConfigFile.new()
+	if config.load(save_path) == OK:
+		return config.get_value("settings", "volume", 1.0)
+	return 1.0
+
+static func load_language() -> String:
+	var config = ConfigFile.new()
+	if config.load(save_path) == OK:
+		return config.get_value("settings", "language", "en")
+	return "en"

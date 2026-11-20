@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bft3eruk7gefd"
+path="res://.godot/imported/syouki_takahashi-aqua-temple-189227 Menu_music.ogg-131309cef8aecfac30b28a47cf530a4b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/syouki_takahashi-aqua-temple-189227 Menu_music.ogg"
+dest_files=["res://.godot/imported/syouki_takahashi-aqua-temple-189227 Menu_music.ogg-131309cef8aecfac30b28a47cf530a4b.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

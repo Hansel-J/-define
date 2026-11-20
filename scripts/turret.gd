@@ -4,6 +4,8 @@ extends Node2D
 @export_range(0, 3) var start_facing := 0   # 0=up, 1=right, 2=down, 3=left
 var gridPosition: Vector2i = Vector2i.ZERO
 var facing: int = 0 #(0=up,1=right,2=down,3=left)
+var body_facing: int = 0
+@onready var body_sprite = get_node_or_null("Body")
 const TILE_SIZE = 96  # fallback only, used if no tilemap is assigned
 const DIRECTIONS = [Vector2i(0,-1), Vector2i(1,0), Vector2i(0,1), Vector2i(-1,0)]
 const BULLET_SCENE = preload("res://scenes/bullet.tscn")
@@ -16,6 +18,7 @@ var is_destroyed := false
 func _ready() -> void:
 	add_to_group("player")
 	facing = start_facing
+	body_facing = start_facing
 	rotation_degrees = facing * 90
 	_sync_grid_position()
 	if name_tag:
@@ -80,6 +83,14 @@ func move(steps: int) -> void:
 		var next_pos = gridPosition + DIRECTIONS[facing]
 		if not is_within_bounds(next_pos) or is_tile_occupied(next_pos):
 			break
+			
+		#If the body is lagging behind, rotate it to face the movement direction
+		if body_sprite and body_facing != facing:
+			body_facing = facing
+			var tween = create_tween()
+			tween.tween_property(body_sprite, "rotation_degrees", 0, 0.2)
+			await tween.finished
+			
 		gridPosition += DIRECTIONS[facing]
 		_snap_to_tile()
 		$move.play()
@@ -96,6 +107,10 @@ func turn(degrees: int) -> void:
 	var steps = degrees / 90
 	facing = wrapi(facing + steps, 0, 4)
 	rotation_degrees = facing * 90
+	
+	if body_sprite:
+		body_sprite.rotation_degrees = (body_facing - facing) * 90
+	
 	await get_tree().create_timer(0.5).timeout
 
 func shoot() -> void:

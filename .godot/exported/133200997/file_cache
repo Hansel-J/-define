@@ -1,0 +1,28 @@
+res://assets/main_menu_button - Copy.tres::87058a32798ecab6421e45be20221485::1795162922::res://.godot/exported/133200997/export-d5ba13bf86f765ddff321e5c32ed4ab7-main_menu_button - Copy.res
+res://assets/main_menu_button.tres::1a0eade18390a129e4826e00ef8923be::1795209554::res://.godot/exported/133200997/export-e0dfa5ea6fc1153ae7486f921a0c74d6-main_menu_button.res
+res://assets/BriefTheme.tres::10fbf9d7cb777fd42af55a1747265621::1795154273::res://.godot/exported/133200997/export-d735aa6b93d1bbc3d7d94d8a369140ad-BriefTheme.res
+res://scenes/levels/level1.tscn::613f381b553ca52a28daa27bf26be3c0::1795203188::res://.godot/exported/133200997/export-66aca7f1013bed41b50055b308d9ad3d-level1.scn
+res://scenes/levels/level2.tscn::fba17cf985f1750275c568c0279f25c0::1795159489::res://.godot/exported/133200997/export-8706f32c05f13a45b8e02f8bad895f1e-level2.scn
+res://scenes/levels/level3.tscn::2bee42eb40d1712d7f9508bce43c8c78::1795159601::res://.godot/exported/133200997/export-d7d11173bd3b60e4b18bdf6d6f78785d-level3.scn
+res://scenes/levels/level4.tscn::ea0df2f15710048603d8233508e17216::1795159714::res://.godot/exported/133200997/export-964720c4106a2781f42b5fcf1e395fe5-level4.scn
+res://scenes/levels/level5.tscn::3e8d9d730cdee231f358abe9f91f207f::1795162744::res://.godot/exported/133200997/export-e68c6dd39a82b81e682848205c9323f0-level5.scn
+res://scenes/levels/level6.tscn::cefdaeb9ccb13a7202aaea3767dd4459::1795159815::res://.godot/exported/133200997/export-24dc9d46b2df47209f332c960382345b-level6.scn
+res://scenes/levels/level7.tscn::6e2dab8343556543599a1f2a863614c1::1795160414::res://.godot/exported/133200997/export-e2e27e090053ad9567d9b95eb0440d7f-level7.scn
+res://scenes/levels/level8.tscn::2d3837261c154d5cc818ff324254ce1c::1795159961::res://.godot/exported/133200997/export-d22ea71bab1a9e398e9c96c9380448c6-level8.scn
+res://scenes/levels/level9.tscn::888cbd7bf188a4af71264455eb38edc7::1795159999::res://.godot/exported/133200997/export-f3cd4953b99905b18273388652761a18-level9.scn
+res://scenes/levels/level10.tscn::a1da48589d4790ff491d447791bcea3f::1795160468::res://.godot/exported/133200997/export-8143b19f2db37b8fa60b55da6e7a5d76-level10.scn
+res://scenes/bullet.tscn::8e3427bc6fddda521837b6f000663ca2::1795088363::res://.godot/exported/133200997/export-6d8e6ff1e6f20a36e0402d27c623c86c-bullet.scn
+res://scenes/dragTurret.tscn::2dc818285631eae4dbe89250fc8cf30c::1794325208::res://.godot/exported/133200997/export-46da1f92f15d1709950d4c2b7f26f107-dragTurret.scn
+res://scenes/enemyTurret.tscn::dcca99f48359de32af1b5ea63ab5fb4c::1795164189::res://.godot/exported/133200997/export-8c4e9646b33688749ce2fdea25ab53fd-enemyTurret.scn
+res://scenes/game.tscn::74b732748305136acb24f023f937dc5d::1795214885::res://.godot/exported/133200997/export-c2a7af834e91ff64325daddf58e45dc0-game.scn
+res://scenes/HUD.tscn::a90c67a68aa301c8db89ab3a63261419::1795157510::res://.godot/exported/133200997/export-2ea9781d6f9f7562c1d276c7fdd0b0ab-HUD.scn
+res://scenes/LevelBrief.tscn::5b1192bf7d1c69719701892e5e20b69a::1795160501::res://.godot/exported/133200997/export-7f34605b81e7eb94052426597821f061-LevelBrief.scn
+res://scenes/level_select.tscn::da1c851bd81fc70f23d723422e5c01d2::1795163561::res://.godot/exported/133200997/export-0c939b19205267a005b2e63ce5e60e4d-level_select.scn
+res://scenes/feedback_overlay.tscn::9ed0b783eabf1ad654130db339086e71::1795158897::res://.godot/exported/133200997/export-484799c37a547c8c2ef8e44a61cb58f4-feedback_overlay.scn
+res://scenes/shell_panel.tscn::6f6a6acba52e1045ce88daf4c2c7a6fe::1795202821::res://.godot/exported/133200997/export-39f404eec7575b0b724a92b0161c6581-shell_panel.scn
+res://scenes/TurnManager.tscn::a87cef759279ca951d5465cf472f458a::1795156344::res://.godot/exported/133200997/export-bcdb47c2482b3000b537b943ac1004cd-TurnManager.scn
+res://scenes/turret.tscn::cb9a304fcbe53726e3ea71942260dbe3::1795212718::res://.godot/exported/133200997/export-39a5d02370b65c0577139fa32878e6d6-turret.scn
+res://UI themes/main_menu_buttons.tres::8ae327f6d34eb722849b7802f7ec5778::1794987636::res://.godot/exported/133200997/export-0b07e5a075e9e91e1741c81e7db24b6f-main_menu_buttons.res
+res://UI themes/test_theme.tres::8542966e11fb64ebd48cdccbfd815588::1795209554::res://.godot/exported/133200997/export-77b4f2083b3fac884fa2fe055ade0aa6-test_theme.res
+res://assets/shellButton.tres::786058ffc89e0bf5ab3d05571ee56337::1795209554::res://.godot/exported/133200997/export-d59d53dce0a4737736d81180e854761a-shellButton.res
+res://default_bus_layout.tres::c88425ccc2ebd128b7cbce6396d38e22::1795212664::res://.godot/exported/133200997/export-19246414aa9fb561ced4b8dce477acec-default_bus_layout.res

@@ -3,6 +3,8 @@ extends Control
 @onready var title_label = $VBoxContainer/Label
 @onready var turns_value = $VBoxContainer/overlaystat/turnsStat/turnvalue
 @onready var lines_value = $VBoxContainer/overlaystat/linesStat/linevalue
+@onready var click1 = $click
+@onready var click2 = $specialClick
 
 func show_result(won: bool, reason: String = "", turns_used: int = 0, max_turns: int = 0, lines_used: int = 0, max_lines: int = 0) -> void:
 	visible = true
@@ -43,4 +45,4 @@ func _on_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 
 func _on_nextlvl_button_pressed() -> void:
-	pass # Replace with function body.
+	pass

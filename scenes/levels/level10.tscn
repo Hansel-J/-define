@@ -260,7 +260,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
-max_instruction_lines = 15
+max_instruction_lines = 21
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=1253455854]
 layout_mode = 2
@@ -271,24 +271,25 @@ mouse_filter = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=1257721366]
-layout_mode = 2
-
-[node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("10_w4xpj")]
-custom_minimum_size = Vector2(0, 350)
+[node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("10_w4xpj")]
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_infop")]
+[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1989310663 instance=ExtResource("4_infop")]
 layout_mode = 2
 size_flags_vertical = 3
 title = "The Spiral"
-statement = "b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Goal:[/b] Defeat all enemy turrets.
 
 This is the final test. The map is a big 7x7 square, and enemies are hidden along the path and in the center. You must use all your knowledge of functions, loops, and conditions to spiral inward.
 
-[b]Limits:[/b] 12 lines. Required: if, loop, and function."
+[b]Limits:[/b] Requires an if, loop, and function."
 hint = "The distance you walk shrinks every two turns. Use a variable inside your loop, use if i % 2 == 0 somewhere in the solution. Wrap the walking logic in a function."
+
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1989310663, 1066913806) index="0" unique_id=692072025]
+size_flags_horizontal = 3
+fit_content = true
 
 [node name="Blueprint" type="Control" parent="UILayer" unique_id=1940161841]
 custom_minimum_size = Vector2(400, 300)
@@ -324,7 +325,7 @@ require_if_statement = true
 require_loop = true
 require_function = true
 level_number = 10
-max_actions = 150
+max_actions = 999
 max_turns = 2
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_634p2")]
@@ -381,3 +382,5 @@ stretch_mode = 1
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
+
+[editable path="UILayer/UIRoot/RightDiv/LevelBrief"]

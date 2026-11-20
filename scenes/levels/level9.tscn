@@ -264,7 +264,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
-max_instruction_lines = 15
+max_instruction_lines = 20
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=2081523600]
 layout_mode = 2
@@ -275,16 +275,12 @@ mouse_filter = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=861923951]
-layout_mode = 2
-theme_override_constants/margin_right = 10
-
-[node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("10_2p0ou")]
-custom_minimum_size = Vector2(0, 350)
+[node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("10_2p0ou")]
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_80f0i")]
+[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1133225226 instance=ExtResource("4_80f0i")]
 layout_mode = 2
 size_flags_vertical = 3
 title = "3-step Plan"
@@ -294,6 +290,10 @@ The enemies are hiding in a staircase formation. You don't know how deep the poc
 
 [b]Limits:[/b] Requires a function and an if-statement."
 hint = "Use scan_enemies()[0].y to find out the exact depth of the pockets. Pass that number into a loop that turns, shoots, and turns back."
+
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1133225226, 1066913806) index="0" unique_id=692072025]
+size_flags_horizontal = 3
+fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
@@ -312,6 +312,7 @@ tilemap = NodePath("../levelMap/Layer0")
 require_if_statement = true
 require_function = true
 level_number = 9
+max_actions = 999
 max_turns = 3
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("7_xntys")]
@@ -353,3 +354,5 @@ stretch_mode = 1
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="UILayer/feedbackOverlay" method="_on_nextlvl_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
+
+[editable path="UILayer/UIRoot/RightDiv/LevelBrief"]

@@ -13,7 +13,16 @@ config_version=5
 config/name="#define"
 run/main_scene="uid://cwvwpxws0dkmk"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://ktiodv8st8vp"
+
+[autoload]
+
+MusicManager="*uid://cfe71i80sr3ln"
+
+[display]
+
+window/size/resizable=false
+mouse_cursor/custom_image="uid://onhyqjewv33a"
 
 [physics]
 

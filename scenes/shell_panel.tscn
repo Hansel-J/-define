@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://chcx4ajp56byg" path="res://assets/free-assets/UI assets/Vector/Extra/panel_glass_tab_blade.svg" id="2_qahgs"]
 [ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="2_usrav"]
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="5_nirx2"]
+[ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="5_yiv6t"]
 [ext_resource type="AudioStream" uid="uid://bc25rop4j4x47" path="res://assets/audio/hint.ogg" id="6_44ui5"]
+[ext_resource type="Texture2D" uid="uid://dv10x13w6qnli" path="res://assets/free-assets/UI assets/Vector/Extra/bar_shadow_square_small_m.svg" id="8_fpgns"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
 base_font = ExtResource("2_usrav")
@@ -16,6 +18,13 @@ anchors_preset = 0
 offset_right = 354.0
 offset_bottom = 648.0
 script = ExtResource("1_usrav")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1454145520]
+z_index = -1
+position = Vector2(110.813614, 13)
+scale = Vector2(9.806217, 2.654664)
+skew = -0.4886922
+texture = ExtResource("8_fpgns")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=134495074]
 layout_mode = 1
@@ -49,17 +58,22 @@ offset_bottom = 573.0
 
 [node name="moveTemplateButton" type="Button" parent="HBoxContainer" unique_id=801910821]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "move()"
 
 [node name="shootTemplateButton" type="Button" parent="HBoxContainer" unique_id=1326786043]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "shoot()"
 
 [node name="turnTemplateButton" type="Button" parent="HBoxContainer" unique_id=1842010619]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "turn()"
 
 [node name="NamePromptDialog" type="ConfirmationDialog" parent="." unique_id=925937618]
+title = "Name the Turret"
+size = Vector2i(250, 100)
 
 [node name="NameLineEdit" type="LineEdit" parent="NamePromptDialog" unique_id=1559803525]
 offset_right = 68.5
@@ -68,7 +82,7 @@ offset_bottom = 31.0
 [node name="ErrorLabel" type="Label" parent="." unique_id=152260116]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 463.0
+offset_top = 433.0
 offset_right = 335.0
 offset_bottom = 519.0
 autowrap_mode = 2
@@ -82,22 +96,31 @@ offset_bottom = 636.0
 
 [node name="resetButton" type="Button" parent="HBoxContainer2" unique_id=541073081]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "Reset"
 
 [node name="helpButton" type="Button" parent="HBoxContainer2" unique_id=840853187]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "Help"
 
 [node name="hintButton" type="Button" parent="HBoxContainer2" unique_id=1180978687]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "Hint"
 
 [node name="exitButton" type="Button" parent="HBoxContainer2" unique_id=1168705905]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "Exit"
+
+[node name="Control" type="Control" parent="HBoxContainer2" unique_id=166450366]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="runButton" type="Button" parent="HBoxContainer2" unique_id=879138085]
 layout_mode = 2
+theme = ExtResource("5_yiv6t")
 text = "Run"
 
 [node name="HelpDialog" type="AcceptDialog" parent="." unique_id=967777143]
@@ -121,7 +144,12 @@ text = "[b]Turret Commands:[/b]
 [code]if condition:[/code]
 [code]for i in range(x):[/code]
 [code]while not A.wall_ahead():[/code]
-[code]func my_function():[/code]"
+[code]func my_function():[/code]
+
+[b]Camera Controls:[/b]
+Hold right-click or middle-click on the map and drag to start moving it
+Use scroll mouse to zoom-in or zoom-out
+Use 'R' to reset the camera"
 
 [node name="HintDialog" type="AcceptDialog" parent="." unique_id=1783788705]
 title = "Hint: "
@@ -137,6 +165,16 @@ stream = ExtResource("5_nirx2")
 
 [node name="specialClick" type="AudioStreamPlayer2D" parent="." unique_id=2018198768]
 stream = ExtResource("6_44ui5")
+
+[node name="Label" type="Label" parent="." unique_id=768126914]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 4.0
+offset_right = 149.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_usrav")
+text = "Shell Panel"
 
 [connection signal="pressed" from="HBoxContainer2/resetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="HBoxContainer2/helpButton" to="." method="_on_help_button_pressed"]

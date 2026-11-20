@@ -7,7 +7,7 @@ extends VBoxContainer
 @export var example_caption: String = ""
 @export_multiline var hint: String = ""
 
-@onready var title_label = $TitleLabel
+@onready var title_label = $MarginContainer/TitleLabel
 @onready var statement_label = $ScrollContainer/StatementLabel
 @onready var diagram_node = $Diagram
 @onready var example_node = $ExampleDiagram

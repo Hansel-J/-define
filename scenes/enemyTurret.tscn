@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://ciaop1gcbtbas"]
 
 [ext_resource type="Script" uid="uid://b6do2xydiyht1" path="res://scripts/enemyTurret.gd" id="1_ji13q"]
-[ext_resource type="Texture2D" uid="uid://du200jrwk3wrn" path="res://assets/free-assets/Vector/topdownTanks_vector.svg" id="2_ji13q"]
+[ext_resource type="Texture2D" uid="uid://du200jrwk3wrn" path="res://assets/free-assets/Tank assets/topdownTanks_vector.svg" id="2_ji13q"]
+[ext_resource type="AudioStream" uid="uid://dkb4hxpjb78um" path="res://assets/audio/shoot.wav" id="3_748lo"]
+[ext_resource type="AudioStream" uid="uid://duekibbfawgx" path="res://assets/audio/Hit.wav" id="4_u0qv4"]
+[ext_resource type="AudioStream" uid="uid://c82komr558htl" path="res://assets/audio/move.ogg" id="5_s24au"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ji13q"]
 size = Vector2(301.0753, 322.5807)
 
 [node name="EnemyTurret" type="Node2D" unique_id=314712175]
 script = ExtResource("1_ji13q")
+shoot_range = 2
 
 [node name="Body" type="Sprite2D" parent="." unique_id=953457433]
 scale = Vector2(0.186, 0.186)
@@ -28,3 +32,15 @@ scale = Vector2(0.186, 0.186)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HoverArea" unique_id=409708699]
 position = Vector2(0, -1.27566755e-05)
 shape = SubResource("RectangleShape2D_ji13q")
+
+[node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=119825439]
+stream = ExtResource("3_748lo")
+volume_db = -1.0
+
+[node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=1885993200]
+stream = ExtResource("4_u0qv4")
+volume_db = -1.0
+
+[node name="move" type="AudioStreamPlayer2D" parent="." unique_id=95076466]
+stream = ExtResource("5_s24au")
+volume_db = -5.0

@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dowmdyqwyaq34"]
+
+[ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="1_4e6tb"]
+
+[resource]
+default_font = ExtResource("1_4e6tb")

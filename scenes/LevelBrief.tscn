@@ -1,26 +1,39 @@
 [gd_scene format=3 uid="uid://bjkc5sx23fbe8"]
 
+[ext_resource type="Theme" uid="uid://dowmdyqwyaq34" path="res://assets/BriefTheme.tres" id="1_giirb"]
 [ext_resource type="Script" uid="uid://g2u1mtrcxa7c" path="res://scripts/level_brief.gd" id="1_qtpnx"]
 [ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="2_3d1dn"]
-[ext_resource type="Texture2D" uid="uid://br3s5txa2twmq" path="res://assets/free-assets/UI assests/Vector/Blue/button_square_header_blade_square.svg" id="2_dpkgw"]
+[ext_resource type="Texture2D" uid="uid://bjdecvckc3ddo" path="res://assets/free-assets/UI assets/Vector/Grey/button_square_header_large_square_screws.svg" id="3_giirb"]
 
 [node name="LevelBrief" type="VBoxContainer" unique_id=1502207286]
 custom_minimum_size = Vector2(300, 0)
+offset_right = 330.0
+offset_bottom = 71.0
+theme = ExtResource("1_giirb")
 script = ExtResource("1_qtpnx")
 
-[node name="Control" type="Control" parent="." unique_id=613671705]
+[node name="Control" type="Control" parent="." unique_id=2123763405]
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=300599609]
 layout_mode = 0
+offset_left = -20.0
 offset_top = 4.0
 offset_right = 300.0
-offset_bottom = 4.0
-texture = ExtResource("2_dpkgw")
+offset_bottom = 394.0
+texture = ExtResource("3_giirb")
+patch_margin_left = 26
+patch_margin_top = 34
+patch_margin_right = 28
+patch_margin_bottom = 26
 
-[node name="TitleLabel" type="Label" parent="." unique_id=1521744029]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1706623402]
 layout_mode = 2
+theme_override_constants/margin_left = 0
+
+[node name="TitleLabel" type="Label" parent="MarginContainer" unique_id=1521744029]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Title"
 
@@ -30,6 +43,7 @@ size_flags_vertical = 3
 
 [node name="StatementLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=692072025]
 layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
 
 [node name="Diagram" type="Control" parent="." unique_id=1408498389]

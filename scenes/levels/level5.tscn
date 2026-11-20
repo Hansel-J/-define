@@ -256,6 +256,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 mouse_filter = 1
+max_instruction_lines = 20
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=1055127929]
 layout_mode = 2
@@ -266,12 +267,8 @@ mouse_filter = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="UILayer/UIRoot/RightDiv" unique_id=809650267]
-layout_mode = 2
-theme_override_constants/margin_right = 10
-
-[node name="HUD" parent="UILayer/UIRoot/RightDiv/MarginContainer2" unique_id=1840153991 instance=ExtResource("8_kykwg")]
-custom_minimum_size = Vector2(0, 350)
+[node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("8_kykwg")]
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
@@ -285,6 +282,10 @@ The enemies are spread across a 2D grid. You need to sweep through the rows and 
 
 [b]Limits:[/b] Requires a nested loop."
 hint = "You need to repeat a row-sweep for every row. Put a for loop inside another for loop."
+
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
+size_flags_horizontal = 3
+fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
@@ -303,8 +304,8 @@ start_facing = 1
 
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("3_lsgss")]
 require_nested_loop = true
-require_function = true
 level_number = 5
+max_actions = 999
 max_turns = 5
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_vnf24")]
@@ -357,3 +358,5 @@ stretch_mode = 1
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="UILayer/feedbackOverlay" method="_on_nextlvl_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
+
+[editable path="UILayer/UIRoot/RightDiv/LevelBrief"]
