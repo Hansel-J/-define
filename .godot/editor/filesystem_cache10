@@ -1,6 +1,7 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1795208276
-export_presets.cfg::TextFile::-1::1795165609::0::1::::<><><>0<>0<><>::
+::res://::1795373976
+default_bus_layout.tres::AudioBusLayout::3580892629784549285::1795212664::0::1::::<><><>0<>0<><>::
+export_presets.cfg::TextFile::-1::1795215202::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::179070383130823074::1786431761::1786431770::1::::<><><>0<>0<>6e1c6ea070674f09a9d4dbdf5981420a<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://assets/::1795209554
 app-logo.svg::CompressedTexture2D::1675442394047370089::1795165550::1795165554::1::::<><><>0<>0<>bd09f60e07886cd994cbb8f249fda6a6<>res://.godot/imported/app-logo.svg-a4e5f0b66f34a9b54bb4697e11aa9e49.ctex::
@@ -20,7 +21,7 @@ shellButton.tres::Theme::70584423524312161::1795209554::0::1::::<><><>0<>0<><>::
 Sprite-0007.svg::CompressedTexture2D::8962375655924846286::1794908597::1794908600::1::::<><><>0<>0<>6c82f57303449cd3e666756923daee2a<>res://.godot/imported/Sprite-0007.svg-7a0465cb4b922d942a31163387916145.ctex::
 turret_placeholder.png::CompressedTexture2D::8625879681541366840::1789054705::1789054722::1::::<><><>0<>0<>2196421dccce03ee1c8198d1290530a5<>res://.godot/imported/turret_placeholder.png-8f2aee13430593467431b37244dd1fe2.ctex::
 world_tileset.png::CompressedTexture2D::5291584816800348824::1789475014::1789475015::1::::<><><>0<>0<>b5433613b59aa63de7e35acdd56f1d68<>res://.godot/imported/world_tileset.png-43b294f106264424c84ae223dbce0789.ctex::
-::res://assets/audio/::1795194762
+::res://assets/audio/::1795209634
 databend-liquid-dnb-jungle-gaming-549761 level music.ogg::AudioStreamOggVorbis::3345114899423258162::1795178262::1795209623::1::::<><><>0<>0<>33fe4113e7f724f2617e88ebf4a65036<>res://.godot/imported/databend-liquid-dnb-jungle-gaming-549761 level music.ogg-92d57051eb2aa96b1fbd2ac56cbf063c.oggvorbisstr::
 error_005.ogg::AudioStreamOggVorbis::696870228638719608::1574768191::1795099034::1::::<><><>0<>0<>a86c895fda837076d8054b20f5b82fae<>res://.godot/imported/error_005.ogg-db4f00c9c733c190888097093fc838c4.oggvorbisstr::
 hint.ogg::AudioStreamOggVorbis::2584389198437946926::1574768195::1795099034::1::::<><><>0<>0<>d450309c1ce560acc7b2c725753ac3bf<>res://.godot/imported/hint.ogg-3e4efbf2bc0b5991fa6ac5049abed33d.oggvorbisstr::
@@ -441,18 +442,18 @@ crosshair_color_c.svg::CompressedTexture2D::1742609056160428651::1794341111::179
 crosshair_color_d.svg::CompressedTexture2D::3934955395534774975::1794341111::1794902603::1::::<><><>0<>0<>3289e7345966b524bd967ff4537fe779<>res://.godot/imported/crosshair_color_d.svg-d90f65741067207776567bbb016db37a.ctex::
 ::res://game/::1786433160
 ::res://nodes/::1786433154
-::res://scenes/::1795209610
+::res://scenes/::1795215076
 bullet.tscn::PackedScene::4876868861562913921::1795088363::0::1::::<><><>0<>0<><>::uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg
 dragTurret.tscn::PackedScene::5146374895784318455::1794325208::0::1::::<><><>0<>0<><>::uid://cuoo0lehf81ke::::res://scripts/dragTurret.gd
 enemyTurret.tscn::PackedScene::5335230316266650494::1795164189::0::1::::<><><>0<>0<><>::uid://b6do2xydiyht1::::res://scripts/enemyTurret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg<>uid://dkb4hxpjb78um::::res://assets/audio/shoot.wav<>uid://duekibbfawgx::::res://assets/audio/Hit.wav<>uid://c82komr558htl::::res://assets/audio/move.ogg
 feedback_overlay.tscn::PackedScene::7842496292981581981::1795158897::0::1::::<><><>0<>0<><>::uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg<>uid://bc25rop4j4x47::::res://assets/audio/hint.ogg
-game.tscn::PackedScene::6361711663881731890::1795209610::0::1::::<><><>0<>0<><>::uid://dl0xwa56csuaj::::res://scripts/game.gd<>uid://i2dlfqekorsi::::res://assets/main_menu_button.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ktiodv8st8vp::::res://assets/game-logo.svg<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg
+game.tscn::PackedScene::6361711663881731890::1795215076::0::1::::<><><>0<>0<><>::uid://dl0xwa56csuaj::::res://scripts/game.gd<>uid://i2dlfqekorsi::::res://assets/main_menu_button.tres<>uid://ceth5mkmw3cnm::::res://scripts/play_button.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ktiodv8st8vp::::res://assets/game-logo.svg<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg
 HUD.tscn::PackedScene::2439543112000437827::1795157510::0::1::::<><><>0<>0<><>::uid://b25u58o21eefu::::res://scripts/HUD.gd<>uid://neeq4gi5lcas::::res://assets/free-assets/UI assets/Vector/Extra/panel_glass_notch_tl.svg
 LevelBrief.tscn::PackedScene::3038940043993845941::1795160501::0::1::::<><><>0<>0<><>::uid://dowmdyqwyaq34::::res://assets/BriefTheme.tres<>uid://g2u1mtrcxa7c::::res://scripts/level_brief.gd<>uid://ds3ijkjw7l0jk::::res://scripts/level_diagram.gd<>uid://bjdecvckc3ddo::::res://assets/free-assets/UI assets/Vector/Grey/button_square_header_large_square_screws.svg
 level_select.tscn::PackedScene::7507188316221465942::1795163561::0::1::::<><><>0<>0<><>::res://scripts/level_select.gd<>uid://dv0ssoeunso5f::::res://UI themes/test_theme.tres<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://i2dlfqekorsi::::res://assets/main_menu_button.tres<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg
 shell_panel.tscn::PackedScene::1881377348034429987::1795202821::0::1::::<><><>0<>0<><>::uid://b65fhsw5su2rk::::res://scripts/shell_panel.gd<>uid://bb6gj2anun02x::::res://scripts/textEdit.gd<>uid://chcx4ajp56byg::::res://assets/free-assets/UI assets/Vector/Extra/panel_glass_tab_blade.svg<>uid://cp7xvgsx0vmnx::::res://assets/JetBrainsMono-Medium.ttf<>uid://dtvpccqmarr4f::::res://assets/audio/UI_Click.ogg<>uid://bagrrrgbsmar::::res://assets/shellButton.tres<>uid://bc25rop4j4x47::::res://assets/audio/hint.ogg<>uid://dv10x13w6qnli::::res://assets/free-assets/UI assets/Vector/Extra/bar_shadow_square_small_m.svg
 TurnManager.tscn::PackedScene::2098140697720063264::1795156344::0::1::::<><><>0<>0<><>::uid://dud0fxsqkwq5s::::res://scripts/turnManager.gd
-turret.tscn::PackedScene::4174705147868896446::1795101210::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd<>uid://dkb4hxpjb78um::::res://assets/audio/shoot.wav<>uid://duekibbfawgx::::res://assets/audio/Hit.wav<>uid://c82komr558htl::::res://assets/audio/move.ogg
+turret.tscn::PackedScene::4174705147868896446::1795212718::0::1::::<><><>0<>0<><>::uid://ceoa3ydesr4ja::::res://scripts/turret.gd<>uid://du200jrwk3wrn::::res://assets/free-assets/Tank assets/topdownTanks_vector.svg<>uid://c5mdy1ggsw3ww::::res://scripts/turretNameTag.gd<>uid://dkb4hxpjb78um::::res://assets/audio/shoot.wav<>uid://duekibbfawgx::::res://assets/audio/Hit.wav<>uid://c82komr558htl::::res://assets/audio/move.ogg
 ::res://scenes/levels/::1795203188
 level1.tscn::PackedScene::1739366494002559735::1795203188::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://c37qdneg8kfui::::res://scripts/worldBlueprint.gd<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
 level2.tscn::PackedScene::2693518548118918525::1795159489::0::1::::<><><>0<>0<><>::uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg<>uid://c37qdneg8kfui::::res://scripts/worldBlueprint.gd
@@ -464,12 +465,12 @@ level7.tscn::PackedScene::3849602929030113220::1795160414::0::1::::<><><>0<>0<><
 level8.tscn::PackedScene::5876677021971001376::1795159961::0::1::::<><><>0<>0<><>::uid://d22jgisw51jqj::::res://scripts/Level8_builder.gd<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
 level9.tscn::PackedScene::4901263794420022054::1795159999::0::1::::<><><>0<>0<><>::uid://cmyfoevmq4a6k::::res://scripts/level9_builder.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://bml4y6pxp7thg::::res://scripts/sceneLoaderButton.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
 level10.tscn::PackedScene::6461413948690318648::1795160468::0::1::::<><><>0<>0<><>::uid://gksh16dkrc7d::::res://scripts/level10_builder.gd<>uid://chnjvm6ieg8sa::::res://assets/world_tileset.png<>uid://ccq0k7u2nl08d::::res://scripts/cameraController.gd<>uid://b0qi1wetpdlx3::::res://scenes/turret.tscn<>uid://45mcn1y1q3tk::::res://scenes/TurnManager.tscn<>uid://bjkc5sx23fbe8::::res://scenes/LevelBrief.tscn<>uid://12malu8pk0r4::::res://scenes/shell_panel.tscn<>uid://ds3ijkjw7l0jk::::res://scripts/level_diagram.gd<>uid://ciaop1gcbtbas::::res://scenes/enemyTurret.tscn<>uid://dy1khn53tlcyg::::res://scripts/feedbackOverlay.gd<>uid://ba0y6h67jbgvj::::res://scenes/HUD.tscn<>uid://s1sn1sajl0c1::::res://assets/background.gdshader<>uid://d0xpauncou57w::::res://assets/Sprite-0007.svg
-::res://scripts/::1795209610
+::res://scripts/::1795214850
 cameraController.gd::GDScript::4947786594373317969::1794500293::0::1::::<>Camera2D<><>0<>0<><>::
 dragTurret.gd::GDScript::6206414795712165880::1793614731::0::1::::<>Control<><>0<>0<><>::
 enemyTurret.gd::GDScript::4569367469328755292::1791360562::0::1::::<>Node2D<><>0<>0<><>::
 feedbackOverlay.gd::GDScript::8898088520928335558::1795158684::0::1::::<>Control<><>0<>0<><>::
-game.gd::GDScript::7984384601004724073::1795207026::0::1::::<>Node<><>0<>0<><>::
+game.gd::GDScript::7984384601004724073::1795213614::0::1::::<>Node<><>0<>0<><>::
 HUD.gd::GDScript::4344720464373724654::1795156570::0::1::::<>Control<><>0<>0<><>::
 level3Randomizer.gd::GDScript::6526959656156096341::1794834518::0::1::::<>Node<><>0<>0<><>::
 level6_randomizer.gd::GDScript::4153605048678230831::1794913192::0::1::::<>Node<><>0<>0<><>::
@@ -480,7 +481,7 @@ level10_builder.gd::GDScript::442883659442304531::1794987653::0::1::::<>Node<><>
 level_brief.gd::GDScript::478132692092130426::1795155853::0::1::::<>VBoxContainer<><>0<>0<><>::
 level_diagram.gd::GDScript::8480966161944380408::1794583627::0::1::::<>Control<><>0<>0<><>::
 level_select.gd::GDScript::-1::1794341111::0::1::::<>Node<><>0<>0<><>::
-musicManager.gd::GDScript::5134032943328644731::1795209610::0::1::::<>Node<><>0<>0<><>::
+musicManager.gd::GDScript::5134032943328644731::1795214850::0::1::::<>Node<><>0<>0<><>::
 playerProgramBase.gd::GDScript::9077580427086486687::1794650626::0::1::::PlayerProgramBase<>RefCounted<><>0<>0<><>::
 play_button.gd::GDScript::5093299158335953166::1795121128::0::1::::<>Button<><>0<>0<><>::
 saveManager.gd::GDScript::9166728788620413384::1795207080::0::1::::SaveManager<>RefCounted<><>0<>0<><>::

@@ -30,3 +30,26 @@ func _drop_data(_at_position: Vector2, data) -> void:
 	if turret_node == null:
 		return
 	get_parent().register_turret_name(turret_node)
+
+var current_highlight := -1
+
+func highlight_line(line_num: int) -> void:
+	# Clear previous highlight
+	if current_highlight != -1:
+		set_line_background_color(current_highlight, Color(0, 0, 0, 0)) # Transparent
+		
+	# Apply new highlight (CodeEdit uses 0-based index, our code is 1-based)
+	current_highlight = line_num - 1
+	
+	if current_highlight >= 0 and current_highlight < get_line_count():
+		# A soft yellow highlight to match the "cheerful" UI theory
+		set_line_background_color(current_highlight, Color(1.0, 0.8, 0.2, 0.3)) 
+		
+		# Scroll to the line so the player can always see it
+		scroll_vertical = current_highlight * get_line_height()
+		set_caret_line(current_highlight)
+
+func clear_highlight() -> void:
+	if current_highlight != -1 and current_highlight < get_line_count():
+		set_line_background_color(current_highlight, Color(0, 0, 0, 0))
+		current_highlight = -1

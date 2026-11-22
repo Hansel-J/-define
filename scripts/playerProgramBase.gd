@@ -1,6 +1,8 @@
 extends RefCounted
 class_name PlayerProgramBase
 
+signal highlight_line(line_num: int)
+
 var turret_lookup: Dictionary = {}
 
 static var total_actions := 0

@@ -1,9 +1,8 @@
 res://scenes/game.tscn
-res://scripts/musicManager.gd
 res://assets/main_menu_button.tres
 res://UI themes/test_theme.tres
 res://assets/shellButton.tres
 res://assets/background.gdshader
-res://default_bus_layout.tres
-res://scenes/turret.tscn
-res://scripts/game.gd
+res://scripts/playerProgramBase.gd
+res://scripts/textEdit.gd
+res://scripts/shell_panel.gd

@@ -81,6 +81,7 @@ func _on_shoot_pressed() -> void:
 func _on_run_pressed() -> void:
 	$click.play()
 	# Wait one frame so the audio engine can process the sound before the heavy compilation starts
+	textEdit.clear_highlight()
 	await get_tree().process_frame
 	
 	$ErrorLabel.text = ""
@@ -180,6 +181,7 @@ func _on_run_pressed() -> void:
 	turn_manager.objectives_updated.emit()
 	
 	var program = script.new()
+	program.highlight_line.connect(textEdit.highlight_line) 
 	program_ready.emit(program)
 
 # --- #define ----------------------------------------------------------------
@@ -425,7 +427,7 @@ func _emit_player_line(lines: Array[String], map: Array[int], raw: String, playe
 	if raw.strip_edges() == "":
 		_emit(lines, map, "", player_line)
 		return
-	var text_lines := _auto_await(raw, func_names, extra_depth)
+	var text_lines := _auto_await(raw, func_names, extra_depth, player_line) 
 	for text in text_lines:
 		_emit(lines, map, text, player_line)
 
@@ -444,7 +446,7 @@ func _trim_blank_edges(items: Array) -> Array:
 ## Inserts `await` in front of turret actions and calls to the player's own
 ## functions, so each action finishes before the next line runs. Lines holding
 ## more than a single call (assignments, conditions) are left alone on purpose.
-func _auto_await(line: String, func_names: Array[String], extra_depth: int) -> Array[String]:
+func _auto_await(line: String, func_names: Array[String], extra_depth: int, player_line: int) -> Array[String]:
 	var m := _call_regex.search(line)
 	if m == null:
 		return ["\t".repeat(extra_depth) + line]
@@ -468,6 +470,7 @@ func _auto_await(line: String, func_names: Array[String], extra_depth: int) -> A
 	return [
 		total_indent + "if PlayerProgramBase.total_actions >= PlayerProgramBase.MAX_ACTIONS:",
 		total_indent + "\treturn",
+		total_indent + "highlight_line.emit(%d)" % player_line, # NEW: Inject the signal
 		total_indent + "await " + line.substr(indent.length())
 	]
 
@@ -730,7 +733,6 @@ func _on_exit_button_pressed() -> void:
 	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 
-
 func _on_reset_button_pressed() -> void:
 	$specialClick.play()
 	await get_tree().create_timer(0.1).timeout
@@ -748,7 +750,6 @@ func _on_help_dialog_visibility_changed() -> void:
 		timer.paused = true
 	else:
 		timer.paused = false
-
 
 func _on_hint_button_pressed() -> void:
 	$HintDialog.popup_centered()
