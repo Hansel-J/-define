@@ -2,10 +2,10 @@ extends Node
 
 func _ready() -> void:
 # Connect the buttons to the click sound and their actions
-	$UI/MarginContainer/HBoxContainer/statButton2.pressed.connect(_on_stats_pressed)
-	$UI/MarginContainer/HBoxContainer/Credits.pressed.connect(_on_credits_pressed)
-	$UI/MarginContainer/HBoxContainer/Tutorialbutton.pressed.connect(_on_tutorial_pressed)
-	$UI/MarginContainer/HBoxContainer/statButton2.pressed.connect(_on_settings_pressed)
+	$UI/VBoxContainer/HBoxContainer/playButton.pressed.connect(_on_stats_pressed)
+	$UI/VBoxContainer/HBoxContainer/statButton2.pressed.connect(_on_credits_pressed)
+	$UI/VBoxContainer/HBoxContainer/Tutorialbutton.pressed.connect(_on_tutorial_pressed)
+	$UI/VBoxContainer/HBoxContainer/Credits.pressed.connect(_on_settings_pressed)
 	$SettingsDialog.confirmed.connect(_on_settings_confirmed)
 	$SettingsDialog/VBoxContainer/VolumeSlider.value_changed.connect(_on_volume_changed)
 	$SettingsDialog/VBoxContainer/VolumeSlider.value = SaveManager.load_volume()

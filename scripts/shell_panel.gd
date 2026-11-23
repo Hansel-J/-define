@@ -49,6 +49,7 @@ func _ready() -> void:
 	$HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
 	$NamePromptDialog.confirmed.connect(_on_name_prompt_confirmed)
 	$HelpDialog.visibility_changed.connect(_on_help_dialog_visibility_changed)
+	var level_num = turn_manager.level_number
 	
 
 func _compile_regexes() -> void:
@@ -66,7 +67,7 @@ func _compile_regexes() -> void:
 
 func _on_move_pressed() -> void:
 	$click.play()
-	textEdit.insert_text_at_caret("subject.move(5)\n")
+	textEdit.insert_text_at_caret("subject.move(distance)\n")
 
 func _on_turn_pressed() -> void:
 	$click.play()

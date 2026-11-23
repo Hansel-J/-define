@@ -45,4 +45,15 @@ func _on_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 
 func _on_nextlvl_button_pressed() -> void:
-	pass
+	if current_level == 3:
+		_show_milestone("CHAPTER 1 COMPLETE: CONDITIONALS", 
+		"[center]You have successfully mastered [b]If-Statements[/b]!\n\nYou now understand how to make your turret make decisions based on the map.\n\n[i]Next up: You will learn how to optimize repetitive actions using Loops.[/i][/center]", next_level_path)
+	elif current_level == 6:
+		_show_milestone("CHAPTER 2 COMPLETE: LOOPS", 
+		"[center]You have successfully mastered [b]Loops[/b]!\n\nYou now understand how to repeat actions efficiently to save lines of code.\n\n[i]Next up: You will learn how to abstract complex logic using Functions.[/i][/center]", next_level_path)
+	elif current_level == 9:
+		_show_milestone("CHAPTER 3 COMPLETE: FUNCTIONS", "[center]You have successfully mastered [b]Functions[/b]!\n\nYou now understand how to create reusable modules of code.\n\n[i]Next up: The Final Test. You must combine everything you have learned.[/i][/center]", next_level_path)
+	elif current_level == 10:
+		_show_milestone("FINAL CHAPTER COMPLETE: ALGORITHMIC THINKING", 
+		"[center]You have finished the final test!\n\nYou have mastered [b]Conditionals, Loops, and Functions[/b]. You are now an official Operator!\n\nThank you for playing #define.[/center]", 
+		"res://scenes/level_select.tscn")

@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3 uid="uid://bs53eku1hhnck"]
+
+[ext_resource type="FontFile" uid="uid://dwun06v7yo3ri" path="res://assets/fonts/Montserrat-Regular.ttf" id="1_p80i2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p80i2"]
+bg_color = Color(1, 0.75686276, 0.02745098, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgoxf"]
+bg_color = Color(0.16470589, 0.4509804, 0.8352941, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbf4e"]
+
+[resource]
+Button/font_sizes/font_size = 18
+Button/fonts/font = ExtResource("1_p80i2")
+Button/styles/hover = SubResource("StyleBoxFlat_p80i2")
+Button/styles/normal = SubResource("StyleBoxFlat_lgoxf")
+Button/styles/pressed = SubResource("StyleBoxFlat_tbf4e")

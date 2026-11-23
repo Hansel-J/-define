@@ -3,6 +3,10 @@ res://assets/main_menu_button.tres
 res://UI themes/test_theme.tres
 res://assets/shellButton.tres
 res://assets/background.gdshader
-res://scripts/playerProgramBase.gd
-res://scripts/textEdit.gd
-res://scripts/shell_panel.gd
+res://assets/main.tres
+res://scripts/game.gd
+res://scenes/level_select.tscn
+res://assets/levelSelect_menu_button.tres
+res://assets/levelSelectMenu_label.tres
+res://scripts/level_select.gd
+res://scripts/sceneLoaderButton.gd
