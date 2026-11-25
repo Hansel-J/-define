@@ -253,7 +253,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("4_t7v7a")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 8
@@ -264,7 +264,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="RightDiv" type="VBoxContainer" parent="UILayer/UIRoot" unique_id=1807595744]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("8_5sfmg")]
@@ -272,7 +272,12 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1145560508]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=532479859 instance=ExtResource("3_4vryo")]
+custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "The Red Quartet"
@@ -281,15 +286,15 @@ statement = "[b]Goal:[/b] Defeat all enemy turrets.
 Enemies are placed at regular intervals along a long corridor. Writing the same instructions over and over wastes your line limit.
 
 [b]Limits:[/b] Requires a loop."
-hint = "Write the move-shoot logic once, then wrap it inside a for loop."
+hint = "Notice how the enemies are evenly spaced? You need a loop that repeats a set number of times. Try using for i in 4:"
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(532479859, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(532479859, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAAQAAgAAAADAAkAAAAQAAYAAAADAAkAAAAQAAcAAAADAAsAAAAQAAUAAAADAAsAAAAQAAkAAAADAAsAAAAQAAMAAAADAAsAAAAQAAEAAAADAAsAAAAQAAQAAAADAAkAAAAQAAIAAAADAAkAAAAQAAAAAAADAAkAAAA=")
@@ -333,6 +338,7 @@ script = ExtResource("11_t7v7a")
 rows = ["--E-E-E-E-"]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1878085274]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_5sfmg")
 anchors_preset = 15

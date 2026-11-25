@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b25u58o21eefu" path="res://scripts/HUD.gd" id="1_qpvh6"]
 [ext_resource type="Texture2D" uid="uid://neeq4gi5lcas" path="res://assets/free-assets/UI assets/Vector/Extra/panel_glass_notch_tl.svg" id="2_fls4u"]
+[ext_resource type="Theme" uid="uid://bs53eku1hhnck" path="res://assets/main.tres" id="3_1etfg"]
 
 [sub_resource type="Theme" id="Theme_fls4u"]
 
@@ -19,8 +20,9 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -287.0
-offset_bottom = 208.0
+offset_left = -450.0
+offset_top = 2.0
+offset_bottom = 210.0
 grow_horizontal = 0
 theme = SubResource("Theme_fls4u")
 texture = ExtResource("2_fls4u")
@@ -34,9 +36,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -49.0
-offset_bottom = 81.0
+offset_left = -449.0
+offset_bottom = 84.0
 grow_horizontal = 0
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 10
 
@@ -46,6 +49,7 @@ theme_override_constants/separation = 10
 
 [node name="TurnLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1693795036]
 layout_mode = 2
+theme = ExtResource("3_1etfg")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 

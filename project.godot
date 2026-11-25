@@ -23,7 +23,7 @@ MusicManager="*uid://cfe71i80sr3ln"
 
 window/size/mode=2
 window/size/resizable=false
-mouse_cursor/custom_image="uid://onhyqjewv33a"
+window/size/borderless=true
 
 [physics]
 

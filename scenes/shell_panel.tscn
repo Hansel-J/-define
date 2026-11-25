@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="5_nirx2"]
 [ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="5_yiv6t"]
 [ext_resource type="AudioStream" uid="uid://bc25rop4j4x47" path="res://assets/audio/hint.ogg" id="6_44ui5"]
+[ext_resource type="Theme" uid="uid://biapp5ncmfkck" path="res://assets/Dialog.tres" id="7_j0r65"]
 [ext_resource type="Texture2D" uid="uid://dv10x13w6qnli" path="res://assets/free-assets/UI assets/Vector/Extra/bar_shadow_square_small_m.svg" id="8_fpgns"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
@@ -14,9 +15,11 @@ base_font = ExtResource("2_usrav")
 
 [node name="ShellPanel" type="Control" unique_id=623188159]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 354.0
-offset_bottom = 648.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_usrav")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1454145520]
@@ -27,10 +30,12 @@ skew = -0.4886922
 texture = ExtResource("8_fpgns")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=134495074]
+modulate = Color(0.118, 0.161, 0.231, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_qahgs")
@@ -40,36 +45,91 @@ patch_margin_top = 35
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="TextEdit" type="CodeEdit" parent="." unique_id=1556455339]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 46.0
-offset_right = 334.0
-offset_bottom = 520.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=113862002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 48.0
+offset_right = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="TextEdit" type="CodeEdit" parent="VBoxContainer" unique_id=1556455339]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
 theme_override_fonts/font = SubResource("FontVariation_33yu1")
 script = ExtResource("2_33yu1")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1547345826]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 529.0
-offset_right = 334.0
-offset_bottom = 573.0
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1547345826]
+layout_mode = 2
+theme_override_constants/separation = 15
 
-[node name="moveTemplateButton" type="Button" parent="HBoxContainer" unique_id=801910821]
+[node name="moveTemplateButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=801910821]
+custom_minimum_size = Vector2(60, 50)
 layout_mode = 2
 theme = ExtResource("5_yiv6t")
 text = "move()"
 
-[node name="shootTemplateButton" type="Button" parent="HBoxContainer" unique_id=1326786043]
+[node name="shootTemplateButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1326786043]
+custom_minimum_size = Vector2(60, 50)
 layout_mode = 2
 theme = ExtResource("5_yiv6t")
 text = "shoot()"
 
-[node name="turnTemplateButton" type="Button" parent="HBoxContainer" unique_id=1842010619]
+[node name="turnTemplateButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1842010619]
+custom_minimum_size = Vector2(60, 50)
 layout_mode = 2
 theme = ExtResource("5_yiv6t")
 text = "turn()"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1501561871]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="resetButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=541073081]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Reset"
+
+[node name="helpButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=840853187]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Help"
+
+[node name="hintButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1180978687]
+modulate = Color(0.99999994, 0.960936, 0.7999776, 1)
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Hint"
+
+[node name="exitButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1168705905]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Exit"
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer2" unique_id=166450366]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="runButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=879138085]
+modulate = Color(0.8, 0.9019608, 1, 1)
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Run"
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1364116478]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
 
 [node name="NamePromptDialog" type="ConfirmationDialog" parent="." unique_id=925937618]
 title = "Name the Turret"
@@ -87,45 +147,10 @@ offset_right = 335.0
 offset_bottom = 519.0
 autowrap_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1501561871]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 592.0
-offset_right = 334.0
-offset_bottom = 636.0
-
-[node name="resetButton" type="Button" parent="HBoxContainer2" unique_id=541073081]
-layout_mode = 2
-theme = ExtResource("5_yiv6t")
-text = "Reset"
-
-[node name="helpButton" type="Button" parent="HBoxContainer2" unique_id=840853187]
-layout_mode = 2
-theme = ExtResource("5_yiv6t")
-text = "Help"
-
-[node name="hintButton" type="Button" parent="HBoxContainer2" unique_id=1180978687]
-layout_mode = 2
-theme = ExtResource("5_yiv6t")
-text = "Hint"
-
-[node name="exitButton" type="Button" parent="HBoxContainer2" unique_id=1168705905]
-layout_mode = 2
-theme = ExtResource("5_yiv6t")
-text = "Exit"
-
-[node name="Control" type="Control" parent="HBoxContainer2" unique_id=166450366]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="runButton" type="Button" parent="HBoxContainer2" unique_id=879138085]
-layout_mode = 2
-theme = ExtResource("5_yiv6t")
-text = "Run"
-
 [node name="HelpDialog" type="AcceptDialog" parent="." unique_id=967777143]
 title = "Available Commands"
 size = Vector2i(500, 400)
+theme = ExtResource("7_j0r65")
 
 [node name="Helptext" type="RichTextLabel" parent="HelpDialog" unique_id=2074578471]
 offset_right = 40.0
@@ -154,6 +179,7 @@ Use 'R' to reset the camera"
 [node name="HintDialog" type="AcceptDialog" parent="." unique_id=1783788705]
 title = "Hint: "
 size = Vector2i(500, 400)
+theme = ExtResource("7_j0r65")
 
 [node name="HintText" type="RichTextLabel" parent="HintDialog" unique_id=85136106]
 offset_right = 40.0
@@ -176,7 +202,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_usrav")
 text = "Shell Panel"
 
-[connection signal="pressed" from="HBoxContainer2/resetButton" to="." method="_on_reset_button_pressed"]
-[connection signal="pressed" from="HBoxContainer2/helpButton" to="." method="_on_help_button_pressed"]
-[connection signal="pressed" from="HBoxContainer2/hintButton" to="." method="_on_hint_button_pressed"]
-[connection signal="pressed" from="HBoxContainer2/exitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/resetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/helpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/hintButton" to="." method="_on_hint_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/exitButton" to="." method="_on_exit_button_pressed"]

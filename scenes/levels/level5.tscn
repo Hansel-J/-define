@@ -253,7 +253,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("4_sd6f7")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 20
@@ -264,7 +264,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="RightDiv" type="VBoxContainer" parent="UILayer/UIRoot" unique_id=1582391186]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("8_kykwg")]
@@ -272,7 +272,12 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1731183760]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("3_v0vb7")]
+custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Snake Sweep"
@@ -281,15 +286,15 @@ statement = "[b]Goal:[/b] Defeat all enemy turrets.
 The enemies are spread across a 2D grid. You need to sweep through the rows and columns systematically.
 
 [b]Limits:[/b] Requires a nested loop."
-hint = "You need to repeat a row-sweep for every row. Put a for loop inside another for loop."
+hint = "You need to repeat a row-sweep for every row. You will need to put a for loop inside another for loop."
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAAQAAgAAAADAAsAAAAQAAcAAAADAAkAAAAQAAkAAAADAAkAAAAQAAYAAAADAAsAAAAPAAcAAAADAAsAAAAOAAgAAAADAAsAAAANAAkAAAADAAsAAAAPAAkAAAADAAsAAAANAAcAAAADAAsAAAAOAAYAAAADAAsAAAAOAAkAAAADAAkAAAAPAAgAAAADAAkAAAAPAAYAAAADAAkAAAAOAAcAAAADAAkAAAANAAYAAAADAAkAAAANAAgAAAADAAkAAAA=")
@@ -340,6 +345,7 @@ script = ExtResource("11_sd6f7")
 rows = ["--E-", "E-E-", "-E-E", "-E--"]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1931978221]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_kykwg")
 anchors_preset = 15

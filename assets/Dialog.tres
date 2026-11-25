@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://biapp5ncmfkck"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8v4ci"]
+corner_radius_top_left = 15
+
+[resource]
+AcceptDialog/constants/buttons_min_height = 50
+AcceptDialog/constants/buttons_min_width = 150
+AcceptDialog/font_sizes/title_font_size = 20
+AcceptDialog/styles/embedded_border = SubResource("StyleBoxFlat_8v4ci")

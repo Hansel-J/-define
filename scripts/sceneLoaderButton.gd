@@ -14,11 +14,11 @@ func _ready() -> void:
 		if level_num >= 1 and level_num <= 3:
 			modulate = Color(0.8, 1.0, 0.8) # Chapter 1: Soft Green
 		elif level_num >= 4 and level_num <= 6:
-			modulate = Color(0.8, 0.9, 1.0) # Chapter 2: Soft Blue
+			modulate = Color("cce6ffff") # Chapter 2: Soft Blue
 		elif level_num >= 7 and level_num <= 9:
 			modulate = Color(0.9, 0.8, 1.0) # Chapter 3: Soft Purple
 		elif level_num == 10:
-			modulate = Color(1.0, 0.9, 0.5) # Chapter 4: Gold/Boss
+			modulate = Color("ffe680ff") # Chapter 4: Gold/Boss
 			
 		# Locking logic
 				# Locking logic

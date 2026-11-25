@@ -5,7 +5,7 @@ extends CodeEdit
 @export var number_color: Color = Color("f5deb3")
 @export var function_color: Color = Color("f5a9a9")
 @export var symbol_color: Color = Color("cccccc")
-@export var default_text_color: Color = Color.WHITE
+@export var default_text_color: Color = Color("f8fafc")
 
 var highlighter := CodeHighlighter.new()
 
@@ -15,6 +15,15 @@ func _ready() -> void:
 	highlighter.symbol_color = symbol_color
 	highlighter.function_color = function_color
 	add_theme_color_override("font_color", default_text_color)
+	
+	# Ensure text after a dot is readable instead of black
+	highlighter.member_variable_color = default_text_color
+	
+	# Set colors for specific syntax types
+	highlighter.number_color = number_color
+	highlighter.symbol_color = symbol_color
+	highlighter.function_color = function_color
+	
 	var keywords = ["if", "else", "elif", "for", "in", "while", "var", "func", "return", "and", "or", "not", "true", "false"]
 	for kw in keywords:
 		highlighter.add_keyword_color(kw, keyword_color)
@@ -29,7 +38,7 @@ func _drop_data(_at_position: Vector2, data) -> void:
 	var turret_node = data.get("node")
 	if turret_node == null:
 		return
-	get_parent().register_turret_name(turret_node)
+	get_parent().get_parent().register_turret_name(turret_node)
 
 var current_highlight := -1
 

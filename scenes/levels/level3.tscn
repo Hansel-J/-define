@@ -9,9 +9,15 @@
 [ext_resource type="PackedScene" uid="uid://bjkc5sx23fbe8" path="res://scenes/LevelBrief.tscn" id="4_72x3h"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="4_hadiw"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_72x3h"]
+[ext_resource type="Texture2D" uid="uid://g0s8joyx56hr" path="res://assets/free-assets/Stars assets/ranks_gold.svg" id="7_522sc"]
+[ext_resource type="Theme" uid="uid://biapp5ncmfkck" path="res://assets/Dialog.tres" id="7_a82vw"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_ah4rv"]
 [ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_ah4rv"]
 [ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_522sc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah4rv"]
+atlas = ExtResource("7_522sc")
+region = Rect2(2396.9187, 602.1579, 68.14722, 69.2121)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_f7rt6")
@@ -164,6 +170,53 @@ script = ExtResource("2_72x3h")
 
 [node name="feedbackOverlay" parent="UILayer" unique_id=1947038500 instance=ExtResource("3_wb0vq")]
 
+[node name="MilestoneDialog" type="AcceptDialog" parent="UILayer" unique_id=1541361346]
+title = "Milestone Unlocked!"
+size = Vector2i(600, 350)
+theme = ExtResource("7_a82vw")
+
+[node name="MilestoneText" type="RichTextLabel" parent="UILayer/MilestoneDialog" unique_id=558518551]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="Control" type="Control" parent="UILayer/MilestoneDialog" unique_id=414805617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/MilestoneDialog/Control" unique_id=43252156]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 30.0
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_ah4rv")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="UILayer/MilestoneDialog/Control" unique_id=1890261691]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_top = 10.0
+offset_bottom = 30.0
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_ah4rv")
+expand_mode = 1
+stretch_mode = 3
+
 [node name="UIRoot" type="HBoxContainer" parent="UILayer" unique_id=1857743119]
 custom_minimum_size = Vector2(350, 0)
 anchors_preset = 15
@@ -174,18 +227,19 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("4_hadiw")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 10
 
 [node name="MapSpacer" type="Control" parent="UILayer/UIRoot" unique_id=16904784]
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="RightDiv" type="VBoxContainer" parent="UILayer/UIRoot" unique_id=191387609]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("7_ah4rv")]
@@ -193,22 +247,29 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1062052562]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=61069454 instance=ExtResource("4_72x3h")]
+custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Fork in the Road"
 statement = "[b]Goal:[/b] Defeat the enemy turret.
 
-The enemy is hiding in one of three exits randomly. You must use your sensors to figure out which path is open before you turn."
-hint = "wall_ahead() returns true if the tile in front of you is blocked. Use it inside an if statement to decide when to turn."
+The enemy is hiding in one of three exits randomly. You must use your sensors to figure out which path is open before you turn.
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(61069454, 1066913806) index="0" unique_id=692072025]
+[b]Limits:[/b] Requires an if-statement."
+hint = "Use if A.wall_ahead(): to check if the path is blocked. If it is, use A.turn(90) to turn right or A.turn(270) to turn left."
+
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(61069454, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAAOAAQAAAADAAsAAAAMAAQAAAADAAsAAAAKAAQAAAADAAsAAAAIAAQAAAADAAsAAAAJAAQAAAADAAkAAAALAAQAAAADAAkAAAANAAQAAAADAAkAAAAPAAQAAAADAAkAAAALAAIAAAADAAkAAAALAAAAAAADAAkAAAALAAYAAAADAAkAAAALAAgAAAADAAkAAAALAAUAAAADAAsAAAALAAcAAAADAAsAAAALAAMAAAADAAsAAAALAAEAAAADAAsAAAAHAAQAAAADAAkAAAA=")
@@ -229,6 +290,7 @@ position = Vector2(480, 289)
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=990733785]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_a82vw")
 anchors_preset = 15

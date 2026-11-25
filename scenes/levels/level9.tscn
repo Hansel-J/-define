@@ -261,7 +261,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("5_eu1gj")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 20
@@ -280,7 +280,12 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control2" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1104932203]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1133225226 instance=ExtResource("4_80f0i")]
+custom_minimum_size = Vector2(450, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "3-step Plan"
@@ -289,15 +294,15 @@ statement = "[b]Goal:[/b] Defeat all enemy turrets.
 The enemies are hiding in a staircase formation. You don't know how deep the pockets go on this attempt, but all enemies share the same depth.
 
 [b]Limits:[/b] Requires a function and an if-statement."
-hint = "Use scan_enemies()[0].y to find out the exact depth of the pockets. Pass that number into a loop that turns, shoots, and turns back."
+hint = "Use scan_enemies()[0].y to find out the exact depth of the pockets. "
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1133225226, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1133225226, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_dywbp")
@@ -336,6 +341,7 @@ player_turret = NodePath("../Turret")
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1022454112]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_ace8g")
 anchors_preset = 15
@@ -349,6 +355,19 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("13_eu1gj")
 stretch_mode = 1
+
+[node name="MilestoneDialog" type="AcceptDialog" parent="." unique_id=70750641]
+title = "Milestone Unlocked!"
+size = Vector2i(600, 350)
+
+[node name="MilestoneText" type="RichTextLabel" parent="MilestoneDialog" unique_id=905792016]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+fit_content = true
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

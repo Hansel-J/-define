@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://djy71d8cj0s82"]
 
 [ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="1_6e6n4"]
+[ext_resource type="Theme" uid="uid://cystxt5p8ilhx" path="res://assets/levelSelect_menu_button.tres" id="2_xfovm"]
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="2_ylu3e"]
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="3_ylu3e"]
 [ext_resource type="AudioStream" uid="uid://bc25rop4j4x47" path="res://assets/audio/hint.ogg" id="4_vu8du"]
 
 [sub_resource type="Theme" id="Theme_dywbp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vu8du"]
+bg_color = Color(0.1173, 0.16050166, 0.23, 0.84313726)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
 
 [node name="feedbackOverlay" type="Control" unique_id=1947038500]
 visible = false
@@ -19,17 +27,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6e6n4")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=890710187]
+[node name="ModalBackground" type="Panel" parent="." unique_id=70923929]
+custom_minimum_size = Vector2(600, 400)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 142.0
-offset_bottom = -134.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_dywbp")
-color = Color(0, 0, 0, 0.33333334)
+theme_override_styles/panel = SubResource("StyleBoxFlat_vu8du")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223804887]
 layout_mode = 1
@@ -45,6 +54,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2104972521]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75686276, 0.02745098, 1)
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 
@@ -79,18 +89,24 @@ layout_mode = 2
 alignment = 1
 
 [node name="retryButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1375188811]
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("2_xfovm")
 text = "Retry"
 
 [node name="menuButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=360315665]
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("2_xfovm")
 text = "Level select"
 
 [node name="nextlvlButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1528690204]
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("2_xfovm")
 text = "Next level"
 script = ExtResource("2_ylu3e")
 target_scene_path = "res://scenes/levels/level4.tscn"

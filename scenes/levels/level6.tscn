@@ -258,7 +258,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("4_2rkt7")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 16
@@ -269,7 +269,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="RightDiv" type="VBoxContainer" parent="UILayer/UIRoot" unique_id=665697316]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("9_hseji")]
@@ -277,7 +277,12 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=15700750]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=2076156328 instance=ExtResource("4_6x3xw")]
+custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "S-Bend"
@@ -286,15 +291,15 @@ statement = "[b]Goal:[/b] Defeat all enemy turrets.
 Three straight corridors are stacked. The lengths of these corridors are randomized alongside enemy placement every attempt. A fixed-count loop will fail.
 
 [b]Limits:[/b] Requires a loop using [code]wall_ahead()[/code]."
-hint = "You can use a \"while not\" loop to keep moving and shooting until you hit the end of the corridor."
+hint = "Notice how the corridor length changes each reset? A fixed loop won't work. You need a loop that stops based on the environment (using A.wall_ahead())."
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(2076156328, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(2076156328, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_dywbp")
@@ -325,6 +330,7 @@ position = Vector2(993, 542)
 tilemap = NodePath("../levelMap/Layer0")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1666108986]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_3mgnq")
 anchors_preset = 15
@@ -338,6 +344,19 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("13_53v2u")
 stretch_mode = 1
+
+[node name="MilestoneDialog" type="AcceptDialog" parent="." unique_id=51791427]
+title = "Milestone Unlocked!"
+size = Vector2i(600, 350)
+
+[node name="MilestoneText" type="RichTextLabel" parent="MilestoneDialog" unique_id=978032077]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+fit_content = true
 
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]

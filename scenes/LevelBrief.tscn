@@ -4,23 +4,31 @@
 [ext_resource type="Script" uid="uid://g2u1mtrcxa7c" path="res://scripts/level_brief.gd" id="1_qtpnx"]
 [ext_resource type="Script" uid="uid://ds3ijkjw7l0jk" path="res://scripts/level_diagram.gd" id="2_3d1dn"]
 [ext_resource type="Texture2D" uid="uid://bjdecvckc3ddo" path="res://assets/free-assets/UI assets/Vector/Grey/button_square_header_large_square_screws.svg" id="3_giirb"]
+[ext_resource type="FontFile" uid="uid://dwun06v7yo3ri" path="res://assets/fonts/Montserrat-Regular.ttf" id="4_41uep"]
+[ext_resource type="FontFile" uid="uid://biarmpngluc8v" path="res://assets/fonts/Montserrat-Bold.ttf" id="5_fkgst"]
+[ext_resource type="FontFile" uid="uid://bpbmr01j7ng1r" path="res://assets/fonts/Montserrat-Italic.ttf" id="6_ejpeq"]
 
 [node name="LevelBrief" type="VBoxContainer" unique_id=1502207286]
 custom_minimum_size = Vector2(300, 0)
+offset_left = -100.0
 offset_right = 330.0
-offset_bottom = 71.0
+offset_bottom = 107.0
 theme = ExtResource("1_giirb")
+theme_override_constants/separation = 10
 script = ExtResource("1_qtpnx")
 
 [node name="Control" type="Control" parent="." unique_id=2123763405]
 layout_mode = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=300599609]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 4.0
-offset_right = 300.0
-offset_bottom = 394.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -450.0
+offset_top = 7.0
+offset_bottom = 646.0
+grow_horizontal = 0
 texture = ExtResource("3_giirb")
 patch_margin_left = 26
 patch_margin_top = 34
@@ -29,30 +37,40 @@ patch_margin_bottom = 26
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1706623402]
 layout_mode = 2
-theme_override_constants/margin_left = 0
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
 
-[node name="TitleLabel" type="Label" parent="MarginContainer" unique_id=1521744029]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=211985094]
 layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1521744029]
+layout_mode = 2
+size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_41uep")
 theme_override_font_sizes/font_size = 24
 text = "Title"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1066913806]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1066913806]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="StatementLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=692072025]
+[node name="StatementLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=692072025]
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_41uep")
+theme_override_fonts/bold_font = ExtResource("5_fkgst")
+theme_override_fonts/italics_font = ExtResource("6_ejpeq")
 bbcode_enabled = true
+fit_content = true
 
-[node name="Diagram" type="Control" parent="." unique_id=1408498389]
+[node name="Diagram" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1408498389]
 layout_mode = 2
 script = ExtResource("2_3d1dn")
 
-[node name="ExampleDiagram" type="Control" parent="." unique_id=1608805285]
+[node name="ExampleDiagram" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1608805285]
 layout_mode = 2
 script = ExtResource("2_3d1dn")
 
-[node name="ExampleCaption" type="Label" parent="." unique_id=585592328]
+[node name="ExampleCaption" type="Label" parent="MarginContainer/VBoxContainer" unique_id=585592328]
 layout_mode = 2

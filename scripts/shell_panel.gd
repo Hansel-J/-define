@@ -21,7 +21,7 @@ const DISALLOWED_TOP_LEVEL := [
 const ACTION_METHODS := ["move", "turn", "shoot"]
 
 @onready var turn_manager = get_tree().current_scene.find_child("TurnManager", true, false)
-@onready var textEdit = $TextEdit
+@onready var textEdit = $VBoxContainer/TextEdit
 
 @export var max_instruction_lines := 5  # 0 = unlimited, set per level
 
@@ -43,10 +43,10 @@ func _ready() -> void:
 	program_ready.connect(turn_manager._on_program_ready)
 	textEdit.text_changed.connect(_on_text_changed)
 	compile_failed.connect(_on_compile_failed)
-	$HBoxContainer2/runButton.pressed.connect(_on_run_pressed)
-	$HBoxContainer/moveTemplateButton.pressed.connect(_on_move_pressed)
-	$HBoxContainer/shootTemplateButton.pressed.connect(_on_shoot_pressed)
-	$HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
+	$VBoxContainer/HBoxContainer2/runButton.pressed.connect(_on_run_pressed)
+	$VBoxContainer/HBoxContainer/moveTemplateButton.pressed.connect(_on_move_pressed)
+	$VBoxContainer/HBoxContainer/shootTemplateButton.pressed.connect(_on_shoot_pressed)
+	$VBoxContainer/HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
 	$NamePromptDialog.confirmed.connect(_on_name_prompt_confirmed)
 	$HelpDialog.visibility_changed.connect(_on_help_dialog_visibility_changed)
 	var level_num = turn_manager.level_number

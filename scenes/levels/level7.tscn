@@ -254,7 +254,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("5_l0cwd")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 20
@@ -273,7 +273,12 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1831830260]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief2" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_v2r1a")]
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Two-thirds of a Mystery"
@@ -284,16 +289,19 @@ Your turret moves along the corridor. There are three identical pockets along th
 [b]Limits:[/b] Requires a function."
 hint = "Wrap the move-shoot-turn pattern inside a func clear_pocket(): and call it."
 
-[node name="TitleLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/MarginContainer" parent_id_path=PackedInt32Array(1502207286, 1706623402) index="0" unique_id=1521744029]
+[node name="MarginContainer" parent="UILayer/UIRoot/RightDiv/LevelBrief2" index="1" unique_id=1706623402]
+custom_minimum_size = Vector2(0, 650)
+
+[node name="TitleLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1502207286, 211985094) index="0" unique_id=1521744029]
 theme_override_font_sizes/font_size = 20
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAANAAMAAAADAAkAAAANAAUAAAADAAkAAAANAAcAAAADAAkAAAANAAkAAAADAAkAAAANAAgAAAADAAsAAAANAAYAAAADAAsAAAANAAQAAAADAAsAAAANAAoAAAADAAsAAAALAAkAAAADAAsAAAALAAcAAAADAAsAAAALAAUAAAADAAsAAAA=")
@@ -333,6 +341,7 @@ script = ExtResource("12_rge87")
 rows = ["--------", "", "  ? ? ?"]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=506945457]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_4u223")
 anchors_preset = 15

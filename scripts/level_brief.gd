@@ -7,11 +7,11 @@ extends VBoxContainer
 @export var example_caption: String = ""
 @export_multiline var hint: String = ""
 
-@onready var title_label = $MarginContainer/TitleLabel
-@onready var statement_label = $ScrollContainer/StatementLabel
-@onready var diagram_node = $Diagram
-@onready var example_node = $ExampleDiagram
-@onready var example_caption_label = $ExampleCaption
+@onready var title_label = $MarginContainer/VBoxContainer/TitleLabel
+@onready var statement_label = $MarginContainer/VBoxContainer/ScrollContainer/StatementLabel
+@onready var diagram_node = $MarginContainer/VBoxContainer/Diagram
+@onready var example_node = $MarginContainer/VBoxContainer/ExampleDiagram
+@onready var example_caption_label = $MarginContainer/VBoxContainer/ExampleCaption
 
 func _ready() -> void:
 	title_label.text = title

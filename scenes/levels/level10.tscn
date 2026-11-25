@@ -257,7 +257,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("5_1se4v")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 21
@@ -276,7 +276,12 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1134291194]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=1989310663 instance=ExtResource("4_infop")]
+custom_minimum_size = Vector2(450, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "The Spiral"
@@ -285,11 +290,10 @@ statement = "[b]Goal:[/b] Defeat all enemy turrets.
 This is the final test. The map is a big 7x7 square, and enemies are hidden along the path and in the center. You must use all your knowledge of functions, loops, and conditions to spiral inward.
 
 [b]Limits:[/b] Requires an if, loop, and function."
-hint = "The distance you walk shrinks every two turns. Use a variable inside your loop, use if i % 2 == 0 somewhere in the solution. Wrap the walking logic in a function."
+hint = "No more hints."
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(1989310663, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1989310663, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="Blueprint" type="Control" parent="UILayer" unique_id=1940161841]
 custom_minimum_size = Vector2(400, 300)
@@ -310,6 +314,7 @@ script = ExtResource("7_8kjvp")
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_dywbp")
@@ -366,6 +371,7 @@ floor_atlas_coords_a = Vector2i(3, 9)
 floor_atlas_coords_b = Vector2i(3, 11)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1411084850]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_ysxgg")
 anchors_preset = 15

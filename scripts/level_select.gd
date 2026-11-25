@@ -25,10 +25,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_back_pressed()
 
 func _on_back_pressed() -> void:
-	# Play the click sound if it exists in this scene
-	var click_sound = get_tree().current_scene.find_child("ClickSound", true, false)
-	if click_sound:
-		click_sound.play()
-		
+	$Click.play() # Play the sound directly
 	await get_tree().create_timer(0.15).timeout
 	get_tree().change_scene_to_file("res://scenes/game.tscn")

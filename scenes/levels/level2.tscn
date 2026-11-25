@@ -253,7 +253,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ShellPanel" parent="UILayer/UIRoot" unique_id=623188159 instance=ExtResource("4_oyk6k")]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 mouse_filter = 1
 max_instruction_lines = 20
@@ -264,7 +264,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="RightDiv" type="VBoxContainer" parent="UILayer/UIRoot" unique_id=557825894]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
 [node name="HUD" parent="UILayer/UIRoot/RightDiv" unique_id=1840153991 instance=ExtResource("7_hgky1")]
@@ -272,22 +272,27 @@ custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Control" type="Control" parent="UILayer/UIRoot/RightDiv" unique_id=1466971847]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=675922385 instance=ExtResource("3_oyk6k")]
+custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Row Sweep"
 statement = "[b]Goal:[/b] Defeat all enemy turrets.
 
 Enemies are scattered in a grid. You need to move forward, turn to face the enemies, shoot, and turn back."
-hint = "Turn(90) turns you right, and turn(-90) or turn(270) turns you left."
+hint = "Use A.turn(90) to face right, and A.turn(-90) to face left. Try writing A.move(), A.turn(90), A.shoot(), A.turn(-90) in sequence."
 
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/ScrollContainer" parent_id_path=PackedInt32Array(675922385, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(675922385, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
-fit_content = true
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
 
 [node name="Layer0" type="TileMapLayer" parent="levelMap" unique_id=1092771992]
+modulate = Color(0.2, 0.25490198, 0.33333334, 1)
 use_parent_material = true
 scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAAQAAgAAAADAAsAAAAQAAcAAAADAAkAAAAPAAgAAAADAAkAAAAPAAYAAAADAAkAAAAQAAUAAAADAAkAAAAPAAQAAAADAAkAAAAQAAMAAAADAAkAAAAPAAIAAAADAAkAAAAQAAEAAAADAAkAAAAPAAcAAAADAAsAAAAQAAYAAAADAAsAAAAPAAUAAAADAAsAAAAQAAQAAAADAAsAAAAPAAMAAAADAAsAAAAQAAIAAAADAAsAAAAPAAEAAAADAAsAAAA=")
@@ -322,6 +327,7 @@ script = ExtResource("11_gycjm")
 rows = ["-----E--", "---E---E"]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1620937248]
+modulate = Color(0.17254902, 0.43137255, 0.5529412, 1)
 z_index = -10
 material = SubResource("ShaderMaterial_hgky1")
 anchors_preset = 15

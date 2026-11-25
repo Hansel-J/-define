@@ -71,10 +71,10 @@ func _draw() -> void:
 			var p_br = pos + Vector2(cell_size, cell_size)
 			
 			# Draw all 4 borders for every tile
-			draw_dashed_line(pos, p_tr, Color.WHITE, 2.0, 4.0) # Top
-			draw_dashed_line(p_tr, p_br, Color.WHITE, 2.0, 4.0) # Right
-			draw_dashed_line(p_bl, p_br, Color.WHITE, 2.0, 4.0) # Bottom
-			draw_dashed_line(pos, p_bl, Color.WHITE, 2.0, 4.0) # Left
+			draw_dashed_line(pos, p_tr, Color("#94A3B8"), 2.0, 4.0) # Top
+			draw_dashed_line(p_tr, p_br, Color("#94A3B8"), 2.0, 4.0) # Right
+			draw_dashed_line(p_bl, p_br, Color("#94A3B8"), 2.0, 4.0) # Bottom
+			draw_dashed_line(pos, p_bl, Color("#94A3B8"), 2.0, 4.0) # Left
 
 	# PASS 3: Draw Text and Icons
 	for y in padded_rows.size():
@@ -85,7 +85,7 @@ func _draw() -> void:
 			if ch == '?':
 				draw_set_transform_matrix(Transform2D.IDENTITY)
 				draw_set_transform(pos + Vector2(cell_size/2.0, cell_size/2.0), -rotation, Vector2.ONE)
-				draw_string(font, Vector2(-cell_size/2.0, font_size * 0.4), "?", HORIZONTAL_ALIGNMENT_CENTER, cell_size, font_size * 1.5, Color.WHITE)
+				draw_string(font, Vector2(-cell_size/2.0, font_size * 0.4), "?", HORIZONTAL_ALIGNMENT_CENTER, cell_size, font_size * 1.5, Color("#94A3B8"))
 				draw_set_transform_matrix(Transform2D.IDENTITY)
 				
 			if ch == 'E':
@@ -99,4 +99,4 @@ func _draw() -> void:
 				elif ch == '<': dir = Vector2.LEFT
 				elif ch == '^': dir = Vector2.UP
 				elif ch == 'v': dir = Vector2.DOWN
-				draw_line(center, center + dir * (cell_size * 0.5), Color.WHITE, cell_size * 0.15)
+				draw_line(center, center + dir * (cell_size * 0.5), Color("#94A3B8"), cell_size * 0.15)
