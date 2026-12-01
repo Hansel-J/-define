@@ -286,12 +286,12 @@ custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "S-Bend"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan ketiga musuh.
 
-Three straight corridors are stacked. The lengths of these corridors are randomized alongside enemy placement every attempt. A fixed-count loop will fail.
+Tiga koridor lurus ditumpuk. Panjang koridor ini diacak setiap percobaan. Loop dengan hitungan tetap akan gagal.
 
-[b]Limits:[/b] Requires a loop using [code]wall_ahead()[/code]."
-hint = "Notice how the corridor length changes each reset? A fixed loop won't work. You need a loop that stops based on the environment (using A.wall_ahead())."
+[b]Batas:[/b] Wajib menggunakan loop yang menggunakan kondisi wall_ahead()."
+hint = "Perhatikan bagaimana panjang koridor berubah setiap kali di-reset? Loop tetap tidak akan berfungsi. Anda butuh loop yang berhenti berdasarkan lingkungan (menggunakan A.wall_ahead())."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(2076156328, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

@@ -256,12 +256,12 @@ custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Fork in the Road"
-statement = "[b]Goal:[/b] Defeat the enemy turret.
+statement = "[b]Tujuan:[/b] Kalahkan turret musuh.
 
-The enemy is hiding in one of three exits randomly. You must use your sensors to figure out which path is open before you turn.
+Musuh bersembunyi di salah satu dari tiga pintu keluar acak. Anda harus menggunakan sensor untuk mencari tahu jalur mana yang terbuka sebelum berbelok.
 
-[b]Limits:[/b] Requires an if-statement."
-hint = "Use if A.wall_ahead(): to check if the path is blocked. If it is, use A.turn(90) to turn right or A.turn(270) to turn left."
+[b]Batas:[/b] Wajib menggunakan satu if-statement."
+hint = "Gunakan if A.wall_ahead(): untuk memeriksa apakah jalur terhalang. Jika iya, gunakan A.turn(90) untuk belok kanan atau A.turn(270) untuk belok kiri."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(61069454, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

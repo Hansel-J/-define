@@ -289,12 +289,12 @@ custom_minimum_size = Vector2(450, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Row Sweep"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan keenam musuh.
 
-There are three enemy clusters, but they are spaced at random distances. A function without parameters won't work because the distance changes every time.
+Ada tiga kelompok musuh, tetapi jaraknya acak. Function tanpa parameter tidak akan berfungsi karena jaraknya berubah setiap kali.
 
-[b]Limits:[/b] Requires a function."
-hint = "Use fuctions to clear out the enemies"
+[b]Batas:[/b] Wajib menggunakan function dengan parameter."
+hint = "Gunakan fungsi untuk membersihkan musuh"
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(329467125, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

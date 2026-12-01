@@ -1,5 +1,10 @@
-Control
+Button
+HSlider
+Label
 VBoxContainer
+PanelContainer
+ColorRect
+Control
 MarginContainer
 HBoxContainer
 TextureRect
@@ -7,8 +12,3 @@ Sprite2D
 Panel
 RichTextLabel
 AcceptDialog
-Button
-ColorRect
-Label
-AudioStreamPlayer2D
-OptionButton

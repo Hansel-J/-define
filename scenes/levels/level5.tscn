@@ -281,12 +281,12 @@ custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Snake Sweep"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan semua turret musuh.
 
-The enemies are spread across a 2D grid. You need to sweep through the rows and columns systematically.
+Musuh tersebar di grid 2D. Anda perlu menyapu baris dan kolom secara sistematis.
 
-[b]Limits:[/b] Requires a nested loop."
-hint = "You need to repeat a row-sweep for every row. You will need to put a for loop inside another for loop."
+[b]Batas:[/b] Wajib menggunakan nested loop."
+hint = "Anda perlu mengulangi row-sweep untuk setiap baris. Anda perlu memasukkan for loop di dalam for loop lain."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

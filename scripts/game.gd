@@ -1,56 +1,103 @@
 extends Node
 
 func _ready() -> void:
-# Connect the buttons to the click sound and their actions
-	$UI/VBoxContainer/HBoxContainer/playButton.pressed.connect(_on_stats_pressed)
-	$UI/VBoxContainer/HBoxContainer/statButton2.pressed.connect(_on_credits_pressed)
-	$UI/VBoxContainer/HBoxContainer/Tutorialbutton.pressed.connect(_on_tutorial_pressed)
-	$UI/VBoxContainer/HBoxContainer/Credits.pressed.connect(_on_settings_pressed)
-	$SettingsDialog.confirmed.connect(_on_settings_confirmed)
-	$SettingsDialog/VBoxContainer/VolumeSlider.value_changed.connect(_on_volume_changed)
-	$SettingsDialog/VBoxContainer/VolumeSlider.value = SaveManager.load_volume()
-	_apply_volume(SaveManager.load_volume())
+	# 1. Hide all panels at the start
+	$SettingsPanel.visible = false
+	$CreditsPanel.visible = false
+	$TutorialPanel.visible = false
 	
-	var lang = SaveManager.load_language()
-	TranslationServer.set_locale(lang)
-	if lang == "id":
-		$SettingsDialog/VBoxContainer/LanguageDropdown.select(1)
-	else:
-		$SettingsDialog/VBoxContainer/LanguageDropdown.select(0)
+	# 2. Connect Main Menu Buttons
+	$UI/VBoxContainer/HBoxContainer/playButton.pressed.connect(_on_play_pressed)
+	$UI/VBoxContainer/HBoxContainer/Settings.pressed.connect(_on_settings_pressed)
+	$UI/VBoxContainer/HBoxContainer/Tutorialbutton.pressed.connect(_on_tutorial_pressed)
+	$UI/VBoxContainer/HBoxContainer/Credits.pressed.connect(_on_credits_pressed)
+	$UI/VBoxContainer/HBoxContainer/Exit.pressed.connect(_on_exit_pressed)
+	
+	# 3. Connect Close Buttons (Using clean separate functions)
+	$SettingsPanel/PanelContainer/VBoxContainer/CloseButton.pressed.connect(_on_settings_closed)
+	$CreditsPanel/PanelContainer/VBoxContainer/CloseButton.pressed.connect(_on_credits_closed)
+	$TutorialPanel/PanelContainer/VBoxContainer/CloseButton.pressed.connect(_on_tutorial_closed)
+	
+	# 4. Connect Sliders
+	$SettingsPanel/PanelContainer/VBoxContainer/MusicSlider.value_changed.connect(_on_music_volume_changed)
+	$SettingsPanel/PanelContainer/VBoxContainer/SFXSlider.value_changed.connect(_on_sfx_volume_changed)
+	
+	# 5. Load Saved Settings
+	var music_vol = SaveManager.load_music_volume()
+	var sfx_vol = SaveManager.load_sfx_volume()
+	
+	$SettingsPanel/PanelContainer/VBoxContainer/MusicSlider.value = music_vol
+	$SettingsPanel/PanelContainer/VBoxContainer/SFXSlider.value = sfx_vol
+	_apply_music_volume(music_vol)
+	_apply_sfx_volume(sfx_vol)
+	print("DEBUG: _ready() finished successfully!")
+# --- Main Menu Buttons ---
 
-func _on_stats_pressed() -> void:
+func _on_play_pressed() -> void:
 	$Click.play()
-# Add your stats logic here (e.g., opening a popup)
+	await get_tree().create_timer(0.15).timeout
+	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 
-func _on_credits_pressed() -> void:
+func _on_settings_pressed() -> void:
+	print("DEBUG: Settings button was clicked!")
 	$Click.play()
-	await get_tree().process_frame
-	$CreditsDialog.popup_centered()
+	$SettingsPanel.visible = true
+	print("DEBUG: SettingsPanel visible is now: ", $SettingsPanel.visible)
+	print("DEBUG: SettingsPanel global position is: ", $SettingsPanel.global_position)
+	print("DEBUG: SettingsPanel size is: ", $SettingsPanel.size)
 
 func _on_tutorial_pressed() -> void:
 	$Click.play()
-	await get_tree().process_frame
-	$TutorialDialog.popup_centered()
+	$TutorialPanel.visible = true
 
-func _on_settings_pressed() -> void:
+func _on_credits_pressed() -> void:
 	$Click.play()
-	await get_tree().process_frame
-	$SettingsDialog.popup_centered()
+	$CreditsPanel.visible = true
 
-func _on_volume_changed(value: float) -> void:
-	_apply_volume(value)
+func _on_exit_pressed() -> void:
+	$Click.play()
+	await get_tree().create_timer(0.15).timeout
+	get_tree().quit()
 
-func _apply_volume(value: float) -> void:
-	# Convert linear 0-1 to Decibels (Godot's audio scale)
-	AudioServer.set_bus_volume_db(0, linear_to_db(value))
-	if value == 0:
-		AudioServer.set_bus_mute(0, true)
+# --- Panel Close Buttons ---
+
+func _on_settings_closed() -> void:
+	$Click.play()
+	$SettingsPanel.visible = false
+	# Save the settings when they close the panel
+	SaveManager.save_settings(
+		$SettingsPanel/PanelContainer/VBoxContainer/MusicSlider.value, 
+		$SettingsPanel/PanelContainer/VBoxContainer/SFXSlider.value
+	)
+
+func _on_credits_closed() -> void:
+	$Click.play()
+	$CreditsPanel.visible = false
+
+func _on_tutorial_closed() -> void:
+	$Click.play()
+	$TutorialPanel.visible = false
+
+# --- Audio Logic ---
+
+func _on_music_volume_changed(value: float) -> void:
+	_apply_music_volume(value)
+
+func _on_sfx_volume_changed(value: float) -> void:
+	_apply_sfx_volume(value)
+
+func _apply_music_volume(value: float) -> void:
+	var bus_idx = AudioServer.get_bus_index("Music")
+	if value == 0.0:
+		AudioServer.set_bus_mute(bus_idx, true)
 	else:
-		AudioServer.set_bus_mute(0, false)
+		AudioServer.set_bus_mute(bus_idx, false)
+		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(value))
 
-func _on_settings_confirmed() -> void:
-	var vol = $SettingsDialog/VBoxContainer/VolumeSlider.value
-	var lang = "en" if $SettingsDialog/VBoxContainer/LanguageDropdown.selected == 0 else "id"
-	
-	SaveManager.save_settings(vol, lang)
-	TranslationServer.set_locale(lang)
+func _apply_sfx_volume(value: float) -> void:
+	var bus_idx = AudioServer.get_bus_index("SFX")
+	if value == 0.0:
+		AudioServer.set_bus_mute(bus_idx, true)
+	else:
+		AudioServer.set_bus_mute(bus_idx, false)
+		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(value))

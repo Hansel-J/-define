@@ -1,7 +1,7 @@
 extends CodeEdit
 
-@export var keyword_color: Color = Color("c9a0f5")   # pale purple
-@export var variable_color: Color = Color("89cff0")  # baby blue
+@export var keyword_color: Color = Color("c9a0f5")
+@export var variable_color: Color = Color("89cff0")
 @export var number_color: Color = Color("f5deb3")
 @export var function_color: Color = Color("f5a9a9")
 @export var symbol_color: Color = Color("cccccc")

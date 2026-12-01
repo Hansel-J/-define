@@ -282,12 +282,12 @@ custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Two-thirds of a Mystery"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan keenam musuh.
 
-Your turret moves along the corridor. There are three identical pockets along the way. To clear a pocket, your turret must step forward, turn down to shoot the enemy, and turn back to face the corridor.
+Ada dua kelompok musuh yang identik. Turret harus melangkah maju, berbelok, menembak, dan melangkah mundur.
 
-[b]Limits:[/b] Requires a function."
-hint = "Wrap the move-shoot-turn pattern inside a func clear_pocket(): and call it."
+[b]Batas:[/b] Wajib: menggunakan function"
+hint = "Bungkus pola gerak-tembak-putar di dalam clear_pocket(): func dan panggil pola itu."
 
 [node name="MarginContainer" parent="UILayer/UIRoot/RightDiv/LevelBrief2" index="1" unique_id=1706623402]
 custom_minimum_size = Vector2(0, 650)

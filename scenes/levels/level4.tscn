@@ -281,12 +281,12 @@ custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "The Red Quartet"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan semua turret musuh.
 
-Enemies are placed at regular intervals along a long corridor. Writing the same instructions over and over wastes your line limit.
+Musuh ditempatkan secara berkala di sepanjang koridor panjang. Menulis instruksi yang sama berulang kali akan menghabiskan batas baris Anda.
 
-[b]Limits:[/b] Requires a loop."
-hint = "Notice how the enemies are evenly spaced? You need a loop that repeats a set number of times. Try using for i in 4:"
+[b]Batas:[/b] Wajib menggunakan satu loop."
+hint = "Perhatikan bagaimana musuh-musuh tersebar di peta? Kamu butuh loop yang diulang sejumlah kali tertentu. Coba gunakan for i in 4:"
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(532479859, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

@@ -36,11 +36,14 @@ shape = SubResource("RectangleShape2D_ji13q")
 [node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=119825439]
 stream = ExtResource("3_748lo")
 volume_db = -1.0
+bus = &"SFX"
 
 [node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=1885993200]
 stream = ExtResource("4_u0qv4")
 volume_db = -1.0
+bus = &"SFX"
 
 [node name="move" type="AudioStreamPlayer2D" parent="." unique_id=95076466]
 stream = ExtResource("5_s24au")
 volume_db = -5.0
+bus = &"SFX"

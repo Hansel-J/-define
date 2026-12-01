@@ -52,11 +52,14 @@ script = ExtResource("3_485p4")
 [node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=1001068345]
 stream = ExtResource("4_dirdf")
 volume_db = -1.0
+bus = &"SFX"
 
 [node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=672887703]
 stream = ExtResource("5_mqfwu")
 volume_db = -1.0
+bus = &"SFX"
 
 [node name="move" type="AudioStreamPlayer2D" parent="." unique_id=1460769174]
 stream = ExtResource("6_dirdf")
 volume_db = -2.0
+bus = &"SFX"

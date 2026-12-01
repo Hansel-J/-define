@@ -206,20 +206,19 @@ custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "First Contact"
-statement = "[b]Goal:[/b] Defeat the enemy turret.
+statement = "[b]Tujuan:[/b] Kalahkan turret musuh.
 
-Your turret is at the bottom of a corridor. Move up the corridor and shoot the enemy.
+[b]1. Definisikan Turret Anda:[/b]
+Arahkan kursor ke turret biru dan klik teks [code]Drag turret[/code]. Seret ke Panel Shell di kiri dan beri nama [code]A[/code].
 
-[b]1. Define your Turret:[/b]
-Hover over the blue turret and click the [code]Drag turret[/code] text. Drag it into the Shell Panel on the left and name it whatever you like or leave it at default.
+[b]2. Tulis Kode Anda:[/b]
+Di Panel Shell, ketik:
+[code]A.move(4)[/code]
+[code]A.shoot()[/code]
 
-[b]2. Write your Code:[/b]
-In the Shell Panel, type:
-the turret name followed by .move(5) or .shoot()
-
-[b]3. Run:[/b]
-Click the [b]Run[/b] button. Watch your algorithm execute!"
-hint = "Try using the move command followed by a shoot command."
+[b]3. Jalankan:[/b]
+Klik tombol [b]Run[/b]. Lihat algoritma Anda dieksekusi!"
+hint = "Coba gunakan command move() dan shoot()"
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

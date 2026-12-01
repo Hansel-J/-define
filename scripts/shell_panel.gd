@@ -655,7 +655,7 @@ func _validate_undefined_turrets(lines: Array[String], turret_names: Array[Strin
 				var prefix := parts[0]
 				# If the prefix (e.g., "b") isn't a turret name, a function, or a built-in class
 				if prefix not in turret_names and prefix not in func_names and prefix not in ["PlayerProgramBase", "Engine", "self"]:
-					return "Line %d: Turret '%s' is not defined. Did you drag the turret to the shell panel and name it?" % [i + 1, prefix]
+					return "Baris %d: Turret '%s' belum didefinisikan. Apakah Anda sudah menyeret turret ke panel shell dan memberinya nama?" % [i + 1, prefix]
 	return ""
 
 func _validate_placeholders(lines: Array[String], turret_names: Array[String], func_names: Array[String]) -> String:
@@ -686,7 +686,7 @@ func _validate_empty_args(lines: Array[String], turret_names: Array[String]) -> 
 			
 			if match != null:
 				var method_name := match.get_string(1)
-				return "Line %d: The '%s' action requires a number inside the parentheses. Try adding a number, like %s.%s(1)." % [i + 1, method_name, t_name, method_name]
+				return "Baris %d: aksi '%s' membutuhkan angka di dalam tanda kurung. Coba tambahkan angka, seperti %s.%s(1)." % [i + 1, method_name, t_name, method_name]
 				
 	return ""
 
@@ -707,7 +707,7 @@ func _validate_method_calls(lines: Array[String], turret_names: Array[String]) -
 			for m in matches:
 				var method := m.get_string(1)
 				if method not in allowed_methods:
-					return "Line %d: the turret '%s' does not have an action called '%s'. Try 'move', 'turn', 'shoot', or 'wall_ahead'." % [i + 1, t_name, method]
+					return "Baris %d: turret '%s' tidak memiliki aksi bernama '%s'. Coba 'move', 'turn', 'shoot', atau 'wall_ahead'." % [i + 1, t_name, method]
 	return ""
 
 # --- reporting --------------------------------------------------------------

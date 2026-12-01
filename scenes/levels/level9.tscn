@@ -289,12 +289,12 @@ custom_minimum_size = Vector2(450, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "3-step Plan"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan ketiga musuh.
 
-The enemies are hiding in a staircase formation. You don't know how deep the pockets go on this attempt, but all enemies share the same depth.
+Musuh bersembunyi dalam formasi tangga. Anda tidak tahu seberapa dalam kantong pada percobaan ini, tetapi semua musuh memiliki kedalaman yang sama.
 
-[b]Limits:[/b] Requires a function and an if-statement."
-hint = "Use scan_enemies()[0].y to find out the exact depth of the pockets. "
+[b]Batas:[/b] Wajib menggunakan function dan if-statement."
+hint = "Gunakan scan_enemies().y untuk mengetahui kedalaman kantong-kantong secara tepat."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1133225226, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

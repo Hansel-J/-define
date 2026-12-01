@@ -285,12 +285,12 @@ custom_minimum_size = Vector2(450, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "The Spiral"
-statement = "[b]Goal:[/b] Defeat all enemy turrets.
+statement = "[b]Tujuan:[/b] Kalahkan keenam musuh.
 
-This is the final test. The map is a big 7x7 square, and enemies are hidden along the path and in the center. You must use all your knowledge of functions, loops, and conditions to spiral inward.
+Ini adalah ujian terakhir. Peta adalah labirin spiral, dan musuh bersembunyi di sepanjang jalur dan di tengah. Anda harus menggunakan semua pengetahuan Anda tentang fungsi, perulangan, dan kondisi untuk berputar ke dalam.
 
-[b]Limits:[/b] Requires an if, loop, and function."
-hint = "No more hints."
+[b]Batas:[/b] Wajib menggunakan if, loop, dan function."
+hint = "Tidak ada petunjuk lagi."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1989310663, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

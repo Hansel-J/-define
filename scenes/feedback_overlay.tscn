@@ -67,7 +67,7 @@ layout_mode = 2
 
 [node name="turnlabel" type="Label" parent="VBoxContainer/overlaystat/turnsStat" unique_id=92351246]
 layout_mode = 2
-text = "Turns used:"
+text = "Giliran Digunakan:"
 
 [node name="turnvalue" type="Label" parent="VBoxContainer/overlaystat/turnsStat" unique_id=1343702801]
 layout_mode = 2
@@ -78,7 +78,7 @@ layout_mode = 2
 
 [node name="linelabel" type="Label" parent="VBoxContainer/overlaystat/linesStat" unique_id=956957958]
 layout_mode = 2
-text = "Lines used:"
+text = "Baris Digunakan:"
 
 [node name="linevalue" type="Label" parent="VBoxContainer/overlaystat/linesStat" unique_id=1357818973]
 layout_mode = 2
@@ -113,9 +113,11 @@ target_scene_path = "res://scenes/levels/level4.tscn"
 
 [node name="click" type="AudioStreamPlayer2D" parent="." unique_id=208322358]
 stream = ExtResource("3_ylu3e")
+bus = &"SFX"
 
 [node name="specialClick" type="AudioStreamPlayer2D" parent="." unique_id=274622079]
 stream = ExtResource("4_vu8du")
+bus = &"SFX"
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/retryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]

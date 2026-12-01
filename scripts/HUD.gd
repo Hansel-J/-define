@@ -18,9 +18,9 @@ func _ready() -> void:
 
 func _on_turn_changed(current: int, max_turns: int) -> void:
 	if max_turns > 0:
-		turn_label.text = "Turn %d / %d" % [current, max_turns]
+		turn_label.text = "Giliran: %d / %d" % [current, max_turns]
 	else:
-		turn_label.text = "Turn %d" % current
+		turn_label.text = "Giliran: %d" % current
 
 func _on_instruction_count_changed(used: int, max_lines: int) -> void:
 	for child in pips_container.get_children():
@@ -53,19 +53,19 @@ func _build_objectives_list() -> void:
 	if turn_manager_ref.require_if_statement:
 		var if_label = Label.new()
 		if_label.name = "IfObjectiveLabel"
-		if_label.text = "- Use at least one if-statement"
+		if_label.text = "- Gunakan minimal satu if-statement"
 		if_label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(if_label)
 	if turn_manager_ref.require_loop:
 		var loop_label = Label.new()
 		loop_label.name = "LoopObjectiveLabel"
-		loop_label.text = "- Use at least one loop"
+		loop_label.text = "- Gunakan minimal satu loop"
 		loop_label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(loop_label)
 	if turn_manager_ref.require_nested_loop:
 		var nested_label = Label.new()
 		nested_label.name = "NestedLoopObjectiveLabel"
-		nested_label.text = "- Use a nested loop"
+		nested_label.text = "- Gunakan minimal satu nested loop"
 		nested_label.add_theme_color_override("font_color", Color.BLACK)
 		objectives_container.add_child(nested_label)
 
@@ -73,15 +73,15 @@ func _refresh_objectives() -> void:
 	var if_label = objectives_container.get_node_or_null("IfObjectiveLabel")
 	if if_label and turn_manager_ref.player_used_if:
 		if_label.add_theme_color_override("font_color", Color.GREEN)
-		if_label.text = "- Use at least one if-statement"
+		if_label.text = "- Gunakan minimal satu if-statement"
 	var loop_label = objectives_container.get_node_or_null("LoopObjectiveLabel")
 	if loop_label and turn_manager_ref.player_used_loop:
 		loop_label.add_theme_color_override("font_color", Color.GREEN)
-		loop_label.text = "- Use at least one loop"
+		loop_label.text = "- Gunakan minimal satu loop"
 	var nested_label = objectives_container.get_node_or_null("NestedLoopObjectiveLabel")
 	if nested_label and turn_manager_ref.player_used_nested_loop:
 		nested_label.add_theme_color_override("font_color", Color.GREEN)
-		nested_label.text = "- Use a nested loop"
+		nested_label.text = "- Gunakan minimal satu nested loop"
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(turn_manager_ref): return

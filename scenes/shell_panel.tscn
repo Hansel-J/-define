@@ -188,9 +188,11 @@ bbcode_enabled = true
 
 [node name="click" type="AudioStreamPlayer2D" parent="." unique_id=1902020593]
 stream = ExtResource("5_nirx2")
+bus = &"SFX"
 
 [node name="specialClick" type="AudioStreamPlayer2D" parent="." unique_id=2018198768]
 stream = ExtResource("6_44ui5")
+bus = &"SFX"
 
 [node name="Label" type="Label" parent="." unique_id=768126914]
 layout_mode = 0

@@ -1,4 +1,4 @@
-res://scenes/HUD.tscn
+res://scenes/game.tscn
 res://assets/main_menu_button.tres
 res://UI themes/test_theme.tres
 res://assets/levelSelect_menu_button.tres
@@ -6,9 +6,16 @@ res://assets/main.tres
 res://assets/shellButton.tres
 res://assets/Dialog.tres
 res://assets/background.gdshader
-res://scenes/levels/level3.tscn
+res://scripts/game.gd
+res://scenes/level_select.tscn
+res://scenes/HUD.tscn
+res://scripts/HUD.gd
+res://scripts/feedbackOverlay.gd
+res://scenes/shell_panel.tscn
+res://scripts/shell_panel.gd
 res://scenes/levels/level1.tscn
 res://scenes/levels/level2.tscn
+res://scenes/levels/level3.tscn
 res://scenes/levels/level4.tscn
 res://scenes/levels/level5.tscn
 res://scenes/levels/level6.tscn
@@ -16,8 +23,9 @@ res://scenes/levels/level7.tscn
 res://scenes/levels/level8.tscn
 res://scenes/levels/level9.tscn
 res://scenes/levels/level10.tscn
+res://scenes/feedback_overlay.tscn
+res://default_bus_layout.tres
+res://scripts/musicManager.gd
 res://scenes/turret.tscn
-res://scripts/turret.gd
-res://scripts/textEdit.gd
-res://scenes/LevelBrief.tscn
-res://scenes/shell_panel.tscn
+res://scenes/enemyTurret.tscn
+res://scripts/saveManager.gd

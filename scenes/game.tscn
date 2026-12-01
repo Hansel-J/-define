@@ -5,11 +5,26 @@
 [ext_resource type="Script" uid="uid://ceth5mkmw3cnm" path="res://scripts/play_button.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://ktiodv8st8vp" path="res://assets/game-logo.svg" id="5_iywne"]
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="6_u5sy4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.4509804, 0.8352941, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 15
+corner_detail = 10
 
 [node name="Game" type="Node2D" unique_id=810266438]
 script = ExtResource("1_iywne")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1182848533]
+layer = 0
 
 [node name="Background" type="ColorRect" parent="UI" unique_id=1255084132]
 z_index = -1
@@ -62,40 +77,75 @@ layout_mode = 2
 theme = ExtResource("1_lbhrr")
 theme_override_constants/line_spacing = 0
 theme_override_font_sizes/font_size = 32
-text = "Play"
+text = "Main"
 script = ExtResource("3_lnu2h")
 
-[node name="statButton2" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=527213246]
+[node name="Settings" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=694633717]
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
 theme = ExtResource("1_lbhrr")
-text = "Settings
-"
+text = "Pengaturan"
 
 [node name="Tutorialbutton" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=441375731]
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
 theme = ExtResource("1_lbhrr")
-text = "How to Play"
+text = "Cara Bermain"
 
-[node name="Credits" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=694633717]
+[node name="Credits" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=527213246]
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
 theme = ExtResource("1_lbhrr")
-text = "Credits
+text = "Kredit
+"
 
+[node name="Exit" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=1727976386]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme = ExtResource("1_lbhrr")
+text = "Keluar
 "
 
 [node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=606593151]
 stream = ExtResource("6_p57ef")
+bus = &"SFX"
 
-[node name="TutorialDialog" type="AcceptDialog" parent="." unique_id=1557248633]
-title = "How to Play"
-size = Vector2i(600, 400)
+[node name="TutorialPanel" type="Control" parent="." unique_id=1953941179]
+visible = false
+custom_minimum_size = Vector2(600, 500)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="TutorialText" type="RichTextLabel" parent="TutorialDialog" unique_id=1587289316]
+[node name="ColorRect" type="ColorRect" parent="TutorialPanel" unique_id=1964526149]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
+
+[node name="PanelContainer" type="PanelContainer" parent="TutorialPanel" unique_id=530430489]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialPanel/PanelContainer" unique_id=1085708207]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="TutorialPanel/PanelContainer/VBoxContainer" unique_id=1936888953]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_u5sy4")
+theme_override_font_sizes/font_size = 28
+text = "Tutorial:"
+horizontal_alignment = 1
+
+[node name="TutorialText" type="RichTextLabel" parent="TutorialPanel/PanelContainer/VBoxContainer" unique_id=1587289316]
+layout_mode = 2
 bbcode_enabled = true
 text = "[center][b][font_size=24]WELCOME TO #DEFINE[/font_size][/b][/center]
 
@@ -118,41 +168,99 @@ Every level has a strict line limit (the pips in the top right). If you go over 
 
 [i]Good luck.[/i]"
 
-[node name="SettingsDialog" type="AcceptDialog" parent="." unique_id=397596573]
-size = Vector2i(400, 300)
+[node name="CloseButton" type="Button" parent="TutorialPanel/PanelContainer/VBoxContainer" unique_id=960238283]
+layout_mode = 2
+text = "Tutup"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialog" unique_id=746920239]
+[node name="SettingsPanel" type="Control" parent="." unique_id=1167123893]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(600, 500)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="SettingsPanel" unique_id=177363590]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
 
-[node name="Label" type="Label" parent="SettingsDialog/VBoxContainer" unique_id=2041438754]
-layout_mode = 2
-text = "Master Volume"
-
-[node name="VolumeSlider" type="HSlider" parent="SettingsDialog/VBoxContainer" unique_id=168927076]
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-
-[node name="Label2" type="Label" parent="SettingsDialog/VBoxContainer" unique_id=1974661790]
-layout_mode = 2
-text = "Language"
-
-[node name="LanguageDropdown" type="OptionButton" parent="SettingsDialog/VBoxContainer" unique_id=177708182]
-layout_mode = 2
-item_count = 2
-popup/item_0/text = "English"
-popup/item_0/id = 0
-popup/item_1/text = "Bahasa Indonesia"
-popup/item_1/id = 1
-
-[node name="CreditsDialog" type="AcceptDialog" parent="." unique_id=145076621]
-title = "Credits"
-size = Vector2i(600, 500)
-
-[node name="CreditsText" type="RichTextLabel" parent="CreditsDialog" unique_id=626671295]
+[node name="PanelContainer" type="PanelContainer" parent="SettingsPanel" unique_id=54896921]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/PanelContainer" unique_id=780192672]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=496233918]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_u5sy4")
+theme_override_font_sizes/font_size = 28
+text = "Pengaturan"
+horizontal_alignment = 1
+
+[node name="MusicVolLabel" type="Label" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1052694750]
+layout_mode = 2
+text = "Volume musik"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1446758472]
+layout_mode = 2
+
+[node name="SFXVolLabel" type="Label" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1412067982]
+layout_mode = 2
+text = "Volume musik"
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1387337231]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=579671308]
+layout_mode = 2
+text = "Simpan & Tutup"
+
+[node name="CreditsPanel" type="Control" parent="." unique_id=763068489]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CreditsPanel" unique_id=343335063]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
+
+[node name="PanelContainer" type="PanelContainer" parent="CreditsPanel" unique_id=46146527]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsPanel/PanelContainer" unique_id=671794096]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CreditsPanel/PanelContainer/VBoxContainer" unique_id=1180822481]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_u5sy4")
+theme_override_font_sizes/font_size = 28
+text = "Kredit:
+"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="RichTextLabel" parent="CreditsPanel/PanelContainer/VBoxContainer" unique_id=626671295]
+layout_mode = 2
 bbcode_enabled = true
 text = "[center][b]Special Thanks[/b]
 All beta testers and participants who helped evaluate this game.[/center]
@@ -165,6 +273,9 @@ Music: Pixabay.com[/center]
 
 [center][font_size=12]Thank you for playing![/font_size][/center]"
 
+[node name="CloseButton" type="Button" parent="CreditsPanel/PanelContainer/VBoxContainer" unique_id=2000312360]
+layout_mode = 2
+text = "Tutup"
+
 [connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/statButton2" to="." method="_on_stat_button_2_pressed"]
-[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/Credits" to="." method="_on_stat_button_2_pressed"]
