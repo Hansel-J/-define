@@ -5,7 +5,12 @@
 [ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="2_p0wlc"]
 [ext_resource type="Theme" uid="uid://cystxt5p8ilhx" path="res://assets/levelSelect_menu_button.tres" id="3_chg43"]
 [ext_resource type="Theme" uid="uid://cf1wdds36qray" path="res://assets/levelSelectMenu_label.tres" id="3_r77uv"]
+[ext_resource type="Texture2D" uid="uid://g0s8joyx56hr" path="res://assets/free-assets/Stars assets/ranks_gold.svg" id="4_4nqmc"]
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="6_r77uv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nqmc"]
+atlas = ExtResource("4_4nqmc")
+region = Rect2(2401.987, 607.9545, 58.794678, 56.03894)
 
 [node name="LevelSelect" type="Node" unique_id=276795798]
 script = ExtResource("1_2epne")
@@ -38,11 +43,21 @@ theme = ExtResource("1_3shnc")
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1377117970]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=2018560479]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer" unique_id=1377117970]
 layout_mode = 2
 theme = ExtResource("3_r77uv")
 text = "CHAPTER 1: PERCABANGAN"
 horizontal_alignment = 1
+
+[node name="Star1" type="TextureRect" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer" unique_id=1467787958]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = SubResource("AtlasTexture_4nqmc")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Chapter1row" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1130948686]
 layout_mode = 2
@@ -76,11 +91,21 @@ target_scene_path = "res://scenes/levels/level3.tscn"
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=330447200]
+[node name="HBoxContainer4" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1218612488]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer4" unique_id=330447200]
 layout_mode = 2
 theme = ExtResource("3_r77uv")
 text = "CHAPTER 2: PERULANGAN"
 horizontal_alignment = 1
+
+[node name="Star2" type="TextureRect" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer4" unique_id=1487711441]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = SubResource("AtlasTexture_4nqmc")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Chapter2" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1811480]
 layout_mode = 2
@@ -114,11 +139,21 @@ target_scene_path = "res://scenes/levels/level6.tscn"
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1463078870]
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=704993398]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer3" unique_id=1463078870]
 layout_mode = 2
 theme = ExtResource("3_r77uv")
 text = "CHAPTER 3: ABSTRAKSI"
 horizontal_alignment = 1
+
+[node name="Star3" type="TextureRect" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer3" unique_id=106965002]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = SubResource("AtlasTexture_4nqmc")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Chapter3" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1516958216]
 layout_mode = 2
@@ -152,11 +187,21 @@ target_scene_path = "res://scenes/levels/level9.tscn"
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=28547829]
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=1707328210]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer2" unique_id=28547829]
 layout_mode = 2
 theme = ExtResource("3_r77uv")
 text = "CHAPTER 4: UJIAN AKHIR"
 horizontal_alignment = 1
+
+[node name="Star4" type="TextureRect" parent="UI/CenterContainer/PanelContainer/ChapterList/HBoxContainer2" unique_id=1320385738]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = SubResource("AtlasTexture_4nqmc")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Chapter4" type="HBoxContainer" parent="UI/CenterContainer/PanelContainer/ChapterList" unique_id=37237404]
 layout_mode = 2

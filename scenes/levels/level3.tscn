@@ -7,17 +7,26 @@
 [ext_resource type="PackedScene" uid="uid://45mcn1y1q3tk" path="res://scenes/TurnManager.tscn" id="3_7eb4w"]
 [ext_resource type="PackedScene" uid="uid://djy71d8cj0s82" path="res://scenes/feedback_overlay.tscn" id="3_wb0vq"]
 [ext_resource type="PackedScene" uid="uid://bjkc5sx23fbe8" path="res://scenes/LevelBrief.tscn" id="4_72x3h"]
+[ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="4_522sc"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="4_hadiw"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_72x3h"]
-[ext_resource type="Texture2D" uid="uid://g0s8joyx56hr" path="res://assets/free-assets/Stars assets/ranks_gold.svg" id="7_522sc"]
-[ext_resource type="Theme" uid="uid://biapp5ncmfkck" path="res://assets/Dialog.tres" id="7_a82vw"]
+[ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="5_a82vw"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_ah4rv"]
 [ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_ah4rv"]
 [ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_522sc"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ah4rv"]
-atlas = ExtResource("7_522sc")
-region = Rect2(2396.9187, 602.1579, 68.14722, 69.2121)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t14x3"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.4509804, 0.8352941, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_f7rt6")
@@ -170,52 +179,63 @@ script = ExtResource("2_72x3h")
 
 [node name="feedbackOverlay" parent="UILayer" unique_id=1947038500 instance=ExtResource("3_wb0vq")]
 
-[node name="MilestoneDialog" type="AcceptDialog" parent="UILayer" unique_id=1541361346]
-title = "Milestone Unlocked!"
-size = Vector2i(600, 350)
-theme = ExtResource("7_a82vw")
-
-[node name="MilestoneText" type="RichTextLabel" parent="UILayer/MilestoneDialog" unique_id=558518551]
+[node name="MilestonePanel" type="Control" parent="UILayer/feedbackOverlay" unique_id=1063225574]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UILayer/feedbackOverlay/MilestonePanel" unique_id=1741131340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="UILayer/feedbackOverlay/MilestonePanel" unique_id=1340294870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer" unique_id=127303264]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t14x3")
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer" unique_id=959154181]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer" unique_id=1335356974]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=97903852]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_522sc")
+theme_override_font_sizes/font_size = 28
+text = "Bab Selesai"
+
+[node name="MilestoneText" type="RichTextLabel" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1970033320]
+layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
-fit_content = true
 
-[node name="Control" type="Control" parent="UILayer/MilestoneDialog" unique_id=414805617]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="UILayer/MilestoneDialog/Control" unique_id=43252156]
-layout_mode = 1
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 40.0
-offset_bottom = 30.0
-scale = Vector2(0.5, 0.5)
-texture = SubResource("AtlasTexture_ah4rv")
-expand_mode = 1
-stretch_mode = 3
-
-[node name="TextureRect2" type="TextureRect" parent="UILayer/MilestoneDialog/Control" unique_id=1890261691]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -20.0
-offset_top = 10.0
-offset_bottom = 30.0
-grow_horizontal = 0
-scale = Vector2(0.5, 0.5)
-texture = SubResource("AtlasTexture_ah4rv")
-expand_mode = 1
-stretch_mode = 3
+[node name="CloseButton" type="Button" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1613905555]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("5_a82vw")
+text = "Ok"
 
 [node name="UIRoot" type="HBoxContainer" parent="UILayer" unique_id=1857743119]
 custom_minimum_size = Vector2(350, 0)

@@ -4,6 +4,16 @@ const SaveManager = preload("res://scripts/saveManager.gd")
 
 func _ready() -> void:
 	$UI/Button.pressed.connect(_on_back_pressed)
+	_update_star("Star1", 1)
+	_update_star("Star2", 2)
+	_update_star("Star3", 3)
+	_update_star("Star4", 4)
+
+func _update_star(star_name: String, chapter_num: int) -> void:
+	var star = find_child(star_name, true, false)
+	if star:
+		# Show the star only if the chapter is completed
+		star.visible = SaveManager.is_chapter_completed(chapter_num)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.ctrl_pressed and event.shift_pressed:

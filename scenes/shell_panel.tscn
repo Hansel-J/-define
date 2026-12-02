@@ -7,11 +7,24 @@
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="5_nirx2"]
 [ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="5_yiv6t"]
 [ext_resource type="AudioStream" uid="uid://bc25rop4j4x47" path="res://assets/audio/hint.ogg" id="6_44ui5"]
-[ext_resource type="Theme" uid="uid://biapp5ncmfkck" path="res://assets/Dialog.tres" id="7_j0r65"]
+[ext_resource type="FontFile" uid="uid://dwun06v7yo3ri" path="res://assets/fonts/Montserrat-Regular.ttf" id="6_j0r65"]
 [ext_resource type="Texture2D" uid="uid://dv10x13w6qnli" path="res://assets/free-assets/UI assets/Vector/Extra/bar_shadow_square_small_m.svg" id="8_fpgns"]
 
 [sub_resource type="FontVariation" id="FontVariation_33yu1"]
 base_font = ExtResource("2_usrav")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0r65"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.4509804, 0.8352941, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
 
 [node name="ShellPanel" type="Control" unique_id=623188159]
 layout_mode = 3
@@ -64,6 +77,13 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
 theme_override_fonts/font = SubResource("FontVariation_33yu1")
 script = ExtResource("2_33yu1")
+
+[node name="ErrorLabel" type="Label" parent="VBoxContainer" unique_id=152260116]
+custom_minimum_size = Vector2(450, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_j0r65")
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1547345826]
 layout_mode = 2
@@ -139,22 +159,48 @@ size = Vector2i(250, 100)
 offset_right = 68.5
 offset_bottom = 31.0
 
-[node name="ErrorLabel" type="Label" parent="." unique_id=152260116]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 433.0
-offset_right = 335.0
-offset_bottom = 519.0
-autowrap_mode = 2
+[node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=2015095540]
 
-[node name="HelpDialog" type="AcceptDialog" parent="." unique_id=967777143]
-title = "Available Commands"
-size = Vector2i(500, 400)
-theme = ExtResource("7_j0r65")
+[node name="HelpPanel" type="Control" parent="OverlayLayer" unique_id=44441694]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 43.0
+offset_top = 4.0
+offset_right = 43.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Helptext" type="RichTextLabel" parent="HelpDialog" unique_id=2074578471]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CenterContainer" type="CenterContainer" parent="OverlayLayer/HelpPanel" unique_id=2057220811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="OverlayLayer/HelpPanel/CenterContainer" unique_id=549416860]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j0r65")
+
+[node name="MarginContainer" type="MarginContainer" parent="OverlayLayer/HelpPanel/CenterContainer/PanelContainer" unique_id=1914984673]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OverlayLayer/HelpPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=839008]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Helptext" type="RichTextLabel" parent="OverlayLayer/HelpPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2074578471]
+layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
 text = "[b]Turret Commands:[/b]
 [code]A.move(steps)[/code] - Moves the turret forward.
@@ -176,15 +222,57 @@ Hold right-click or middle-click on the map and drag to start moving it
 Use scroll mouse to zoom-in or zoom-out
 Use 'R' to reset the camera"
 
-[node name="HintDialog" type="AcceptDialog" parent="." unique_id=1783788705]
-title = "Hint: "
-size = Vector2i(500, 400)
-theme = ExtResource("7_j0r65")
+[node name="CloseButton" type="Button" parent="OverlayLayer/HelpPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=770688791]
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Ok"
 
-[node name="HintText" type="RichTextLabel" parent="HintDialog" unique_id=85136106]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="HintPanel" type="Control" parent="OverlayLayer" unique_id=431028953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 86.0
+offset_top = 8.0
+offset_right = 86.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="OverlayLayer/HintPanel" unique_id=1098558150]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="OverlayLayer/HintPanel/CenterContainer" unique_id=1250906540]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j0r65")
+
+[node name="MarginContainer" type="MarginContainer" parent="OverlayLayer/HintPanel/CenterContainer/PanelContainer" unique_id=1831889190]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=1340727388]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HintText" type="RichTextLabel" parent="OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=85136106]
+layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
+
+[node name="CloseButton" type="Button" parent="OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=254422863]
+layout_mode = 2
+theme = ExtResource("5_yiv6t")
+text = "Ok"
 
 [node name="click" type="AudioStreamPlayer2D" parent="." unique_id=1902020593]
 stream = ExtResource("5_nirx2")

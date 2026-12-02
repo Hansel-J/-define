@@ -14,23 +14,23 @@ func _ready() -> void:
 	$UI/VBoxContainer/HBoxContainer/Exit.pressed.connect(_on_exit_pressed)
 	
 	# 3. Connect Close Buttons (Using clean separate functions)
-	$SettingsPanel/PanelContainer/VBoxContainer/CloseButton.pressed.connect(_on_settings_closed)
-	$CreditsPanel/PanelContainer/VBoxContainer/CloseButton.pressed.connect(_on_credits_closed)
-	$TutorialPanel/PanelContainer/VBoxContainer/CloseButton.pressed.connect(_on_tutorial_closed)
+	$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseButton.pressed.connect(_on_settings_closed)
+	$CreditsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseButton.pressed.connect(_on_credits_closed)
+	$TutorialPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseButton.pressed.connect(_on_tutorial_closed)
 	
 	# 4. Connect Sliders
-	$SettingsPanel/PanelContainer/VBoxContainer/MusicSlider.value_changed.connect(_on_music_volume_changed)
-	$SettingsPanel/PanelContainer/VBoxContainer/SFXSlider.value_changed.connect(_on_sfx_volume_changed)
+	$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MusicSlider.value_changed.connect(_on_music_volume_changed)
+	$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SFXSlider.value_changed.connect(_on_sfx_volume_changed)
 	
 	# 5. Load Saved Settings
 	var music_vol = SaveManager.load_music_volume()
 	var sfx_vol = SaveManager.load_sfx_volume()
 	
-	$SettingsPanel/PanelContainer/VBoxContainer/MusicSlider.value = music_vol
-	$SettingsPanel/PanelContainer/VBoxContainer/SFXSlider.value = sfx_vol
+	$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MusicSlider.value = music_vol
+	$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SFXSlider.value = sfx_vol
 	_apply_music_volume(music_vol)
 	_apply_sfx_volume(sfx_vol)
-	print("DEBUG: _ready() finished successfully!")
+	#print("DEBUG: _ready() finished successfully!")
 # --- Main Menu Buttons ---
 
 func _on_play_pressed() -> void:
@@ -42,9 +42,9 @@ func _on_settings_pressed() -> void:
 	print("DEBUG: Settings button was clicked!")
 	$Click.play()
 	$SettingsPanel.visible = true
-	print("DEBUG: SettingsPanel visible is now: ", $SettingsPanel.visible)
-	print("DEBUG: SettingsPanel global position is: ", $SettingsPanel.global_position)
-	print("DEBUG: SettingsPanel size is: ", $SettingsPanel.size)
+	#print("DEBUG: SettingsPanel visible is now: ", $SettingsPanel.visible)
+	#print("DEBUG: SettingsPanel global position is: ", $SettingsPanel.global_position)
+	#print("DEBUG: SettingsPanel size is: ", $SettingsPanel.size)
 
 func _on_tutorial_pressed() -> void:
 	$Click.play()
@@ -66,8 +66,8 @@ func _on_settings_closed() -> void:
 	$SettingsPanel.visible = false
 	# Save the settings when they close the panel
 	SaveManager.save_settings(
-		$SettingsPanel/PanelContainer/VBoxContainer/MusicSlider.value, 
-		$SettingsPanel/PanelContainer/VBoxContainer/SFXSlider.value
+		$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MusicSlider.value, 
+		$SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SFXSlider.value
 	)
 
 func _on_credits_closed() -> void:
@@ -88,16 +88,21 @@ func _on_sfx_volume_changed(value: float) -> void:
 
 func _apply_music_volume(value: float) -> void:
 	var bus_idx = AudioServer.get_bus_index("Music")
-	if value == 0.0:
+	if value <= 0.01:
 		AudioServer.set_bus_mute(bus_idx, true)
 	else:
 		AudioServer.set_bus_mute(bus_idx, false)
-		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(value))
+		# Map slider 0-1 to a safe dB range (-40dB to -12dB)
+		# Using a squared value makes the slider feel more natural
+		var db = lerpf(-40.0, -12.0, value * value) 
+		AudioServer.set_bus_volume_db(bus_idx, db)
 
 func _apply_sfx_volume(value: float) -> void:
 	var bus_idx = AudioServer.get_bus_index("SFX")
-	if value == 0.0:
+	if value <= 0.01:
 		AudioServer.set_bus_mute(bus_idx, true)
 	else:
 		AudioServer.set_bus_mute(bus_idx, false)
-		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(value))
+		# SFX can be slightly louder, so map to -40dB to -6dB
+		var db = lerpf(-40.0, -6.0, value * value)
+		AudioServer.set_bus_volume_db(bus_idx, db)

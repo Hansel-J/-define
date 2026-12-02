@@ -2,19 +2,31 @@
 
 [ext_resource type="Texture2D" uid="uid://chnjvm6ieg8sa" path="res://assets/world_tileset.png" id="1_dj4wq"]
 [ext_resource type="Script" uid="uid://ccq0k7u2nl08d" path="res://scripts/cameraController.gd" id="1_oyk6k"]
+[ext_resource type="PackedScene" uid="uid://djy71d8cj0s82" path="res://scenes/feedback_overlay.tscn" id="2_8i1lk"]
 [ext_resource type="PackedScene" uid="uid://b0qi1wetpdlx3" path="res://scenes/turret.tscn" id="2_k0mew"]
 [ext_resource type="PackedScene" uid="uid://45mcn1y1q3tk" path="res://scenes/TurnManager.tscn" id="3_b0vvs"]
+[ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="3_b4tpv"]
 [ext_resource type="PackedScene" uid="uid://bjkc5sx23fbe8" path="res://scenes/LevelBrief.tscn" id="3_oyk6k"]
+[ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="4_hkuam"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="4_oyk6k"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_gycjm"]
-[ext_resource type="Script" uid="uid://dy1khn53tlcyg" path="res://scripts/feedbackOverlay.gd" id="6_8i1lk"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="7_hgky1"]
-[ext_resource type="Script" uid="uid://bml4y6pxp7thg" path="res://scripts/sceneLoaderButton.gd" id="7_k0mew"]
 [ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="8_hgky1"]
 [ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="9_b4tpv"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_gycjm"]
 
-[sub_resource type="Theme" id="Theme_dywbp"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3b2k"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.4509804, 0.8352941, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2r1tl"]
 texture = ExtResource("1_dj4wq")
@@ -155,93 +167,65 @@ script = ExtResource("1_oyk6k")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1732846036]
 
-[node name="feedbackOverlay" type="Control" parent="UILayer" unique_id=598314725]
-visible = false
-z_index = 5
-z_as_relative = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("6_8i1lk")
+[node name="feedbackOverlay" parent="UILayer" unique_id=1947038500 instance=ExtResource("2_8i1lk")]
 
-[node name="ColorRect" type="ColorRect" parent="UILayer/feedbackOverlay" unique_id=1072780030]
+[node name="MilestonePanel" type="Control" parent="UILayer/feedbackOverlay" unique_id=1726579847]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 142.0
-offset_bottom = -134.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_dywbp")
-color = Color(0, 0, 0, 0.33333334)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/feedbackOverlay" unique_id=140004524]
+[node name="ColorRect" type="ColorRect" parent="UILayer/feedbackOverlay/MilestonePanel" unique_id=514586057]
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -29.0
-offset_bottom = 29.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
+color = Color(0, 0, 0, 0.6)
 
-[node name="Label" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=1855889269]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
+[node name="CenterContainer" type="CenterContainer" parent="UILayer/feedbackOverlay/MilestonePanel" unique_id=780909215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="overlaystat" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=266584898]
+[node name="PanelContainer" type="PanelContainer" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer" unique_id=2146350638]
+custom_minimum_size = Vector2(500, 400)
 layout_mode = 2
-alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3b2k")
 
-[node name="turnsStat" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat" unique_id=1989981401]
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer" unique_id=2088663971]
 layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
-[node name="turnlabel" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/turnsStat" unique_id=1308577348]
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer" unique_id=2024963624]
 layout_mode = 2
-text = "Turns used:"
+theme_override_constants/separation = 20
 
-[node name="turnvalue" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/turnsStat" unique_id=341651390]
+[node name="TitleLabel" type="Label" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=4831883]
 layout_mode = 2
-text = "0/0"
+theme_override_fonts/font = ExtResource("3_b4tpv")
+theme_override_font_sizes/font_size = 28
+text = "Bab Selesai"
 
-[node name="linesStat" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat" unique_id=1544967629]
+[node name="MilestoneText" type="RichTextLabel" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1381391965]
 layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
 
-[node name="linelabel" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/linesStat" unique_id=211506489]
+[node name="CloseButton" type="Button" parent="UILayer/feedbackOverlay/MilestonePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1125038783]
+custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
-text = "Lines used:"
-
-[node name="linevalue" type="Label" parent="UILayer/feedbackOverlay/VBoxContainer/overlaystat/linesStat" unique_id=1025035344]
-layout_mode = 2
-text = "0/0"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/feedbackOverlay/VBoxContainer" unique_id=294923994]
-layout_mode = 2
-alignment = 1
-
-[node name="retryButton" type="Button" parent="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1757266714]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Retry"
-
-[node name="menuButton" type="Button" parent="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1948518300]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Level select"
-
-[node name="nextlvlButton" type="Button" parent="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer" unique_id=1562470645]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Next level"
-script = ExtResource("7_k0mew")
-target_scene_path = "res://scenes/levels/level3.tscn"
+theme = ExtResource("4_hkuam")
+text = "Ok"
 
 [node name="UIRoot" type="HBoxContainer" parent="UILayer" unique_id=1239997861]
 custom_minimum_size = Vector2(350, 0)
@@ -341,10 +325,5 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("9_b4tpv")
 stretch_mode = 1
-
-[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/retryButton" to="UILayer/feedbackOverlay" method="_on_retry_button_pressed"]
-[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/menuButton" to="UILayer/feedbackOverlay" method="_on_menu_button_pressed"]
-[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="UILayer/feedbackOverlay" method="_on_nextlvl_button_pressed"]
-[connection signal="pressed" from="UILayer/feedbackOverlay/VBoxContainer/HBoxContainer/nextlvlButton" to="Turret" method="_on_nextlvl_button_pressed"]
 
 [editable path="UILayer/UIRoot/RightDiv/LevelBrief"]

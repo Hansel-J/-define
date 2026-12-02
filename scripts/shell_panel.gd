@@ -48,7 +48,20 @@ func _ready() -> void:
 	$VBoxContainer/HBoxContainer/shootTemplateButton.pressed.connect(_on_shoot_pressed)
 	$VBoxContainer/HBoxContainer/turnTemplateButton.pressed.connect(_on_turn_pressed)
 	$NamePromptDialog.confirmed.connect(_on_name_prompt_confirmed)
-	$HelpDialog.visibility_changed.connect(_on_help_dialog_visibility_changed)
+	
+	$VBoxContainer/HBoxContainer2/helpButton.pressed.connect(_on_help_button_pressed)
+	$VBoxContainer/HBoxContainer2/hintButton.pressed.connect(_on_hint_button_pressed)
+	$OverlayLayer/HelpPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseButton.pressed.connect(_on_help_panel_closed)
+	$OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseButton.pressed.connect(_on_hint_panel_closed)
+	
+	# Hide them on start
+	$OverlayLayer/HelpPanel.visible = false
+	$OverlayLayer/HintPanel.visible = false
+	
+	# Connect visibility changed to pause the timer
+	$OverlayLayer/HelpPanel.visibility_changed.connect(_on_panel_visibility_changed)
+	$OverlayLayer/HintPanel.visibility_changed.connect(_on_panel_visibility_changed)
+	
 	var level_num = turn_manager.level_number
 	
 
@@ -85,8 +98,8 @@ func _on_run_pressed() -> void:
 	textEdit.clear_highlight()
 	await get_tree().process_frame
 	
-	$ErrorLabel.text = ""
-	$ErrorLabel.visible = false
+	$VBoxContainer/ErrorLabel.text = ""
+	$VBoxContainer/ErrorLabel.visible = false
 	turn_manager.get_node("Timer").stop()
 
 	var used_lines := _count_active_lines()
@@ -217,8 +230,8 @@ func _count_active_lines() -> int:
 
 func _on_text_changed() -> void:
 	instruction_count_changed.emit(total_lines_used + _count_active_lines(), max_instruction_lines)
-	$ErrorLabel.text = ""
-	$ErrorLabel.visible = false
+	$VBoxContainer/ErrorLabel.text = ""
+	$VBoxContainer/ErrorLabel.visible = false
 
 # --- indentation ------------------------------------------------------------
 #
@@ -639,8 +652,8 @@ func _validate_while_loops(lines: Array[String]) -> String:
 	return ""
 
 func _on_compile_failed(detail: String) -> void:
-	$ErrorLabel.text = detail
-	$ErrorLabel.visible = true
+	$VBoxContainer/ErrorLabel.text = detail
+	$VBoxContainer/ErrorLabel.visible = true
 
 func _validate_undefined_turrets(lines: Array[String], turret_names: Array[String], func_names: Array[String]) -> String:
 	for i in lines.size():
@@ -723,12 +736,6 @@ func _report_error(message: String) -> void:
 func _report_compile_failure(code_lines: Array[String]) -> void:
 	_report_error("Your program did not compile. Recheck your spelling, incorrect indentation, or syntax errors.")
 
-
-func _on_help_button_pressed() -> void:
-	$HelpDialog.popup_centered()
-	$specialClick.play()
-
-
 func _on_exit_button_pressed() -> void:
 	$click.play()
 	await get_tree().create_timer(0.1).timeout
@@ -739,19 +746,36 @@ func _on_reset_button_pressed() -> void:
 	await get_tree().create_timer(0.1).timeout
 	get_tree().reload_current_scene()
 
-func _on_help_dialog_visibility_changed() -> void:
-	# Safety check to ensure the turn_manager exists
-	if not turn_manager: return
+func _on_help_button_pressed() -> void:
+	$specialClick.play()
+	$OverlayLayer/HelpPanel.visible = true
+
+func _on_hint_button_pressed() -> void:
+	$specialClick.play()
 	
+	var brief = get_tree().current_scene.find_child("LevelBrief", true, false)
+	if brief and brief.hint != "":
+		var hint_label = $OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HintText
+		if hint_label:
+			hint_label.text = brief.hint
+			
+	$OverlayLayer/HintPanel.visible = true
+
+func _on_help_panel_closed() -> void:
+	$click.play()
+	$OverlayLayer/HelpPanel.visible = false
+
+func _on_hint_panel_closed() -> void:
+	$click.play()
+	$OverlayLayer/HintPanel.visible = false
+
+func _on_panel_visibility_changed() -> void:
+	if not turn_manager: return
 	var timer = turn_manager.get_node("Timer")
 	if not timer: return
 	
-	# If the help dialog is visible, pause the timer. Otherwise, resume it.
-	if $HelpDialog.visible:
+	# Pause the timer if EITHER panel is visible
+	if $OverlayLayer/HelpPanel.visible or $OverlayLayer/HintPanel.visible:
 		timer.paused = true
 	else:
 		timer.paused = false
-
-func _on_hint_button_pressed() -> void:
-	$HintDialog.popup_centered()
-	$specialClick.play()

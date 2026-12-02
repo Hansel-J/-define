@@ -30,8 +30,8 @@ static func save_settings(music_vol: float, sfx_vol: float) -> void:
 static func load_music_volume() -> float:
 	var config = ConfigFile.new()
 	if config.load(save_path) == OK:
-		return config.get_value("settings", "music_volume", 0.8) # Default 80%
-	return 0.8
+		return config.get_value("settings", "music_volume", 1.0) # Default 100%
+	return 1.0
 
 static func load_sfx_volume() -> float:
 	var config = ConfigFile.new()
@@ -44,3 +44,15 @@ static func load_language() -> String:
 	if config.load(save_path) == OK:
 		return config.get_value("settings", "language", "en")
 	return "en"
+
+static func save_chapter_completed(chapter_num: int) -> void:
+	var config = ConfigFile.new()
+	config.load(save_path)
+	config.set_value("progress", "chapter_%d_completed" % chapter_num, true)
+	config.save(save_path)
+
+static func is_chapter_completed(chapter_num: int) -> bool:
+	var config = ConfigFile.new()
+	if config.load(save_path) == OK:
+		return config.get_value("progress", "chapter_%d_completed" % chapter_num, false)
+	return false

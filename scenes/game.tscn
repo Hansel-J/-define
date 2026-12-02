@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://ktiodv8st8vp" path="res://assets/game-logo.svg" id="5_iywne"]
 [ext_resource type="AudioStream" uid="uid://dtvpccqmarr4f" path="res://assets/audio/UI_Click.ogg" id="6_p57ef"]
 [ext_resource type="FontFile" uid="uid://cp7xvgsx0vmnx" path="res://assets/JetBrainsMono-Medium.ttf" id="6_u5sy4"]
+[ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="7_u5sy4"]
+[ext_resource type="FontFile" uid="uid://dwun06v7yo3ri" path="res://assets/fonts/Montserrat-Regular.ttf" id="7_vtaks"]
+[ext_resource type="FontFile" uid="uid://biarmpngluc8v" path="res://assets/fonts/Montserrat-Bold.ttf" id="8_kvpfn"]
+[ext_resource type="FontFile" uid="uid://bpbmr01j7ng1r" path="res://assets/fonts/Montserrat-Italic.ttf" id="9_dinhu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
 bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
@@ -16,15 +20,22 @@ border_width_bottom = 2
 border_color = Color(0.16470589, 0.4509804, 0.8352941, 1)
 corner_radius_top_left = 15
 corner_radius_top_right = 15
-corner_radius_bottom_right = 5
+corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 corner_detail = 10
 
-[node name="Game" type="Node2D" unique_id=810266438]
+[node name="Game" type="Control" unique_id=112121484]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_iywne")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1182848533]
-layer = 0
+layer = -1
 
 [node name="Background" type="ColorRect" parent="UI" unique_id=1255084132]
 z_index = -1
@@ -112,146 +123,209 @@ bus = &"SFX"
 
 [node name="TutorialPanel" type="Control" parent="." unique_id=1953941179]
 visible = false
-custom_minimum_size = Vector2(600, 500)
-layout_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="TutorialPanel" unique_id=1964526149]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
+
+[node name="CenterContainer" type="CenterContainer" parent="TutorialPanel" unique_id=921693411]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="TutorialPanel" unique_id=1964526149]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
-
-[node name="PanelContainer" type="PanelContainer" parent="TutorialPanel" unique_id=530430489]
-custom_minimum_size = Vector2(500, 400)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PanelContainer" type="PanelContainer" parent="TutorialPanel/CenterContainer" unique_id=530430489]
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TutorialPanel/PanelContainer" unique_id=1085708207]
+[node name="MarginContainer" type="MarginContainer" parent="TutorialPanel/CenterContainer/PanelContainer" unique_id=1656772281]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=1085708207]
+custom_minimum_size = Vector2(500, 400)
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Label" type="Label" parent="TutorialPanel/PanelContainer/VBoxContainer" unique_id=1936888953]
+[node name="Label" type="Label" parent="TutorialPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1936888953]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_u5sy4")
 theme_override_font_sizes/font_size = 28
 text = "Tutorial:"
 horizontal_alignment = 1
 
-[node name="TutorialText" type="RichTextLabel" parent="TutorialPanel/PanelContainer/VBoxContainer" unique_id=1587289316]
+[node name="TutorialText" type="RichTextLabel" parent="TutorialPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1587289316]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("7_vtaks")
+theme_override_fonts/bold_font = ExtResource("8_kvpfn")
+theme_override_fonts/italics_font = ExtResource("9_dinhu")
+theme_override_fonts/mono_font = ExtResource("6_u5sy4")
 bbcode_enabled = true
-text = "[center][b][font_size=24]WELCOME TO #DEFINE[/font_size][/b][/center]
+text = "[b]1. Definisikan Turret Anda[/b]
+Sebelum menulis kode, Anda harus menghubungkan turret ke Panel Shell. Arahkan kursor ke turret biru di peta, klik teks [code]Drag turret[/code], dan seret ke dalam editor kode. Beri nama sesuka Anda!
 
-[b]1. Define your Turret[/b]
-Before you can write code, you must link your turret to the Shell Panel. Hover over the blue turret on the map, click the [code]Drag turret[/code] text, and drop it into the code editor. Name it whatever you like!
+[b]2. Menulis Kode[/b]
+Anda sedang menulis GDScript asli. Setiap aksi harus dimulai dengan nama turret Anda. (Misalnya kita gunakan 'A')
+• [code]A.move(3)[/code] - Bergerak maju 3 petak.
+• [code]A.turn(90)[/code] - Berbelok ke kanan. Gunakan [code]-90[/code] atau [code]270[/code] untuk berbelok ke kiri.
+• [code]A.shoot()[/code] - Menembakkan laser ke depan.
 
-[b]2. Writing Code[/b]
-You are writing real GDScript. Every action must start with your turret's name. (Lets use 'A' for example)
-• [code]A.move(3)[/code] - Moves forward 3 tiles.
-• [code]A.turn(90)[/code] - Turns right. Use [code]-90[/code] or [code]270[/code] to turn left.
-• [code]A.shoot()[/code] - Fires a laser forward.
+[b]3. Sensor & Alur Kontrol[/b]
+• [code]A.wall_ahead()[/code] - Mengembalikan nilai true jika ada dinding di depan.
+• [code]scan_enemies()[/code] - Mengembalikan array berisi posisi musuh.
+• Gunakan [code]if[/code], [code]for[/code], dan [code]while[/code] untuk mengoptimalkan kode Anda.
 
-[b]3. Sensors & Control Flow[/b]
-• [code]A.wall_ahead()[/code] - Returns true if a wall is in front.
-• [code]scan_enemies()[/code] - Returns an array of enemy positions.
-• Use [code]if[/code], [code]for[/code], and [code]while[/code] loops to optimize your code.
+[b]4. Batas Baris[/b]
+Setiap level memiliki batas baris yang ketat (indikator kotak di kanan atas). Jika Anda melebihi batas, program Anda tidak akan bisa dijalankan! Gunakan loop dan function untuk memadatkan logika Anda.
 
-[b]4. The Line Limit[/b]
-Every level has a strict line limit (the pips in the top right). If you go over the limit, you cannot run your program! You must use loops and functions to compress your logic.
+[i]Good Luck![/i]"
 
-[i]Good luck.[/i]"
-
-[node name="CloseButton" type="Button" parent="TutorialPanel/PanelContainer/VBoxContainer" unique_id=960238283]
+[node name="CloseButton" type="Button" parent="TutorialPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=960238283]
 layout_mode = 2
+theme = ExtResource("7_u5sy4")
 text = "Tutup"
 
 [node name="SettingsPanel" type="Control" parent="." unique_id=1167123893]
 visible = false
 z_index = 1
-custom_minimum_size = Vector2(600, 500)
-layout_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="SettingsPanel" unique_id=177363590]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsPanel" unique_id=1105083779]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="SettingsPanel" unique_id=177363590]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
-
-[node name="PanelContainer" type="PanelContainer" parent="SettingsPanel" unique_id=54896921]
+[node name="PanelContainer" type="PanelContainer" parent="SettingsPanel/CenterContainer" unique_id=54896921]
 custom_minimum_size = Vector2(500, 400)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/PanelContainer" unique_id=780192672]
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPanel/CenterContainer/PanelContainer" unique_id=672626816]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=780192672]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Label" type="Label" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=496233918]
+[node name="Label" type="Label" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=496233918]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_u5sy4")
+theme_override_fonts/font = ExtResource("8_kvpfn")
 theme_override_font_sizes/font_size = 28
 text = "Pengaturan"
 horizontal_alignment = 1
 
-[node name="MusicVolLabel" type="Label" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1052694750]
+[node name="MusicVolLabel" type="Label" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1052694750]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vtaks")
 text = "Volume musik"
 
-[node name="MusicSlider" type="HSlider" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1446758472]
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1446758472]
 layout_mode = 2
+max_value = 1.0
+step = 0.01
 
-[node name="SFXVolLabel" type="Label" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1412067982]
+[node name="SFXVolLabel" type="Label" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1412067982]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vtaks")
 text = "Volume musik"
 
-[node name="SFXSlider" type="HSlider" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=1387337231]
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1387337231]
 layout_mode = 2
+max_value = 1.0
+step = 0.01
 
-[node name="CloseButton" type="Button" parent="SettingsPanel/PanelContainer/VBoxContainer" unique_id=579671308]
+[node name="Control" type="Control" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1266732656]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CloseButton" type="Button" parent="SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=579671308]
+layout_mode = 2
+theme = ExtResource("7_u5sy4")
 text = "Simpan & Tutup"
 
 [node name="CreditsPanel" type="Control" parent="." unique_id=763068489]
-custom_minimum_size = Vector2(600, 0)
-layout_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="CreditsPanel" unique_id=343335063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
+
+[node name="CenterContainer" type="CenterContainer" parent="CreditsPanel" unique_id=1929011917]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="CreditsPanel" unique_id=343335063]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0.11764706, 0.16078432, 0.23137255, 0.84313726)
-
-[node name="PanelContainer" type="PanelContainer" parent="CreditsPanel" unique_id=46146527]
-custom_minimum_size = Vector2(500, 400)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PanelContainer" type="PanelContainer" parent="CreditsPanel/CenterContainer" unique_id=46146527]
+custom_minimum_size = Vector2(500, 420)
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CreditsPanel/PanelContainer" unique_id=671794096]
+[node name="MarginContainer" type="MarginContainer" parent="CreditsPanel/CenterContainer/PanelContainer" unique_id=1571330340]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=671794096]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Label" type="Label" parent="CreditsPanel/PanelContainer/VBoxContainer" unique_id=1180822481]
+[node name="Label" type="Label" parent="CreditsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1180822481]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_u5sy4")
 theme_override_font_sizes/font_size = 28
@@ -259,23 +333,26 @@ text = "Kredit:
 "
 horizontal_alignment = 1
 
-[node name="CreditsText" type="RichTextLabel" parent="CreditsPanel/PanelContainer/VBoxContainer" unique_id=626671295]
+[node name="CreditsText" type="RichTextLabel" parent="CreditsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=626671295]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("7_vtaks")
+theme_override_fonts/bold_font = ExtResource("8_kvpfn")
+theme_override_fonts/italics_font = ExtResource("9_dinhu")
+theme_override_fonts/mono_font = ExtResource("6_u5sy4")
 bbcode_enabled = true
-text = "[center][b]Special Thanks[/b]
-All beta testers and participants who helped evaluate this game.[/center]
+text = "[center][b]Terima Kasih Khusus[/b]
+Untuk semua penguji beta dan partisipan yang telah membantu mengevaluasi gim ini.[/center]
 
-[center][b]Assets & Software[/b]
-Game Engine: Godot 4
-UI & Tank Sprites: Kenney.nl (CC0 License)
-Sound Effects: Bfxr.net / sfxr.me
-Music: Pixabay.com[/center]
+[center][b]Aset & Perangkat Lunak[/b]
+Mesin Gim: Godot 4
+Sprites UI & Tank: Kenney.nl (Lisensi CC0)
+Efek Suara: Bfxr.net / sfxr.me
+Musik: Pixabay.com[/center]
 
-[center][font_size=12]Thank you for playing![/font_size][/center]"
+[center][font_size=12]Terima kasih telah bermain![/font_size][/center]"
 
-[node name="CloseButton" type="Button" parent="CreditsPanel/PanelContainer/VBoxContainer" unique_id=2000312360]
+[node name="CloseButton" type="Button" parent="CreditsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2000312360]
 layout_mode = 2
+theme = ExtResource("7_u5sy4")
 text = "Tutup"
-
-[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/Credits" to="." method="_on_stat_button_2_pressed"]
