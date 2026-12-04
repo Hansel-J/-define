@@ -162,13 +162,6 @@ script = ExtResource("1_5ntmo")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=453214248]
 
-[node name="NinePatchRect" type="NinePatchRect" parent="UILayer" unique_id=559454279]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="feedbackOverlay" parent="UILayer" unique_id=1947038500 instance=ExtResource("3_nfihu")]
 
 [node name="MilestonePanel" type="Control" parent="UILayer/feedbackOverlay" unique_id=1111882057]

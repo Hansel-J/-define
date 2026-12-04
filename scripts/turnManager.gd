@@ -48,6 +48,7 @@ func advancePhase():
 			currentPhase = Phase.Interact
 			$Timer.start()
 			print("Interact")
+			
 		Phase.Interact:
 			currentPhase = Phase.Execute
 			print("Execute")
@@ -78,16 +79,9 @@ func advancePhase():
 					show_feedback(false, "Program aborted: action limit reached (%d). Check for infinite loops!" % max_actions)
 					return
 					
-			# 4. Move to the next phase (checking for win conditions)
+			# 4. Move to the next phase
 			advancePhase()
-		#Phase.Execute:
-			#if count_alive("enemy") == 0:
-				#show_feedback(true)
-				#return
-			#currentPhase = Phase.enemyTurn
-			#print("enemy turn")
-			#await runEnemyTurn()
-			#advancePhase()
+			
 		Phase.Execute:
 			if count_alive("enemy") == 0:
 				var if_ok = not require_if_statement or player_used_if
@@ -103,33 +97,30 @@ func advancePhase():
 					return
 				else:
 					var missing = []
-					if not if_ok:
-						missing.append("an if-statement")
-					if not loop_ok:
-						missing.append("a loop")
-					if not nested_ok:
-						missing.append("a nested loop")
-					if not wall_ok:
-						missing.append("a while loop that checks the wall ahead")
-					if not func_ok:
-						missing.append("a function that you actually call")
-					if not param_ok:
-						missing.append("a function that takes a parameter")
+					if not if_ok: missing.append("an if-statement")
+					if not loop_ok: missing.append("a loop")
+					if not nested_ok: missing.append("a nested loop")
+					if not wall_ok: missing.append("a while loop that checks the wall ahead")
+					if not func_ok: missing.append("a function that you actually call")
+					if not param_ok: missing.append("a function that takes a parameter")
 					
 					var reason = "You must still use: " + ", ".join(missing)
 					print("All enemies defeated, but you must still use: ", ", ".join(missing))
-					# Fail immediately if enemies are dead but conditions are missing
 					show_feedback(false, reason)
 					return
 					
 			currentPhase = Phase.enemyTurn
 			print("enemy turn")
-			await runEnemyTurn()
-			advancePhase()
+			advancePhase() # Removed await runEnemyTurn() from here!
+			
 		Phase.enemyTurn:
 			if count_alive("player") == 0:
 				show_feedback(false)
 				return
+				
+			# MOVED HERE: Enemies always move here, whether by timeout or player execution
+			await runEnemyTurn()
+			
 			currentPhase = Phase.Observe
 			print("Observe")
 			advancePhase()
@@ -139,7 +130,19 @@ func _on_timer_timeout() -> void:
 		return
 	print("Time's up! Turn skipped")
 	
+	# FIX: Reveal dynamic builders
 	get_tree().call_group("builder", "reveal")
+	
+	# FIX: Reveal static maps
+	var bp = get_tree().current_scene.find_child("Blueprint", true, false)
+	var map = get_tree().current_scene.find_child("Layer0", true, false)
+	var turret = get_tree().current_scene.find_child("Turret", true, false)
+	if bp:
+		bp.queue_free()
+		if map is CanvasItem: map.visible = true
+		if turret is CanvasItem: turret.visible = true
+		for e in get_tree().get_nodes_in_group("enemy"):
+			if e is CanvasItem: e.visible = true
 		
 	pending_program = null
 	currentPhase = Phase.enemyTurn
@@ -155,9 +158,6 @@ func runEnemyTurn() -> void:
 		await enemy.decide_action(target)
 		await get_tree().create_timer(0.2).timeout
 
-## Greedy targeting: the closest living player turret by grid distance.
-## Resolved fresh for each enemy, so an enemy earlier in the turn can kill a
-## turret without the later ones acting on a freed node.
 func _nearest_player_turret(from: Node) -> Node:
 	var best: Node = null
 	var best_distance := INF

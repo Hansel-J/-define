@@ -278,7 +278,7 @@ statement = "[b]Tujuan:[/b] Kalahkan keenam musuh.
 Ada tiga kelompok musuh, tetapi jaraknya acak. Function tanpa parameter tidak akan berfungsi karena jaraknya berubah setiap kali.
 
 [b]Batas:[/b] Wajib menggunakan function dengan parameter."
-hint = "Gunakan fungsi untuk membersihkan musuh"
+hint = "Fungsi Anda perlu menerima parameter agar tahu seberapa jauh harus bergerak. Contoh: func clear(jarak): dan memanggilnya dengan clear(3)."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(329467125, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
@@ -334,8 +334,8 @@ material = SubResource("ShaderMaterial_5v622")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1674.0
-offset_top = -1242.0
+offset_left = -4009.0
+offset_top = -2473.0
 offset_right = 2729.5557
 offset_bottom = 1235.0
 grow_horizontal = 2

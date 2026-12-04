@@ -278,7 +278,7 @@ statement = "[b]Tujuan:[/b] Kalahkan ketiga musuh.
 Musuh bersembunyi dalam formasi tangga. Anda tidak tahu seberapa dalam kantong pada percobaan ini, tetapi semua musuh memiliki kedalaman yang sama.
 
 [b]Batas:[/b] Wajib menggunakan function dan if-statement."
-hint = "Gunakan scan_enemies().y untuk mengetahui kedalaman kantong-kantong secara tepat."
+hint = "Gunakan scan_enemies().y untuk mengetahui seberapa dalam kantongnya, gunakan nilai itu dalam semacam loop."
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1133225226, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

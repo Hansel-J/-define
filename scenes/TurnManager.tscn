@@ -7,5 +7,5 @@ script = ExtResource("1_kib82")
 max_actions = 100
 
 [node name="Timer" type="Timer" parent="." unique_id=2068583225]
-wait_time = 90.0
+wait_time = 3.0
 one_shot = true

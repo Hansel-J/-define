@@ -1,11 +1,11 @@
+Control
+TextureRect
 CenterContainer
 PanelContainer
 HBoxContainer
-TextureRect
 MarginContainer
 Label
 ColorRect
-Control
 CanvasLayer
 CanvasGroup
 VBoxContainer

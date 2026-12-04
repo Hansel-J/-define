@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="4_t7v7a"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_xx6b8"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="8_5sfmg"]
+[ext_resource type="Texture2D" uid="uid://b2felxlln6pac" path="res://assets/level hints/Level4Hint.png" id="8_tsmbm"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_t7v7a"]
 [ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_f62st"]
 [ext_resource type="Texture2D" uid="uid://d0xpauncou57w" path="res://assets/Sprite-0007.svg" id="13_w24lh"]
@@ -269,7 +270,8 @@ statement = "[b]Tujuan:[/b] Kalahkan semua turret musuh.
 Musuh ditempatkan secara berkala di sepanjang koridor panjang. Menulis instruksi yang sama berulang kali akan menghabiskan batas baris Anda.
 
 [b]Batas:[/b] Wajib menggunakan satu loop."
-hint = "Perhatikan bagaimana musuh-musuh tersebar di peta? Kamu butuh loop yang diulang sejumlah kali tertentu. Coba gunakan for i in 4:"
+hint = "Perhatikan bagaimana musuh-musuh tersebar di peta? Kamu butuh loop yang diulang sejumlah kali tertentu. Coba gunakan "
+hint_image = ExtResource("8_tsmbm")
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(532479859, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
@@ -292,6 +294,7 @@ tilemap = NodePath("../levelMap/Layer0")
 require_loop = true
 level_number = 4
 max_actions = 999
+max_turns = 2
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_xx6b8")]
 position = Vector2(1056, 223)

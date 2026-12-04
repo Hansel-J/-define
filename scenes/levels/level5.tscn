@@ -10,6 +10,7 @@
 [ext_resource type="Theme" uid="uid://bagrrrgbsmar" path="res://assets/shellButton.tres" id="4_kykwg"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="4_sd6f7"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="5_vnf24"]
+[ext_resource type="Texture2D" uid="uid://bsl5ykm1l17c7" path="res://assets/level hints/Level5Hint.png" id="8_iyn63"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="8_kykwg"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="11_sd6f7"]
 [ext_resource type="Shader" uid="uid://s1sn1sajl0c1" path="res://assets/background.gdshader" id="12_pm1y0"]
@@ -270,7 +271,8 @@ statement = "[b]Tujuan:[/b] Kalahkan semua turret musuh.
 Musuh tersebar di grid 2D. Anda perlu menyapu baris dan kolom secara sistematis.
 
 [b]Batas:[/b] Wajib menggunakan nested loop."
-hint = "Anda perlu mengulangi row-sweep untuk setiap baris. Anda perlu memasukkan for loop di dalam for loop lain."
+hint = "Anda perlu mengulangi row-sweep untuk setiap baris menggunakan nested for-loop. Loop bersarang berarti memasukkan loop di dalam loop. Lihat contoh di bawah ini:"
+hint_image = ExtResource("8_iyn63")
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3

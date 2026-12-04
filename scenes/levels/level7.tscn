@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bjkc5sx23fbe8" path="res://scenes/LevelBrief.tscn" id="4_v2r1a"]
 [ext_resource type="PackedScene" uid="uid://12malu8pk0r4" path="res://scenes/shell_panel.tscn" id="5_l0cwd"]
 [ext_resource type="PackedScene" uid="uid://ciaop1gcbtbas" path="res://scenes/enemyTurret.tscn" id="7_4u223"]
+[ext_resource type="Texture2D" uid="uid://ctt1qi1cv8qo5" path="res://assets/level hints/Level7Hint.png" id="8_4u223"]
 [ext_resource type="PackedScene" uid="uid://ba0y6h67jbgvj" path="res://scenes/HUD.tscn" id="10_ricaf"]
 [ext_resource type="Script" uid="uid://cfqxoidn485gk" path="res://scripts/level7_randomizer.gd" id="11_1gkwy"]
 [ext_resource type="Script" uid="uid://c37qdneg8kfui" path="res://scripts/worldBlueprint.gd" id="12_rge87"]
@@ -261,8 +262,8 @@ size_flags_vertical = 0
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LevelBrief2" parent="UILayer/UIRoot/RightDiv" unique_id=1502207286 instance=ExtResource("4_v2r1a")]
-custom_minimum_size = Vector2(450, 0)
+[node name="LevelBrief" parent="UILayer/UIRoot/RightDiv" unique_id=4802489 instance=ExtResource("4_v2r1a")]
+custom_minimum_size = Vector2(300, 650)
 layout_mode = 2
 size_flags_vertical = 3
 title = "Two-thirds of a Mystery"
@@ -271,15 +272,10 @@ statement = "[b]Tujuan:[/b] Kalahkan keenam musuh.
 Ada dua kelompok musuh yang identik. Turret harus melangkah maju, berbelok, menembak, dan melangkah mundur.
 
 [b]Batas:[/b] Wajib: menggunakan function"
-hint = "Bungkus pola gerak-tembak-putar di dalam clear_pocket(): func dan panggil pola itu."
+hint = "Anda bisa membungkus kode Anda dalam blok yang dapat digunakan ulang yang disebut fungsi. Gunakan func clear_pocket(): lalu panggil dengan clear_pocket(). Berikut tampilan mereka:"
+hint_image = ExtResource("8_4u223")
 
-[node name="MarginContainer" parent="UILayer/UIRoot/RightDiv/LevelBrief2" index="1" unique_id=1706623402]
-custom_minimum_size = Vector2(0, 650)
-
-[node name="TitleLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1502207286, 211985094) index="0" unique_id=1521744029]
-theme_override_font_sizes/font_size = 20
-
-[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief2/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(1502207286, 1066913806) index="0" unique_id=692072025]
+[node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(4802489, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
 
 [node name="levelMap" type="Node" parent="." unique_id=1333414483]
@@ -340,4 +336,4 @@ grow_vertical = 2
 texture = ExtResource("14_vnwci")
 stretch_mode = 1
 
-[editable path="UILayer/UIRoot/RightDiv/LevelBrief2"]
+[editable path="UILayer/UIRoot/RightDiv/LevelBrief"]

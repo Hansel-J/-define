@@ -6,6 +6,7 @@ extends VBoxContainer
 @export var example_rows: PackedStringArray
 @export var example_caption: String = ""
 @export_multiline var hint: String = ""
+@export var hint_image: Texture2D
 
 @onready var title_label = $MarginContainer/VBoxContainer/TitleLabel
 @onready var statement_label = $MarginContainer/VBoxContainer/ScrollContainer/StatementLabel

@@ -758,7 +758,13 @@ func _on_hint_button_pressed() -> void:
 		var hint_label = $OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HintText
 		if hint_label:
 			hint_label.text = brief.hint
-			
+	
+		var hint_img = $OverlayLayer/HintPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HintImage
+		if hint_img:
+			hint_img.texture = brief.hint_image
+			# Hide the image if the texture is empty
+			hint_img.visible = (brief.hint_image != null)
+	
 	$OverlayLayer/HintPanel.visible = true
 
 func _on_help_panel_closed() -> void:

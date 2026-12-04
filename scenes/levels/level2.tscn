@@ -268,7 +268,7 @@ title = "Row Sweep"
 statement = "[b]Tujuan:[/b] Kalahkan semua turret musuh.
 
 Musuh tersebar dalam grid. Anda harus bergerak maju, berbelok untuk menghadap musuh, menembak, dan berbelok kembali."
-hint = "Gunakan A.turn(90) untuk menghadap kanan, dan A.turn(-90) untuk menghadap kiri. Coba tulis A.move(), A.turn(90), A.shoot(), A.turn(-90) secara berurutan."
+hint = "Gunakan A.turn(90) untuk menghadap kanan, dan A.turn(-90) untuk menghadap kiri. "
 
 [node name="StatementLabel" parent="UILayer/UIRoot/RightDiv/LevelBrief/MarginContainer/VBoxContainer/ScrollContainer" parent_id_path=PackedInt32Array(675922385, 1066913806) index="0" unique_id=692072025]
 size_flags_horizontal = 3
@@ -290,6 +290,7 @@ tilemap = NodePath("../levelMap/Layer0")
 [node name="TurnManager" parent="." unique_id=1697470384 instance=ExtResource("3_b0vvs")]
 level_number = 2
 max_actions = 999
+max_turns = 3
 
 [node name="EnemyTurret" parent="." unique_id=314712175 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_gycjm")]
 position = Vector2(1056, 97)
@@ -297,11 +298,15 @@ tilemap = NodePath("../levelMap/Layer0")
 
 [node name="EnemyTurret2" parent="." unique_id=398048245 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_gycjm")]
 position = Vector2(992, 225)
+rotation = 3.1415927
 tilemap = NodePath("../levelMap/Layer0")
+start_facing = 2
 
 [node name="EnemyTurret3" parent="." unique_id=1133675559 node_paths=PackedStringArray("tilemap") instance=ExtResource("5_gycjm")]
 position = Vector2(1057, 354)
+rotation = 3.1415927
 tilemap = NodePath("../levelMap/Layer0")
+start_facing = 2
 
 [node name="Blueprint" type="Node2D" parent="." unique_id=70569492]
 z_index = -1
